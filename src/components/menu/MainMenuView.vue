@@ -218,9 +218,9 @@ const isDev = import.meta.env.DEV
         </div>
 
         <!-- 主操作与次级入口 -->
-        <div class="mt-5 w-full max-w-[460px] space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <CrayonButton variant="primary" size="lg" block @click="handleStartCampaign">
+        <div class="mt-5 w-full max-w-[540px] space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-[1.15fr_0.95fr] gap-3">
+            <CrayonButton variant="primary" size="lg" block class="!px-4" @click="handleStartCampaign">
               <template #icon><Play class="w-5 h-5 fill-current shrink-0" aria-hidden="true" /></template>
               闯关远征 · 10,000m
             </CrayonButton>

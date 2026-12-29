@@ -296,8 +296,8 @@ onBeforeUnmount(() => {
             "
             @click="selectedId = item.id"
           >
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-sm font-bold text-[var(--fg)] truncate">{{ item.name }}</span>
+            <div class="flex items-start justify-between gap-2">
+              <span class="text-sm font-bold text-[var(--fg)] leading-snug">{{ item.name }}</span>
               <span
                 v-if="item.isDemoFixture"
                 class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded bg-[var(--accent)] text-[var(--accent-fg)] border border-[var(--crayon-ink)]"

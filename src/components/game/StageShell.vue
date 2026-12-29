@@ -35,8 +35,8 @@ const themeIcon = computed(() => {
   <div class="safe-area-pad min-h-[100dvh] w-full flex flex-col items-center justify-center bg-[var(--stage-desk)]">
     <!-- 16:9 横屏自适应主舞台壳层 -->
     <div
-      class="paper-grain relative w-full max-w-[1440px] flex flex-col overflow-hidden rounded-[22px] sm:rounded-[28px] border-[3px] border-[var(--crayon-ink)] shadow-[0_8px_0_0_var(--crayon-shadow),0_20px_48px_-16px_rgba(0,0,0,0.22)] bg-[var(--bg)]"
-      :class="inAssetReview ? 'min-h-[min(92dvh,860px)]' : 'min-h-[600px] sm:aspect-video sm:min-h-0'"
+      class="paper-grain relative w-full flex flex-col overflow-hidden rounded-[22px] sm:rounded-[28px] border-[3px] border-[var(--crayon-ink)] shadow-[0_8px_0_0_var(--crayon-shadow),0_20px_48px_-16px_rgba(0,0,0,0.22)] bg-[var(--bg)]"
+      :class="inAssetReview ? 'max-w-[1440px] min-h-[min(92dvh,860px)]' : 'max-w-[1440px] min-h-[600px] sm:aspect-video sm:min-h-0 sm:max-w-[min(1440px,calc((100dvh-28px)*16/9))]'"
     >
       <!-- 顶部轻量工具壳层（仅授予壳层克制磨砂） -->
       <header
