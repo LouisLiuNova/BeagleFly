@@ -10,6 +10,10 @@ import {
   RefreshCw,
 } from 'lucide-vue-next'
 import CrayonButton from '@/components/ui/CrayonButton.vue'
+import {
+  resolveSpriteVariantForBackdrop,
+  type BackdropTone,
+} from '@/utils/spriteVariant'
 
 interface SpriteVariantInfo {
   path: string
@@ -50,7 +54,15 @@ interface SpriteManifestFile {
 }
 
 type BackdropId = 'beach' | 'neon' | 'space' | 'checker'
-type CompareMode = 'side-by-side' | 'white-outline' | 'raw-clean' | 'toggle'
+type CompareMode = 'side-by-side' | 'auto' | 'white-outline' | 'raw-clean' | 'toggle'
+
+function backdropTone(id: BackdropId): BackdropTone {
+  return id === 'neon' || id === 'space' ? 'dark' : 'light'
+}
+
+const autoVariant = computed(() =>
+  resolveSpriteVariantForBackdrop(backdropTone(backdrop.value)),
+)
 
 const backdrops: Array<{ id: BackdropId; label: string; desc: string; swatch: string }> = [
   { id: 'beach', label: '浅色海滩 (W01)', desc: '奶油晴空与薄荷浅浪', swatch: '#DCEEE8' },
@@ -348,6 +360,7 @@ onBeforeUnmount(() => {
             <button
               v-for="opt in [
                 { id: 'side-by-side', label: '并排 A vs B' },
+                { id: 'auto', label: '自动适配 (亮B/暗A)' },
                 { id: 'white-outline', label: '单看 A 白边' },
                 { id: 'raw-clean', label: '单看 B 纯透明' },
                 { id: 'toggle', label: '原地切换校准' },
@@ -422,6 +435,22 @@ onBeforeUnmount(() => {
               <template #icon><ArrowLeftRight class="w-4 h-4" aria-hidden="true" /></template>
               一键切换 A / B（检验零抖动）
             </CrayonButton>
+          </div>
+
+          <div v-else-if="compareMode === 'auto'" class="flex flex-col items-center gap-3">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-black/55 text-white border border-white/25">
+              {{
+                autoVariant === 'white-outline'
+                  ? `自动适配：当前暗底 → 版本 A 微白边贴纸 (${formatBytes(selectedAsset.variants['white-outline'].bytes)})`
+                  : `自动适配：当前亮底 → 版本 B 纯透明黑线 (${formatBytes(selectedAsset.variants['raw-clean'].bytes)})`
+              }}
+            </span>
+            <div
+              class="shrink-0"
+              :style="spriteFrameStyle(selectedAsset, autoVariant)"
+              role="img"
+              :aria-label="`${selectedAsset.name} 自动适配版本视图`"
+            />
           </div>
 
           <div v-else class="flex flex-col items-center gap-3">

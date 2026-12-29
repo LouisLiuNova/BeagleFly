@@ -1,9 +1,29 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { Info, Lock, Play, Store, Trophy } from 'lucide-vue-next'
 import CrayonButton from '@/components/ui/CrayonButton.vue'
 import CrayonDialog from '@/components/ui/CrayonDialog.vue'
 import AboutDialog from '@/components/menu/AboutDialog.vue'
+import { useThemeStore } from '@/stores/useThemeStore'
+import { resolveSpriteVariantForBackdrop } from '@/utils/spriteVariant'
+
+interface HeroSpriteMeta {
+  id: string
+  name: string
+  category: string
+  isDemoFixture?: boolean
+  frameCount: number
+  fps: number
+  frameWidth: number
+  frameHeight: number
+  cols: number
+  sheetWidth: number
+  sheetHeight: number
+  variants: {
+    'white-outline'?: { path: string }
+    'raw-clean'?: { path: string }
+  }
+}
 
 const selectedMode = ref<'campaign' | 'endless'>('campaign')
 const aboutOpen = ref(false)
@@ -12,6 +32,84 @@ const previewTitle = ref('')
 const previewDescription = ref('')
 const previewMilestone = ref('')
 const previewNotes = ref<string[]>([])
+
+const { resolvedTheme } = useThemeStore()
+const activeSpriteVariant = computed(() => resolveSpriteVariantForBackdrop(resolvedTheme.value))
+
+const heroSprite = ref<HeroSpriteMeta | null>(null)
+const heroFrame = ref(0)
+let heroTimerId: number | null = null
+
+function clearHeroTimer() {
+  if (heroTimerId !== null) {
+    window.clearInterval(heroTimerId)
+    heroTimerId = null
+  }
+}
+
+function getHeroSpriteStyle(scale: number) {
+  const sprite = heroSprite.value
+  if (!sprite) return {}
+  const preferred = activeSpriteVariant.value
+  const fallback = preferred === 'white-outline' ? 'raw-clean' : 'white-outline'
+  const path = sprite.variants[preferred]?.path ?? sprite.variants[fallback]?.path
+  if (!path) return {}
+  const safeFrame = Math.min(heroFrame.value, Math.max(0, sprite.frameCount - 1))
+  const col = safeFrame % sprite.cols
+  const row = Math.floor(safeFrame / sprite.cols)
+  return {
+    width: `${Math.round(sprite.frameWidth * scale)}px`,
+    height: `${Math.round(sprite.frameHeight * scale)}px`,
+    backgroundImage: `url("${path}")`,
+    backgroundRepeat: 'no-repeat',
+    backgroundSize: `${Math.round(sprite.sheetWidth * scale)}px ${Math.round(sprite.sheetHeight * scale)}px`,
+    backgroundPosition: `${-Math.round(col * sprite.frameWidth * scale)}px ${-Math.round(row * sprite.frameHeight * scale)}px`,
+  }
+}
+
+async function loadHeroSprite() {
+  try {
+    const resp = await fetch('/sprites/official/manifest.json', { cache: 'no-cache' })
+    if (!resp.ok) return
+    const data = (await resp.json()) as {
+      containsDemoFixtures?: boolean
+      assets?: HeroSpriteMeta[]
+    }
+    const list = data.assets ?? []
+    const picked =
+      list.find((a) => a.id === 'duodong-swim' && !a.isDemoFixture) ??
+      list.find((a) => a.category === 'character' && !a.isDemoFixture) ??
+      null
+    if (!picked) return
+    heroSprite.value = picked
+    heroFrame.value = 0
+
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (!reducedMotion && picked.frameCount > 1 && picked.fps > 0) {
+      clearHeroTimer()
+      const intervalMs = Math.max(70, Math.round(1000 / picked.fps))
+      heroTimerId = window.setInterval(() => {
+        const active = heroSprite.value
+        if (!active) return
+        heroFrame.value = (heroFrame.value + 1) % active.frameCount
+      }, intervalMs)
+    }
+  } catch {
+    // 离线或清单未就绪时静默保留占位文案
+  }
+}
+
+onMounted(() => {
+  void loadHeroSprite()
+})
+
+onBeforeUnmount(() => {
+  clearHeroTimer()
+})
 
 function showPreview(
   title: string,
@@ -249,23 +347,37 @@ function handleMuseumPreview() {
       </div>
 
       <!-- 移动端窄屏：主角浪面贴纸位流式置于模式胶囊下方，避免与按钮重叠 -->
-      <div class="mt-7 flex flex-col items-center md:hidden pointer-events-none">
+      <div class="mt-5 flex flex-col items-center md:hidden pointer-events-none">
         <div
+          v-if="heroSprite"
+          class="anim-gentle-bob shrink-0"
+          :style="getHeroSpriteStyle(0.56)"
+          role="img"
+          :aria-label="heroSprite.name"
+        />
+        <div
+          v-else
           class="anim-gentle-bob px-5 py-2.5 rounded-full border-2 border-dashed border-[var(--crayon-ink)]/65 bg-[var(--surface)]/62 text-center"
         >
           <span class="block text-xs font-bold text-[var(--fg)]">多栋贴纸位</span>
           <span class="block text-[11px] text-[var(--fg-muted)]">M0-5 接入官方精灵</span>
         </div>
-        <div class="mt-1.5 w-20 h-2 rounded-full bg-[var(--crayon-ink)]/15" aria-hidden="true" />
+        <div class="mt-1 w-20 h-2 rounded-full bg-[var(--crayon-ink)]/15" aria-hidden="true" />
       </div>
     </div>
 
     <!-- 桌面端：左侧 23% 浪面主角贴纸锚点（无外框卡片，直接漂浮于水面之上） -->
     <div
-      class="hidden md:flex flex-col items-center pointer-events-none absolute z-10 left-[9%] lg:left-[12%] bottom-[21%]"
+      class="hidden md:flex flex-col items-center pointer-events-none absolute z-10 left-[8.5%] lg:left-[11.5%] bottom-[19.5%]"
       aria-hidden="true"
     >
       <div
+        v-if="heroSprite"
+        class="anim-gentle-bob shrink-0"
+        :style="getHeroSpriteStyle(0.84)"
+      />
+      <div
+        v-else
         class="anim-gentle-bob px-5 py-3.5 rounded-full border-2 border-dashed border-[var(--crayon-ink)]/65 bg-[var(--surface)]/58 text-center"
       >
         <span class="block font-display text-sm text-[var(--fg)] leading-tight">
@@ -275,7 +387,7 @@ function handleMuseumPreview() {
           M0-5 接入
         </span>
       </div>
-      <div class="mt-2 w-24 h-2.5 rounded-full bg-[var(--crayon-ink)]/16" />
+      <div class="mt-1 w-28 h-2.5 rounded-full bg-[var(--crayon-ink)]/18" />
     </div>
 
     <!-- 底部边角停靠栏：左下极简纪录与「关于」入口，右下紧凑双图标贴纸按钮 -->
