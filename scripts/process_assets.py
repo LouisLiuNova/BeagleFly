@@ -57,22 +57,68 @@ PASTEL_PALETTE_RGB = np.array(
 WHITE_OUTLINE_RGB = np.array([255, 253, 249], dtype=np.uint8)
 
 
-def extract_frames(source_path: Path, roi: list[int] | None = None) -> list[Image.Image]:
-    """从静态图或动态 GIF/WebP 提取 RGBA 逐帧序列。"""
+def extract_frames(
+    source_path: Path,
+    roi: list[int] | None = None,
+    erase_rects: list[list[int]] | None = None,
+    frame_step: int = 1,
+    max_frames: int | None = None,
+) -> tuple[list[Image.Image], float | None]:
+    """从静态图或动态 GIF/WebP 提取 RGBA 逐帧序列，返回 (frames, auto_fps)。"""
     img = Image.open(source_path)
-    frames: list[Image.Image] = []
+    raw_frames: list[Image.Image] = []
+    durations_ms: list[float] = []
+
     if getattr(img, "is_animated", False):
         for frame in ImageSequence.Iterator(img):
+            dur = float(frame.info.get("duration", 0) or 0)
+            if dur > 0:
+                durations_ms.append(dur)
             rgba = frame.convert("RGBA")
             if roi and len(roi) == 4:
                 rgba = rgba.crop((roi[0], roi[1], roi[2], roi[3]))
-            frames.append(rgba)
+            raw_frames.append(rgba)
     else:
         rgba = img.convert("RGBA")
         if roi and len(roi) == 4:
             rgba = rgba.crop((roi[0], roi[1], roi[2], roi[3]))
-        frames.append(rgba)
-    return frames
+        raw_frames.append(rgba)
+
+    step = max(1, int(frame_step))
+    sampled = raw_frames[::step]
+    if max_frames is not None and max_frames > 0 and len(sampled) > max_frames:
+        indices = np.linspace(0, len(sampled) - 1, num=max_frames, dtype=int)
+        sampled = [sampled[int(i)] for i in indices]
+        effective_step = len(raw_frames) / float(max_frames)
+    else:
+        effective_step = float(step)
+
+    if erase_rects:
+        cleaned: list[Image.Image] = []
+        for frame in sampled:
+            arr = np.array(frame)
+            h, w, _ = arr.shape
+            for rect in erase_rects:
+                if len(rect) != 4:
+                    continue
+                x1, y1, x2, y2 = (
+                    max(0, int(rect[0])),
+                    max(0, int(rect[1])),
+                    min(w, int(rect[2])),
+                    min(h, int(rect[3])),
+                )
+                if x2 > x1 and y2 > y1:
+                    arr[y1:y2, x1:x2, 3] = 0
+            cleaned.append(Image.fromarray(arr, mode="RGBA"))
+        sampled = cleaned
+
+    auto_fps: float | None = None
+    if len(sampled) > 1 and durations_ms:
+        avg_dur_ms = sum(durations_ms) / len(durations_ms)
+        raw_fps = 1000.0 / (avg_dur_ms * max(1.0, effective_step))
+        auto_fps = float(max(4.0, min(14.0, round(raw_fps, 1))))
+
+    return sampled, auto_fps
 
 
 def matte_alpha_keep(rgba: np.ndarray) -> np.ndarray:
@@ -91,11 +137,18 @@ def matte_floodfill(rgba: np.ndarray, tolerance: int = 26) -> np.ndarray:
     rgb = out[:, :, :3].astype(np.int16)
     alpha = out[:, :, 3]
 
-    # 从四边采样参考背景色（默认偏向亮白底）
-    border_pixels = np.concatenate(
+    # 仅从不透明边界像素采样参考背景色；若原图为透明外框（带烘焙白边贴纸），默认纯白底
+    border_rgb = np.concatenate(
         [rgb[0, :, :], rgb[h - 1, :, :], rgb[:, 0, :], rgb[:, w - 1, :]], axis=0
     )
-    bg_color = np.median(border_pixels, axis=0)
+    border_alpha = np.concatenate(
+        [alpha[0, :], alpha[h - 1, :], alpha[:, 0], alpha[:, w - 1]], axis=0
+    )
+    opaque_border = border_rgb[border_alpha >= 20]
+    if opaque_border.shape[0] >= max(1, int(border_alpha.shape[0] * 0.1)):
+        bg_color = np.median(opaque_border, axis=0)
+    else:
+        bg_color = np.array([255, 255, 255], dtype=np.float32)
 
     # 判定候选背景：与边界中位色接近且非深色轮廓，或原本已透明
     dist = np.sqrt(np.sum((rgb - bg_color) ** 2, axis=2))
@@ -221,8 +274,12 @@ def build_white_outline_frame(raw_clean: np.ndarray, outline_px: int = 5) -> np.
     return merged
 
 
-def align_frames_global_bbox(frames: list[np.ndarray], pad_px: int) -> list[np.ndarray]:
-    """按整段动画全局外接框居中对齐所有帧，避免播帧或切换版本时跳动。"""
+def align_frames_global_bbox(
+    frames: list[np.ndarray],
+    pad_px: int,
+    max_frame_dim: int | None = None,
+) -> list[np.ndarray]:
+    """按整段动画全局外接框居中对齐所有帧；若超尺寸则在加边前等比缩放到 max_frame_dim。"""
     min_x, min_y = 10**9, 10**9
     max_x, max_y = -1, -1
 
@@ -240,8 +297,16 @@ def align_frames_global_bbox(frames: list[np.ndarray], pad_px: int) -> list[np.n
 
     crop_w = max_x - min_x + 1
     crop_h = max_y - min_y + 1
-    target_w = crop_w + pad_px * 2
-    target_h = crop_h + pad_px * 2
+    scale = 1.0
+    if max_frame_dim is not None and max_frame_dim > 0:
+        longest = max(crop_w, crop_h)
+        if longest > max_frame_dim:
+            scale = max_frame_dim / float(longest)
+
+    scaled_w = max(2, int(round(crop_w * scale)))
+    scaled_h = max(2, int(round(crop_h * scale)))
+    target_w = scaled_w + pad_px * 2
+    target_h = scaled_h + pad_px * 2
     # 偶尺寸便于 WebP 编码与亚像素居中
     if target_w % 2 == 1:
         target_w += 1
@@ -252,7 +317,12 @@ def align_frames_global_bbox(frames: list[np.ndarray], pad_px: int) -> list[np.n
     for frame in frames:
         canvas = np.zeros((target_h, target_w, 4), dtype=np.uint8)
         cropped = frame[min_y : max_y + 1, min_x : max_x + 1]
-        canvas[pad_px : pad_px + crop_h, pad_px : pad_px + crop_w] = cropped
+        if scale < 1.0:
+            resized_im = Image.fromarray(cropped, mode="RGBA").resize(
+                (scaled_w, scaled_h), Image.Resampling.LANCZOS
+            )
+            cropped = np.array(resized_im)
+        canvas[pad_px : pad_px + scaled_h, pad_px : pad_px + scaled_w] = cropped
         aligned.append(canvas)
     return aligned
 
@@ -283,12 +353,19 @@ def process_single_entry(
     group: str,
     entry: dict[str, Any],
     frames_raw: list[Image.Image],
+    auto_fps: float | None = None,
 ) -> dict[str, Any]:
     asset_id = str(entry["id"])
     mode = str(entry.get("mattingMode", "floodfill"))
     tolerance = int(entry.get("tolerance", 26))
     outline_px = int(entry.get("outlinePx", 5))
-    fps = float(entry.get("fps", 8))
+    max_frame_dim_raw = entry.get("maxFrameDim")
+    max_frame_dim = int(max_frame_dim_raw) if max_frame_dim_raw is not None else None
+    fps_raw = entry.get("fps")
+    if fps_raw is None or fps_raw == "auto":
+        fps = auto_fps if auto_fps is not None else (1.0 if len(frames_raw) == 1 else 8.0)
+    else:
+        fps = float(fps_raw)
     normalize_style = bool(entry.get("normalizeStyle", entry.get("category") == "easter_egg"))
 
     cleaned_frames: list[np.ndarray] = []
@@ -308,7 +385,9 @@ def process_single_entry(
         cleaned_frames.append(matted)
 
     pad_px = outline_px + 4
-    aligned_raw = align_frames_global_bbox(cleaned_frames, pad_px=pad_px)
+    aligned_raw = align_frames_global_bbox(
+        cleaned_frames, pad_px=pad_px, max_frame_dim=max_frame_dim
+    )
     aligned_outline = [build_white_outline_frame(f, outline_px=outline_px) for f in aligned_raw]
 
     frame_h, frame_w, _ = aligned_raw[0].shape
@@ -499,6 +578,7 @@ def build_from_manifest(manifest_path: Path) -> int:
         return 1
 
     results: list[dict[str, Any]] = []
+    active_ids: set[str] = set()
     for entry in assets_spec:
         src_rel = str(entry["sourcePath"])
         src_path = manifest_path.parent / src_rel
@@ -506,12 +586,33 @@ def build_from_manifest(manifest_path: Path) -> int:
             print(f"[assets] 错误: 源素材不存在: {src_path}", file=sys.stderr)
             return 1
         roi = entry.get("roi")
-        frames_raw = extract_frames(src_path, roi=roi if isinstance(roi, list) else None)
-        item = process_single_entry(group, entry, frames_raw)
-        results.append(item)
-        print(
-            f"[assets] 完成 {item['id']} ({item['frameCount']} 帧, {item['frameWidth']}x{item['frameHeight']})"
+        erase_rects = entry.get("eraseRects")
+        frame_step = int(entry.get("frameStep", 1))
+        max_frames_raw = entry.get("maxFrames")
+        max_frames = int(max_frames_raw) if max_frames_raw is not None else None
+        frames_raw, auto_fps = extract_frames(
+            src_path,
+            roi=roi if isinstance(roi, list) else None,
+            erase_rects=erase_rects if isinstance(erase_rects, list) else None,
+            frame_step=frame_step,
+            max_frames=max_frames,
         )
+        item = process_single_entry(group, entry, frames_raw, auto_fps=auto_fps)
+        results.append(item)
+        active_ids.add(str(item["id"]))
+        print(
+            f"[assets] 完成 {item['id']} ({item['frameCount']} 帧, {item['frameWidth']}x{item['frameHeight']}, {item['fps']}fps)"
+        )
+
+    # 清理当前分组下不再属于 manifest 的旧 .webp 残留（如 M0-4 标定样板）
+    for variant_dir_name in ("raw-clean", "white-outline"):
+        variant_dir = PUBLIC_SPRITES_ROOT / group / variant_dir_name
+        if not variant_dir.exists():
+            continue
+        for webp_file in variant_dir.glob("*.webp"):
+            if webp_file.stem not in active_ids:
+                webp_file.unlink()
+                print(f"[assets] 已清理旧产物: {webp_file.relative_to(REPO_ROOT)}")
 
     out_manifest = {
         "schemaVersion": 1,
