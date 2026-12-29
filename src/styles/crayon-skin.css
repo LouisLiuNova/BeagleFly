@@ -69,6 +69,32 @@ a,
   box-shadow: 0 4px 0 0 var(--crayon-shadow);
 }
 
+.crayon-stage-frame {
+  border-radius: 18px 24px 20px 26px / 24px 18px 26px 20px;
+  border: 3px solid var(--crayon-ink);
+  box-shadow:
+    1px 8px 0 0 var(--crayon-shadow),
+    0 20px 48px -16px rgba(0, 0, 0, 0.22);
+}
+
+.crayon-cta-sketch {
+  border-radius: 28px 34px 30px 36px / 32px 28px 34px 30px;
+  border: 3px solid var(--crayon-ink);
+  box-shadow: 2px 5px 0 0 var(--crayon-shadow);
+}
+
+.crayon-tile-sketch {
+  border-radius: 15px 19px 16px 20px / 18px 15px 19px 16px;
+  border: 2.5px solid var(--crayon-ink);
+  box-shadow: 1px 3px 0 0 var(--crayon-shadow);
+}
+
+.crayon-chip-sketch {
+  border-radius: 22px 18px 24px 20px / 20px 24px 18px 22px;
+  border: 2px solid var(--crayon-ink);
+  box-shadow: 1px 2px 0 0 var(--crayon-shadow);
+}
+
 .crayon-card-soft {
   background-color: var(--surface-muted);
   color: var(--fg);

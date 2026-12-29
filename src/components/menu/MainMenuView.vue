@@ -88,56 +88,106 @@ function handleMuseumPreview() {
       aria-hidden="true"
       style="background: linear-gradient(180deg, var(--stage-sky-top) 0%, var(--stage-sky-bottom) 72%, var(--stage-wave-front) 100%);"
     >
-      <!-- 右上柔和暖阳与云朵（保持等比不拉伸变形） -->
+      <!-- 右上手绘暖阳与轻抖纸云（等比缩放不拉伸，crispEdges 轻二值锯齿笔触） -->
       <svg
         class="w-full h-full"
         viewBox="0 0 1280 720"
         preserveAspectRatio="xMidYMin slice"
         fill="none"
+        shape-rendering="crispEdges"
       >
-        <circle cx="1068" cy="148" r="56" fill="var(--accent)" fill-opacity="0.34" />
+        <!-- 手绘微不规则暖阳（双笔轻描） -->
         <path
-          d="M150 156 C132 156 126 132 146 126 C152 104 182 98 196 114 C212 94 256 92 270 114 C290 104 316 120 310 138 C330 138 332 158 310 158 L150 158 Z"
-          fill="var(--surface)"
-          fill-opacity="0.72"
+          d="M1070 90 C1106 86, 1132 114, 1128 148 C1126 184, 1096 206, 1064 202 C1032 200, 1010 172, 1016 138 C1020 108, 1042 94, 1070 90 Z"
+          fill="var(--accent)"
+          fill-opacity="0.38"
         />
         <path
-          d="M846 210 C834 210 830 194 844 190 C848 176 868 172 878 184 C888 170 918 168 928 184 C944 178 960 188 956 200 C970 200 972 212 956 212 L846 212 Z"
+          d="M1068 88 C1104 84, 1134 112, 1130 150 C1126 184, 1096 204, 1060 200"
+          stroke="var(--crayon-ink)"
+          stroke-opacity="0.24"
+          stroke-width="3"
+          stroke-dasharray="18 6 28 4"
+        />
+        <!-- 手绘轻抖纸云 -->
+        <path
+          d="M142 158 L342 160 C364 158, 366 132, 338 130 C340 106, 308 94, 288 106 C268 78, 224 80, 210 108 C184 94, 150 106, 150 128 C122 132, 120 156, 142 158 Z"
           fill="var(--surface)"
-          fill-opacity="0.52"
+          fill-opacity="0.78"
+          stroke="var(--crayon-ink)"
+          stroke-opacity="0.22"
+          stroke-width="3"
+          stroke-dasharray="32 4 20 4"
+        />
+        <path
+          d="M832 214 L978 212 C994 210, 992 192, 972 190 C968 172, 944 168, 932 182 C916 162, 884 164, 874 182 C854 176, 832 186, 834 198 C818 200, 816 212, 832 214 Z"
+          fill="var(--surface)"
+          fill-opacity="0.62"
+          stroke="var(--crayon-ink)"
+          stroke-opacity="0.18"
+          stroke-width="2.5"
         />
       </svg>
 
-      <!-- 后层缓浪 -->
+      <!-- 后层手绘缓浪 -->
       <svg
         class="anim-wave-drift-slow absolute bottom-0 left-[-6%] w-[114%] h-[39%]"
         viewBox="0 0 1440 240"
         preserveAspectRatio="none"
         fill="none"
+        shape-rendering="crispEdges"
       >
         <path
-          d="M0 44 Q120 14 240 42 T480 40 T720 46 T960 36 T1200 42 T1440 38 L1440 240 L0 240 Z"
+          d="M0 48 C84 26, 148 18, 236 34 C324 50, 400 62, 500 38 C596 16, 684 22, 776 42 C864 60, 956 34, 1052 26 C1152 18, 1232 52, 1332 42 C1380 36, 1412 32, 1440 38 L1440 240 L0 240 Z"
           fill="var(--stage-wave-back)"
+        />
+        <path
+          d="M0 48 C84 26, 148 18, 236 34 C324 50, 400 62, 500 38 C596 16, 684 22, 776 42 C864 60, 956 34, 1052 26 C1152 18, 1232 52, 1332 42 C1380 36, 1412 32, 1440 38"
+          fill="none"
+          stroke="var(--crayon-ink)"
+          stroke-opacity="0.16"
+          stroke-width="3"
+          stroke-dasharray="32 8 20 6"
         />
       </svg>
 
-      <!-- 前层手绘蜡笔波浪线 -->
+      <!-- 前层手绘微抖蜡笔波浪线 + 手点水花短撇 + 干刷涟漪 -->
       <svg
         class="anim-wave-drift absolute bottom-0 left-[-6%] w-[114%] h-[34%]"
         viewBox="0 0 1440 240"
         preserveAspectRatio="none"
         fill="none"
+        shape-rendering="crispEdges"
       >
         <path
-          d="M0 36 Q120 62 240 34 T480 38 T720 30 T960 42 T1200 34 T1440 38 L1440 240 L0 240 Z"
+          d="M0 36 C90 58, 184 68, 292 42 C384 20, 464 16, 556 40 C652 66, 744 56, 844 32 C948 8, 1028 44, 1132 42 C1232 40, 1324 12, 1440 36 L1440 240 L0 240 Z"
           fill="var(--stage-wave-front)"
         />
         <path
-          d="M0 36 Q120 62 240 34 T480 38 T720 30 T960 42 T1200 34 T1440 38"
+          d="M0 36 C90 58, 184 68, 292 42 C384 20, 464 16, 556 40 C652 66, 744 56, 844 32 C948 8, 1028 44, 1132 42 C1232 40, 1324 12, 1440 36"
           stroke="var(--crayon-ink)"
-          stroke-opacity="0.32"
-          stroke-width="4"
+          stroke-opacity="0.48"
+          stroke-width="4.5"
           stroke-linecap="round"
+          stroke-dasharray="48 3 26 2 60 3.5"
+        />
+        <!-- 随性手点浪花短撇 -->
+        <path
+          d="M428 16 l8 -9 M450 18 l4 -7 M914 14 l10 -8 M942 20 l6 -6 M1278 15 l7 -7"
+          stroke="var(--crayon-ink)"
+          stroke-opacity="0.38"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+        <!-- 柔和干刷水面涟漪 -->
+        <path
+          d="M136 86 Q184 78, 228 88 M592 98 Q652 90, 708 100 M1088 84 Q1148 76, 1196 88 M784 148 Q836 140, 888 150 M332 162 Q382 154, 426 164"
+          fill="none"
+          stroke="var(--surface)"
+          stroke-opacity="0.52"
+          stroke-width="3.2"
+          stroke-linecap="round"
+          stroke-dasharray="18 6 12 4"
         />
       </svg>
     </div>
@@ -160,7 +210,7 @@ function handleMuseumPreview() {
       <!-- 全屏唯一高饱和主行动按钮 -->
       <button
         type="button"
-        class="crayon-press crayon-hover-lift mt-6 sm:mt-7 inline-flex items-center justify-center gap-3 min-h-[58px] px-10 sm:px-12 rounded-full bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-[var(--primary-fg)] text-lg sm:text-xl font-bold border-[3px] border-[var(--crayon-ink)] shadow-[0_5px_0_0_var(--crayon-shadow)] cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ring)]"
+        class="crayon-press crayon-hover-lift crayon-cta-sketch mt-6 sm:mt-7 inline-flex items-center justify-center gap-3 min-h-[58px] px-10 sm:px-12 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-[var(--primary-fg)] text-lg sm:text-xl font-bold cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ring)]"
         @click="handleStart"
       >
         <Play class="w-5 h-5 fill-current shrink-0" aria-hidden="true" />
@@ -171,7 +221,7 @@ function handleMuseumPreview() {
       <div
         role="group"
         aria-label="游戏模式"
-        class="mt-3.5 inline-flex items-center gap-1 p-1 rounded-full bg-[var(--surface)]/88 border-2 border-[var(--crayon-ink)] shadow-[0_2px_0_0_var(--crayon-shadow)]"
+        class="crayon-chip-sketch mt-3.5 inline-flex items-center gap-1 p-1 bg-[var(--surface)]/90"
       >
         <button
           type="button"
@@ -257,7 +307,7 @@ function handleMuseumPreview() {
         <button
           type="button"
           aria-label="厘普改装黑店"
-          class="crayon-press crayon-hover-lift flex flex-col items-center justify-center w-16 h-16 rounded-[18px] bg-[var(--surface)] text-[var(--fg)] border-2 border-[var(--crayon-ink)] shadow-[0_3px_0_0_var(--crayon-shadow)] hover:bg-[var(--surface-hover)] cursor-pointer"
+          class="crayon-press crayon-hover-lift crayon-tile-sketch flex flex-col items-center justify-center w-16 h-16 bg-[var(--surface)] text-[var(--fg)] hover:bg-[var(--surface-hover)] cursor-pointer"
           @click="handleShopPreview"
         >
           <Store class="w-5 h-5 text-[var(--secondary)] mb-0.5" aria-hidden="true" />
@@ -267,7 +317,7 @@ function handleMuseumPreview() {
         <button
           type="button"
           aria-label="荣誉藏品柜"
-          class="crayon-press crayon-hover-lift flex flex-col items-center justify-center w-16 h-16 rounded-[18px] bg-[var(--surface)] text-[var(--fg)] border-2 border-[var(--crayon-ink)] shadow-[0_3px_0_0_var(--crayon-shadow)] hover:bg-[var(--surface-hover)] cursor-pointer"
+          class="crayon-press crayon-hover-lift crayon-tile-sketch flex flex-col items-center justify-center w-16 h-16 bg-[var(--surface)] text-[var(--fg)] hover:bg-[var(--surface-hover)] cursor-pointer"
           @click="handleMuseumPreview"
         >
           <Trophy class="w-5 h-5 text-[var(--primary)] mb-0.5" aria-hidden="true" />
