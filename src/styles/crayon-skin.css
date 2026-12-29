@@ -1,0 +1,129 @@
+/* 全局排版与移动端基础防护 */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--stage-desk);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (min-width: 1024px) {
+  html {
+    scrollbar-gutter: stable;
+  }
+}
+
+button,
+a,
+[role="button"],
+[role="switch"],
+[role="tab"],
+[role="slider"] {
+  touch-action: manipulation;
+}
+
+/* 全局 2px 高对比键盘焦点环 */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 预烘焙极轻微纸张颗粒底纹（静态 SVG data URI，零运行时 SVG filter） */
+.paper-grain {
+  position: relative;
+}
+
+.paper-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--paper-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ccircle cx='14' cy='22' r='1.1' fill='%23362820'/%3E%3Ccircle cx='48' cy='12' r='0.9' fill='%23362820'/%3E%3Ccircle cx='92' cy='28' r='1.2' fill='%23362820'/%3E%3Ccircle cx='28' cy='64' r='0.9' fill='%23362820'/%3E%3Ccircle cx='74' cy='58' r='1.1' fill='%23362820'/%3E%3Ccircle cx='106' cy='80' r='1.0' fill='%23362820'/%3E%3Ccircle cx='18' cy='102' r='1.0' fill='%23362820'/%3E%3Ccircle cx='60' cy='96' r='0.9' fill='%23362820'/%3E%3Ccircle cx='88' cy='108' r='1.1' fill='%23362820'/%3E%3Ccircle cx='36' cy='40' r='0.8' fill='%23362820'/%3E%3Ccircle cx='80' cy='14' r='0.8' fill='%23362820'/%3E%3Ccircle cx='110' cy='48' r='0.9' fill='%23362820'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  z-index: 0;
+}
+
+/* 蜡笔贴纸手绘圆角卡片（预烘焙九宫格风硬边描线 + 贴纸硬偏移投影） */
+.crayon-card {
+  background-color: var(--surface);
+  color: var(--fg);
+  border: 2.5px solid var(--crayon-ink);
+  border-radius: 18px 22px 19px 21px / 21px 18px 22px 19px;
+  box-shadow: 0 4px 0 0 var(--crayon-shadow);
+}
+
+.crayon-card-soft {
+  background-color: var(--surface-muted);
+  color: var(--fg);
+  border: 2px solid var(--border);
+  border-radius: 14px 18px 15px 17px / 17px 14px 18px 15px;
+}
+
+/* 仅授予壳层与活跃浮层的克制磨砂底，防穿底 */
+.crayon-sheet {
+  background-color: var(--surface-glass);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border: 2.5px solid var(--crayon-ink);
+  border-radius: 22px 26px 23px 25px / 25px 22px 26px 23px;
+  box-shadow: 0 8px 0 0 var(--crayon-shadow), 0 24px 48px -12px rgba(0, 0, 0, 0.28);
+}
+
+@media (max-width: 767px) {
+  .crayon-sheet {
+    backdrop-filter: blur(12px) saturate(125%);
+    -webkit-backdrop-filter: blur(12px) saturate(125%);
+  }
+}
+
+.crayon-pill {
+  border: 2px solid var(--crayon-ink);
+  border-radius: 9999px;
+  box-shadow: 0 2px 0 0 var(--crayon-shadow);
+}
+
+.crayon-hud-shell {
+  background-color: color-mix(in srgb, var(--surface) 86%, transparent);
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  border: 2px solid var(--crayon-ink);
+  border-radius: 9999px;
+  box-shadow: 0 3px 0 0 var(--crayon-shadow);
+}
+
+/* 预烘焙 SVG 九宫格手绘边框（供关键装饰面板按需使用） */
+.crayon-sketch-frame {
+  border: 10px solid transparent;
+  border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M10 3 C22 1.8, 38 4.1, 50 3 C56 3.5, 57 7, 57 12 C58.2 24, 55.8 38, 57 50 C56.5 55.5, 53 57, 48 57 C36 58.2, 22 55.8, 10 57 C4.5 56.5, 3 53, 3 48 C1.8 36, 4.2 22, 3 10 C3.5 4.8, 6 3.2, 10 3 Z' fill='none' stroke='%237B6655' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' stroke-dasharray='18 1.5 14 1.2'/%3E%3C/svg%3E");
+  border-image-slice: 14;
+  border-image-repeat: round;
+}
+
+.touch-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.safe-area-pad {
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-right: max(12px, env(safe-area-inset-right));
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  padding-left: max(12px, env(safe-area-inset-left));
+}

@@ -1,0 +1,23 @@
+[project]
+name = "beaglefly-scripts"
+version = "0.1.0"
+description = "BeagleFly asset matting, sprite atlas packing, and offline font subsetting scripts."
+requires-python = ">=3.12"
+dependencies = [
+  "pillow>=11.0",
+  "numpy>=2.0",
+  "scipy>=1.14",
+  "opencv-python-headless>=4.10",
+  "fonttools>=4.55",
+  "brotli>=1.1",
+]
+
+[project.optional-dependencies]
+# 复杂彩色壁纸前景分割可选依赖（M0-5/M3-1 使用 rembg_anime 模式时安装）
+anime = [
+  "rembg>=2.0.59",
+  "onnxruntime>=1.19",
+]
+
+[tool.uv]
+package = false

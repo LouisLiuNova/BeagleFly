@@ -1,0 +1,140 @@
+:root {
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 100ms;
+  --dur-control: 160ms;
+  --dur-overlay: 220ms;
+}
+
+/* 主题切换瞬时关停零散过渡，防止残影 */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* View Transition 统一交叉淡入 */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: var(--ease-out-quint);
+}
+
+/* 合成层微交互：轻按压反馈 */
+.crayon-press {
+  transition:
+    transform var(--dur-press) var(--ease-out-quint),
+    background-color var(--dur-control) var(--ease-out-quint),
+    border-color var(--dur-control) var(--ease-out-quint),
+    box-shadow var(--dur-press) var(--ease-out-quint);
+}
+
+.crayon-press:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: translateY(2px) scale(0.98);
+}
+
+@media (hover: hover) {
+  .crayon-hover-lift:hover:not(:disabled):not([aria-disabled="true"]) {
+    transform: translateY(-1px);
+  }
+}
+
+/* 浮层入场/退场 */
+@keyframes overlay-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gentle-bob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes wave-drift {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(-18px);
+  }
+}
+
+.anim-overlay-in {
+  animation: overlay-fade-in var(--dur-overlay) var(--ease-out-quint) both;
+}
+
+.anim-dialog-in {
+  animation: dialog-pop-in var(--dur-overlay) var(--ease-drawer) both;
+}
+
+.anim-gentle-bob {
+  animation: gentle-bob 3.6s ease-in-out infinite;
+}
+
+.anim-wave-drift {
+  animation: wave-drift 7.5s ease-in-out infinite;
+}
+
+.anim-wave-drift-slow {
+  animation: wave-drift 11s ease-in-out infinite reverse;
+}
+
+/* 减弱透明偏好降级为不透明实体底色 */
+@media (prefers-reduced-transparency: reduce) {
+  .crayon-sheet,
+  .crayon-hud-shell {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: var(--surface-sheet);
+  }
+}
+
+/* 全链路减弱动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0ms !important;
+  }
+
+  .anim-overlay-in,
+  .anim-dialog-in,
+  .anim-gentle-bob,
+  .anim-wave-drift,
+  .anim-wave-drift-slow {
+    animation: none !important;
+  }
+
+  .crayon-press,
+  .crayon-hover-lift {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+
+  .crayon-press:active:not(:disabled):not([aria-disabled="true"]),
+  .crayon-hover-lift:hover:not(:disabled):not([aria-disabled="true"]) {
+    transform: none !important;
+  }
+}
