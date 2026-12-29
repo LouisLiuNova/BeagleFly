@@ -1,25 +1,344 @@
 {
   "schemaVersion": 1,
   "group": "official",
-  "containsDemoFixtures": true,
-  "note": "当前图集为 M0-4 管线标定样板，待 M0-5 接入《暹罗厘普》官方原图素材后重新运行覆盖。",
+  "containsDemoFixtures": false,
   "assets": [
     {
-      "id": "fixture-bone-bounce",
-      "name": "管线标定样板 · 弹跳肉骨头",
-      "category": "item",
-      "description": "非 IP 纯几何蜡笔标定动画（6 帧），用于验证 floodfill 除白底与欧氏距离变换微白边对齐。",
-      "isDemoFixture": true,
+      "id": "duodong-swim",
+      "name": "比格多栋 · 墨镜掀镜（默认/巡航）",
+      "category": "character",
+      "description": "SigStick《暹罗厘普 动态版》26 帧动态 WebP（抽为 13 帧，淘汰同动作静态图）。表面巡航默认与主菜单贴纸位。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 13,
+      "fps": 10.0,
+      "frameWidth": 190,
+      "frameHeight": 198,
+      "cols": 4,
+      "rows": 4,
+      "sheetWidth": 760,
+      "sheetHeight": 792,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-swim.webp",
+          "bytes": 105556
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-swim.webp",
+          "bytes": 127494
+        }
+      }
+    },
+    {
+      "id": "duodong-mad-run",
+      "name": "比格多栋 · 怪叫发疯奔跑（werwer）",
+      "category": "character",
+      "description": "官方微博 @暹罗厘普 第 14 弹（1000×1000 纯白底无字一手原图）。破水狂喜/冲刺状态绝配。",
+      "isDemoFixture": false,
       "mattingMode": "floodfill",
       "normalizedStyle": false,
       "outlinePx": 5,
-      "frameCount": 6,
-      "fps": 8.0,
-      "frameWidth": 120,
-      "frameHeight": 88,
-      "cols": 3,
-      "rows": 2,
-      "sheetWidth": 360,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 164,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 164,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-mad-run.webp",
+          "bytes": 7272
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-mad-run.webp",
+          "bytes": 10346
+        }
+      }
+    },
+    {
+      "id": "duodong-dive",
+      "name": "比格多栋 · 闭眼俯冲（深潜蓄力）",
+      "category": "character",
+      "description": "SigStick《暹羅普厘》512px 100% 透明底 PNG（淘汰低透明 WebP 副本，保留原画浅色俯冲残影）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 172,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 172,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-dive.webp",
+          "bytes": 5996
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-dive.webp",
+          "bytes": 7720
+        }
+      }
+    },
+    {
+      "id": "duodong-launch",
+      "name": "比格多栋 · 跃起飞扑（破水高飞）",
+      "category": "character",
+      "description": "SigStick《比格大王》大耳后扬飞扑姿态（淘汰近似动作副本）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 162,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 162,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-launch.webp",
+          "bytes": 7028
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-launch.webp",
+          "bytes": 10086
+        }
+      }
+    },
+    {
+      "id": "duodong-glide",
+      "name": "比格多栋 · 大耳展开（空中滑翔）",
+      "category": "character",
+      "description": "SigStick《比格大王》裁去底部云朵与左下残影，保留大耳滑翔本体。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 160,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 160,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-glide.webp",
+          "bytes": 7648
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-glide.webp",
+          "bytes": 11774
+        }
+      }
+    },
+    {
+      "id": "duodong-devil-glide",
+      "name": "比格多栋 · 恶魔小翅膀滑翔",
+      "category": "character",
+      "description": "SigStick《比格大王》512px 纯白底，适配 W12 赛博霓虹恶魔狗夜市。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 182,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 182,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-devil-glide.webp",
+          "bytes": 8816
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-devil-glide.webp",
+          "bytes": 12128
+        }
+      }
+    },
+    {
+      "id": "duodong-hurt",
+      "name": "比格多栋 · 含泪大哭（受伤破防）",
+      "category": "character",
+      "description": "SigStick《多棟4️⃣》512px 白底转透明静图（淘汰灰底实拍副本）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 190,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 190,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-hurt.webp",
+          "bytes": 8236
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-hurt.webp",
+          "bytes": 10780
+        }
+      }
+    },
+    {
+      "id": "duodong-star-cry",
+      "name": "比格多栋 · 星星眼委屈搓手",
+      "category": "character",
+      "description": "官方微博 @暹罗厘普 第 14 弹（1000×1001 纯白底无字一手原图）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 186,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 186,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-star-cry.webp",
+          "bytes": 9446
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-star-cry.webp",
+          "bytes": 11706
+        }
+      }
+    },
+    {
+      "id": "duodong-angry-fist",
+      "name": "比格多栋 · 握拳生气",
+      "category": "character",
+      "description": "花瓣网免抠原图（658×640 高清透明底无字静图）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 194,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 194,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-angry-fist.webp",
+          "bytes": 8168
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-angry-fist.webp",
+          "bytes": 10504
+        }
+      }
+    },
+    {
+      "id": "duodong-cool-point",
+      "name": "比格多栋 · 大耳斜眼酷指",
+      "category": "character",
+      "description": "小红书 1080px 透明底免抠合集 P3（精准裁剪 100% 去水印）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 154,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 154,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-cool-point.webp",
+          "bytes": 7400
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-cool-point.webp",
+          "bytes": 9452
+        }
+      }
+    },
+    {
+      "id": "duodong-panic-head",
+      "name": "比格多栋 · 抱头崩溃",
+      "category": "character",
+      "description": "小红书 1080×1440 透明底动作格右上格精准提取（完整无截边、零水印）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 176,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
       "sheetHeight": 176,
       "anchor": {
         "x": 0.5,
@@ -27,44 +346,1100 @@
       },
       "variants": {
         "white-outline": {
-          "path": "/sprites/official/white-outline/fixture-bone-bounce.webp",
-          "bytes": 12024
+          "path": "/sprites/official/white-outline/duodong-panic-head.webp",
+          "bytes": 10148
         },
         "raw-clean": {
-          "path": "/sprites/official/raw-clean/fixture-bone-bounce.webp",
-          "bytes": 8076
+          "path": "/sprites/official/raw-clean/duodong-panic-head.webp",
+          "bytes": 11930
         }
       }
     },
     {
-      "id": "fixture-dark-badge",
-      "name": "管线标定样板 · 深色星标徽章",
-      "category": "subelement",
-      "description": "非 IP 深炭色几何徽章（4 帧），模拟深色耳朵/黑脸在霓虹夜市与太空背景下的边缘辨识度。",
-      "isDemoFixture": true,
+      "id": "duodong-punch-earth",
+      "name": "比格多栋 · 一拳捶爆地球",
+      "category": "character",
+      "description": "小红书 1080×1440 透明底动作格左上格精准提取（完整无截边、零水印）。",
+      "isDemoFixture": false,
       "mattingMode": "alpha_keep",
       "normalizedStyle": false,
-      "outlinePx": 6,
-      "frameCount": 4,
-      "fps": 6.0,
-      "frameWidth": 116,
-      "frameHeight": 118,
-      "cols": 2,
-      "rows": 2,
-      "sheetWidth": 232,
-      "sheetHeight": 236,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 172,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 172,
       "anchor": {
         "x": 0.5,
         "y": 0.5
       },
       "variants": {
         "white-outline": {
-          "path": "/sprites/official/white-outline/fixture-dark-badge.webp",
-          "bytes": 9920
+          "path": "/sprites/official/white-outline/duodong-punch-earth.webp",
+          "bytes": 10226
         },
         "raw-clean": {
-          "path": "/sprites/official/raw-clean/fixture-dark-badge.webp",
-          "bytes": 5526
+          "path": "/sprites/official/raw-clean/duodong-punch-earth.webp",
+          "bytes": 14860
+        }
+      }
+    },
+    {
+      "id": "duodong-thumbsup",
+      "name": "比格多栋 · 竖大拇指",
+      "category": "character",
+      "description": "SigStick《暹罗厘普 动态版》3 帧动态 WebP。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 3,
+      "fps": 6.0,
+      "frameWidth": 198,
+      "frameHeight": 160,
+      "cols": 2,
+      "rows": 2,
+      "sheetWidth": 396,
+      "sheetHeight": 320,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-thumbsup.webp",
+          "bytes": 23458
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-thumbsup.webp",
+          "bytes": 28604
+        }
+      }
+    },
+    {
+      "id": "duodong-dance",
+      "name": "比格多栋 · 开心摇摆舞",
+      "category": "character",
+      "description": "SigStick《暹羅釐普1》8 帧透明底真 APNG（淘汰 240px 低清 GIF 副本）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 8,
+      "fps": 10.0,
+      "frameWidth": 166,
+      "frameHeight": 180,
+      "cols": 3,
+      "rows": 3,
+      "sheetWidth": 498,
+      "sheetHeight": 540,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-dance.webp",
+          "bytes": 51212
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-dance.webp",
+          "bytes": 50030
+        }
+      }
+    },
+    {
+      "id": "duodong-sleep-bed",
+      "name": "比格多栋 · 盖被睡觉+闹钟",
+      "category": "character",
+      "description": "SigStick《暹羅釐普1》8 帧透明底真 APNG，适配 W13 睡梦海。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 8,
+      "fps": 8.0,
+      "frameWidth": 198,
+      "frameHeight": 186,
+      "cols": 3,
+      "rows": 3,
+      "sheetWidth": 594,
+      "sheetHeight": 558,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-sleep-bed.webp",
+          "bytes": 78956
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-sleep-bed.webp",
+          "bytes": 87698
+        }
+      }
+    },
+    {
+      "id": "duodong-piano",
+      "name": "比格多栋 · 弹钢琴与音符",
+      "category": "character",
+      "description": "SigStick《n》500px 透明底无字静图，含蓝钢琴与手绘音符。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 170,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 170,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-piano.webp",
+          "bytes": 8504
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-piano.webp",
+          "bytes": 11980
+        }
+      }
+    },
+    {
+      "id": "family-group",
+      "name": "四荤一素 · 全家福合影",
+      "category": "partner",
+      "description": "花瓣网 658×231 纯透明底无字官方全家福。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 358,
+      "frameHeight": 140,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 358,
+      "sheetHeight": 140,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/family-group.webp",
+          "bytes": 16198
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/family-group.webp",
+          "bytes": 21182
+        }
+      }
+    },
+    {
+      "id": "duo-xiuzhen-duodong",
+      "name": "秀珍与多栋 · 贴贴挥手",
+      "category": "partner",
+      "description": "花瓣网微博源动图（4 帧真 GIF 透明底）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 4,
+      "fps": 8.0,
+      "frameWidth": 198,
+      "frameHeight": 140,
+      "cols": 2,
+      "rows": 2,
+      "sheetWidth": 396,
+      "sheetHeight": 280,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duo-xiuzhen-duodong.webp",
+          "bytes": 34752
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duo-xiuzhen-duodong.webp",
+          "bytes": 39394
+        }
+      }
+    },
+    {
+      "id": "duo-xiuzhen-hug-duodong",
+      "name": "秀珍抱紧哭泣多栋",
+      "category": "partner",
+      "description": "官方微博 @暹罗厘普 第 14 弹（1000×1001 纯白底无字一手原图）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 192,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 192,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duo-xiuzhen-hug-duodong.webp",
+          "bytes": 9290
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duo-xiuzhen-hug-duodong.webp",
+          "bytes": 11934
+        }
+      }
+    },
+    {
+      "id": "partner-xiaohe",
+      "name": "鹈鹕 · 小河（大黄嘴站姿）",
+      "category": "partner",
+      "description": "SigStick《暹罗厘普 动态版》4 帧动态 WebP。高空云端合体伙伴。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 4,
+      "fps": 6.0,
+      "frameWidth": 198,
+      "frameHeight": 198,
+      "cols": 2,
+      "rows": 2,
+      "sheetWidth": 396,
+      "sheetHeight": 396,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiaohe.webp",
+          "bytes": 28494
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiaohe.webp",
+          "bytes": 35598
+        }
+      }
+    },
+    {
+      "id": "partner-xiaohe-run",
+      "name": "鹈鹕 · 小河开心奔跑",
+      "category": "partner",
+      "description": "小红书 1080px 透明底免抠合集 P7（裁至主体框 100% 去水印）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 178,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 178,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiaohe-run.webp",
+          "bytes": 7116
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiaohe-run.webp",
+          "bytes": 9214
+        }
+      }
+    },
+    {
+      "id": "partner-xiaohe-cup",
+      "name": "鹈鹕 · 小河叼水杯",
+      "category": "partner",
+      "description": "SigStick《暹罗厘普 动态版》512px 10 帧动态 WebP（淘汰 2 份 320px 重复副本）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 10,
+      "fps": 8.0,
+      "frameWidth": 198,
+      "frameHeight": 188,
+      "cols": 4,
+      "rows": 3,
+      "sheetWidth": 792,
+      "sheetHeight": 564,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiaohe-cup.webp",
+          "bytes": 58414
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiaohe-cup.webp",
+          "bytes": 76046
+        }
+      }
+    },
+    {
+      "id": "partner-xiaohe-cry",
+      "name": "鹈鹕 · 小河坐地流泪",
+      "category": "partner",
+      "description": "官方微博 @暹罗厘普 第 14 弹（1001×1001 纯白底无字一手原图）。合体替身挡刀退场绝配。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 144,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 144,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiaohe-cry.webp",
+          "bytes": 6614
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiaohe-cry.webp",
+          "bytes": 9256
+        }
+      }
+    },
+    {
+      "id": "partner-zhangtianzhong",
+      "name": "胡萝卜 · 张田中（厌世摇摆）",
+      "category": "partner",
+      "description": "SigStick《暹罗厘普 动态版》512px 12 帧动态 WebP（淘汰 320px 同动作副本）。深水区合体伙伴。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 12,
+      "fps": 8.0,
+      "frameWidth": 142,
+      "frameHeight": 198,
+      "cols": 4,
+      "rows": 3,
+      "sheetWidth": 568,
+      "sheetHeight": 594,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-zhangtianzhong.webp",
+          "bytes": 60602
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-zhangtianzhong.webp",
+          "bytes": 76730
+        }
+      }
+    },
+    {
+      "id": "partner-zhangtianzhong-lie",
+      "name": "胡萝卜 · 张田中摆烂躺",
+      "category": "partner",
+      "description": "官方微博 @暹罗厘普 第 14 弹（1001×1001 纯白底无字一手原图）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 180,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 180,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-zhangtianzhong-lie.webp",
+          "bytes": 7544
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-zhangtianzhong-lie.webp",
+          "bytes": 10114
+        }
+      }
+    },
+    {
+      "id": "partner-zhangtianzhong-globe",
+      "name": "胡萝卜 · 张田中地球仪哭",
+      "category": "partner",
+      "description": "SigStick《暹羅釐普2》5 帧透明底真 APNG。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 5,
+      "fps": 8.0,
+      "frameWidth": 198,
+      "frameHeight": 182,
+      "cols": 3,
+      "rows": 2,
+      "sheetWidth": 594,
+      "sheetHeight": 364,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-zhangtianzhong-globe.webp",
+          "bytes": 35720
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-zhangtianzhong-globe.webp",
+          "bytes": 40552
+        }
+      }
+    },
+    {
+      "id": "partner-xiuzhen",
+      "name": "粉兔 · 秀珍（捧脸飞心）",
+      "category": "partner",
+      "description": "SigStick《暹罗厘普 动态版》4 帧动态 WebP。分界表面合体伙伴。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 4,
+      "fps": 6.0,
+      "frameWidth": 198,
+      "frameHeight": 178,
+      "cols": 2,
+      "rows": 2,
+      "sheetWidth": 396,
+      "sheetHeight": 356,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiuzhen.webp",
+          "bytes": 26280
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiuzhen.webp",
+          "bytes": 32958
+        }
+      }
+    },
+    {
+      "id": "partner-xiuzhen-walk",
+      "name": "粉兔 · 秀珍四足溜达",
+      "category": "partner",
+      "description": "SigStick《暹罗厘普 动态版》512px 3 帧动态 WebP。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 3,
+      "fps": 6.0,
+      "frameWidth": 198,
+      "frameHeight": 196,
+      "cols": 2,
+      "rows": 2,
+      "sheetWidth": 396,
+      "sheetHeight": 392,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiuzhen-walk.webp",
+          "bytes": 25754
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiuzhen-walk.webp",
+          "bytes": 32338
+        }
+      }
+    },
+    {
+      "id": "partner-xiuzhen-heart",
+      "name": "粉兔 · 秀珍捧爱心与信封",
+      "category": "partner",
+      "description": "官方微博 @暹罗厘普 第 14 弹（1001×1001 纯白底无字一手原图）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 178,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 178,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiuzhen-heart.webp",
+          "bytes": 8996
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiuzhen-heart.webp",
+          "bytes": 11906
+        }
+      }
+    },
+    {
+      "id": "partner-xiuzhen-peek",
+      "name": "粉兔 · 秀珍大眼探头",
+      "category": "partner",
+      "description": "小红书 1080px 透明底免抠合集 P6（精准裁剪 100% 去水印）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 140,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 140,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiuzhen-peek.webp",
+          "bytes": 7754
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiuzhen-peek.webp",
+          "bytes": 9982
+        }
+      }
+    },
+    {
+      "id": "npc-lipu",
+      "name": "暹罗猫 · 厘普（店长墨镜）",
+      "category": "partner",
+      "description": "SigStick《暹罗厘普 动态版》12 帧动态 WebP。黑店店长核心帧。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 12,
+      "fps": 8.0,
+      "frameWidth": 166,
+      "frameHeight": 198,
+      "cols": 4,
+      "rows": 3,
+      "sheetWidth": 664,
+      "sheetHeight": 594,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/npc-lipu.webp",
+          "bytes": 94898
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/npc-lipu.webp",
+          "bytes": 115050
+        }
+      }
+    },
+    {
+      "id": "npc-lipu-wave",
+      "name": "暹罗猫 · 厘普（挥手招呼）",
+      "category": "partner",
+      "description": "SigStick《暹罗厘普 动态版》512px 4 帧动态 WebP（淘汰 240px GIF 副本）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 4,
+      "fps": 6.0,
+      "frameWidth": 198,
+      "frameHeight": 198,
+      "cols": 2,
+      "rows": 2,
+      "sheetWidth": 396,
+      "sheetHeight": 396,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/npc-lipu-wave.webp",
+          "bytes": 36172
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/npc-lipu-wave.webp",
+          "bytes": 43048
+        }
+      }
+    },
+    {
+      "id": "npc-lipu-laugh",
+      "name": "暹罗猫 · 厘普大笑吐槽秀珍",
+      "category": "partner",
+      "description": "官方微博 @暹罗厘普 第 14 弹（1001×1000 纯白底无字一手原图）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 192,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 192,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/npc-lipu-laugh.webp",
+          "bytes": 9176
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/npc-lipu-laugh.webp",
+          "bytes": 12336
+        }
+      }
+    },
+    {
+      "id": "npc-lipu-scream",
+      "name": "暹罗猫 · 厘普张嘴怪叫",
+      "category": "partner",
+      "description": "官方微博 @暹罗厘普 第 14 弹（1000×1001 纯白底无字一手原图）。黑店发疯吐槽神图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 164,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 164,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/npc-lipu-scream.webp",
+          "bytes": 7590
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/npc-lipu-scream.webp",
+          "bytes": 10060
+        }
+      }
+    },
+    {
+      "id": "npc-lipu-sideeye",
+      "name": "暹罗猫 · 厘普无语斜视",
+      "category": "partner",
+      "description": "官方微博 @暹罗厘普 第 14 弹（1000×1001 纯白底无字一手原图）。黑店余额不足吐槽。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 144,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 144,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/npc-lipu-sideeye.webp",
+          "bytes": 7024
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/npc-lipu-sideeye.webp",
+          "bytes": 8890
+        }
+      }
+    },
+    {
+      "id": "npc-lipu-sad",
+      "name": "暹罗猫 · 厘普委屈巴巴",
+      "category": "partner",
+      "description": "小红书 1080px 透明底免抠合集 P4（精准裁剪 100% 去水印）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 188,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 188,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/npc-lipu-sad.webp",
+          "bytes": 8814
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/npc-lipu-sad.webp",
+          "bytes": 10860
+        }
+      }
+    },
+    {
+      "id": "npc-lipu-cheer",
+      "name": "暹罗猫 · 厘普开心举手",
+      "category": "partner",
+      "description": "小红书 400×476 纯透明底无字静图。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 170,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 170,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/npc-lipu-cheer.webp",
+          "bytes": 8350
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/npc-lipu-cheer.webp",
+          "bytes": 11620
+        }
+      }
+    },
+    {
+      "id": "npc-lipu-sleep",
+      "name": "暹罗猫 · 厘普卷被睡觉",
+      "category": "partner",
+      "description": "SigStick《暹羅釐普1》17 帧透明底 APNG 抽为 9 帧。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 9,
+      "fps": 8.0,
+      "frameWidth": 198,
+      "frameHeight": 178,
+      "cols": 3,
+      "rows": 3,
+      "sheetWidth": 594,
+      "sheetHeight": 534,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/npc-lipu-sleep.webp",
+          "bytes": 45250
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/npc-lipu-sleep.webp",
+          "bytes": 50032
+        }
+      }
+    },
+    {
+      "id": "npc-lipu-leap",
+      "name": "暹罗猫 · 厘普飞扑",
+      "category": "partner",
+      "description": "小红书透明底表情包合集（擦除右下角微水印）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 154,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 154,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/npc-lipu-leap.webp",
+          "bytes": 6974
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/npc-lipu-leap.webp",
+          "bytes": 13290
+        }
+      }
+    },
+    {
+      "id": "item-official-sun",
+      "name": "官方副元素 · 手绘小太阳（纯孤立）",
+      "category": "item",
+      "description": "小红书 1080px 透明底图精准切出（纯孤立官方手绘太阳，零角色粘连）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 4,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 160,
+      "frameHeight": 142,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 160,
+      "sheetHeight": 142,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/item-official-sun.webp",
+          "bytes": 5388
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/item-official-sun.webp",
+          "bytes": 7396
+        }
+      }
+    },
+    {
+      "id": "item-official-butterfly",
+      "name": "官方副元素 · 粉色小蝴蝶（纯孤立）",
+      "category": "item",
+      "description": "小红书 1080px 透明底图精准切出（纯孤立官方手绘蝴蝶，零角色粘连）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 4,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 142,
+      "frameHeight": 144,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 142,
+      "sheetHeight": 144,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/item-official-butterfly.webp",
+          "bytes": 4128
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/item-official-butterfly.webp",
+          "bytes": 5914
+        }
+      }
+    },
+    {
+      "id": "item-slipper-duodong",
+      "name": "官方样板 · 洞洞鞋拖鞋",
+      "category": "item",
+      "description": "SigStick《比格多栋 更多贴纸》512px（剥离外白边生成像素级对齐双版本）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 4,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 160,
+      "frameHeight": 104,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 160,
+      "sheetHeight": 104,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/item-slipper-duodong.webp",
+          "bytes": 4256
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/item-slipper-duodong.webp",
+          "bytes": 6068
+        }
+      }
+    },
+    {
+      "id": "item-cup-duodong",
+      "name": "官方样板 · 捧水杯流泪",
+      "category": "item",
+      "description": "SigStick《比格多栋 更多贴纸》512px。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 4,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 154,
+      "frameHeight": 160,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 154,
+      "sheetHeight": 160,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/item-cup-duodong.webp",
+          "bytes": 7728
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/item-cup-duodong.webp",
+          "bytes": 10142
+        }
+      }
+    },
+    {
+      "id": "item-burger-duodong",
+      "name": "官方样板 · 大汉堡",
+      "category": "item",
+      "description": "SigStick《比格多栋 更多贴纸》512px。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 4,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 160,
+      "frameHeight": 150,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 160,
+      "sheetHeight": 150,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/item-burger-duodong.webp",
+          "bytes": 7656
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/item-burger-duodong.webp",
+          "bytes": 9756
+        }
+      }
+    },
+    {
+      "id": "item-question-duodong",
+      "name": "官方样板 · 问号困惑",
+      "category": "item",
+      "description": "SigStick《比格多栋 更多贴纸》512px。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 4,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 150,
+      "frameHeight": 160,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 150,
+      "sheetHeight": 160,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/item-question-duodong.webp",
+          "bytes": 6596
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/item-question-duodong.webp",
+          "bytes": 7990
         }
       }
     }
