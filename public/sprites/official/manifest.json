@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "group": "official",
+  "containsDemoFixtures": true,
+  "note": "当前图集为 M0-4 管线标定样板，待 M0-5 接入《暹罗厘普》官方原图素材后重新运行覆盖。",
+  "assets": [
+    {
+      "id": "fixture-bone-bounce",
+      "name": "管线标定样板 · 弹跳肉骨头",
+      "category": "item",
+      "description": "非 IP 纯几何蜡笔标定动画（6 帧），用于验证 floodfill 除白底与欧氏距离变换微白边对齐。",
+      "isDemoFixture": true,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 6,
+      "fps": 8.0,
+      "frameWidth": 120,
+      "frameHeight": 88,
+      "cols": 3,
+      "rows": 2,
+      "sheetWidth": 360,
+      "sheetHeight": 176,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/fixture-bone-bounce.webp",
+          "bytes": 12024
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/fixture-bone-bounce.webp",
+          "bytes": 8076
+        }
+      }
+    },
+    {
+      "id": "fixture-dark-badge",
+      "name": "管线标定样板 · 深色星标徽章",
+      "category": "subelement",
+      "description": "非 IP 深炭色几何徽章（4 帧），模拟深色耳朵/黑脸在霓虹夜市与太空背景下的边缘辨识度。",
+      "isDemoFixture": true,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 6,
+      "frameCount": 4,
+      "fps": 6.0,
+      "frameWidth": 116,
+      "frameHeight": 118,
+      "cols": 2,
+      "rows": 2,
+      "sheetWidth": 232,
+      "sheetHeight": 236,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/fixture-dark-badge.webp",
+          "bytes": 9920
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/fixture-dark-badge.webp",
+          "bytes": 5526
+        }
+      }
+    }
+  ]
+}
