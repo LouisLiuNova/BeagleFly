@@ -1,0 +1,36 @@
+{
+  "name": "beaglefly",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An offline-first Web/PWA roguelite arcade game featuring dive-to-launch water/air physics, persistent upgrades, and Beagle Duodong (LIPU FRIENDS).",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 54174",
+    "typecheck": "vue-tsc --noEmit",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest"
+  },
+  "dependencies": {
+    "idb-keyval": "^6.2.1",
+    "lucide-vue-next": "^0.511.0",
+    "reka-ui": "^2.2.1",
+    "valibot": "^1.0.0",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.6",
+    "@types/node": "^22.15.18",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "@vue/test-utils": "^2.4.6",
+    "happy-dom": "^17.4.6",
+    "tailwindcss": "^4.1.6",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vite-plugin-pwa": "^1.0.0",
+    "vitest": "^3.1.3",
+    "vue-tsc": "^2.2.10"
+  }
+}
