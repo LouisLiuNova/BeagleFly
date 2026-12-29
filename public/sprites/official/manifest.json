@@ -1442,6 +1442,838 @@
           "bytes": 7990
         }
       }
+    },
+    {
+      "id": "duodong-rub-fist",
+      "name": "比格多栋 · 双手搓拳撒娇",
+      "category": "character",
+      "description": "微信 480×480 高清动态包（6 帧）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 6,
+      "fps": 7.1,
+      "frameWidth": 198,
+      "frameHeight": 196,
+      "cols": 3,
+      "rows": 2,
+      "sheetWidth": 594,
+      "sheetHeight": 392,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-rub-fist.webp",
+          "bytes": 47650
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-rub-fist.webp",
+          "bytes": 61330
+        }
+      }
+    },
+    {
+      "id": "partner-xiaohe-bounce",
+      "name": "鹈鹕 · 小河仰天抖动",
+      "category": "partner",
+      "description": "微信 480×480 高清动态包（6 帧，第二篇补齐）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 6,
+      "fps": 7.1,
+      "frameWidth": 198,
+      "frameHeight": 186,
+      "cols": 3,
+      "rows": 2,
+      "sheetWidth": 594,
+      "sheetHeight": 372,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiaohe-bounce.webp",
+          "bytes": 30902
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiaohe-bounce.webp",
+          "bytes": 38420
+        }
+      }
+    },
+    {
+      "id": "partner-zhangtianzhong-bounce",
+      "name": "胡萝卜 · 张田中原地蹦跳",
+      "category": "partner",
+      "description": "微信 480×480 高清动态包（6 帧）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 6,
+      "fps": 7.1,
+      "frameWidth": 160,
+      "frameHeight": 198,
+      "cols": 3,
+      "rows": 2,
+      "sheetWidth": 480,
+      "sheetHeight": 396,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-zhangtianzhong-bounce.webp",
+          "bytes": 27624
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-zhangtianzhong-bounce.webp",
+          "bytes": 30442
+        }
+      }
+    },
+    {
+      "id": "partner-xiuzhen-bounce",
+      "name": "粉兔 · 秀珍双手比心摇摆",
+      "category": "partner",
+      "description": "微信 480×480 高清动态包（6 帧）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 6,
+      "fps": 7.1,
+      "frameWidth": 182,
+      "frameHeight": 198,
+      "cols": 3,
+      "rows": 2,
+      "sheetWidth": 546,
+      "sheetHeight": 396,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiuzhen-bounce.webp",
+          "bytes": 41142
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiuzhen-bounce.webp",
+          "bytes": 51168
+        }
+      }
+    },
+    {
+      "id": "npc-lipu-rub-fist",
+      "name": "暹罗猫 · 厘普邪笑搓拳",
+      "category": "partner",
+      "description": "微信 480×480 高清动态包（6 帧，黑店老板绝配）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 6,
+      "fps": 7.1,
+      "frameWidth": 188,
+      "frameHeight": 198,
+      "cols": 3,
+      "rows": 2,
+      "sheetWidth": 564,
+      "sheetHeight": 396,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/npc-lipu-rub-fist.webp",
+          "bytes": 40916
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/npc-lipu-rub-fist.webp",
+          "bytes": 51714
+        }
+      }
+    },
+    {
+      "id": "duodong-scream-gif",
+      "name": "比格多栋 · 转身尖叫（动态）",
+      "category": "character",
+      "description": "微信透明动图（61 帧抽为 12 帧，动态 werwer 尖叫）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 12,
+      "fps": 4.9,
+      "frameWidth": 170,
+      "frameHeight": 198,
+      "cols": 4,
+      "rows": 3,
+      "sheetWidth": 680,
+      "sheetHeight": 594,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-scream-gif.webp",
+          "bytes": 54720
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-scream-gif.webp",
+          "bytes": 55840
+        }
+      }
+    },
+    {
+      "id": "duodong-wiggle",
+      "name": "比格多栋 · 扭屁股抖大耳",
+      "category": "character",
+      "description": "微信透明动图（35 帧抽为 10 帧）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 10,
+      "fps": 8.6,
+      "frameWidth": 198,
+      "frameHeight": 170,
+      "cols": 4,
+      "rows": 3,
+      "sheetWidth": 792,
+      "sheetHeight": 510,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-wiggle.webp",
+          "bytes": 59282
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-wiggle.webp",
+          "bytes": 65916
+        }
+      }
+    },
+    {
+      "id": "duodong-fire-belly",
+      "name": "比格多栋 · 肚皮着火",
+      "category": "character",
+      "description": "微信透明动图（4 帧，加速/发怒）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 4,
+      "fps": 14.0,
+      "frameWidth": 134,
+      "frameHeight": 168,
+      "cols": 2,
+      "rows": 2,
+      "sheetWidth": 268,
+      "sheetHeight": 336,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-fire-belly.webp",
+          "bytes": 26480
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-fire-belly.webp",
+          "bytes": 21622
+        }
+      }
+    },
+    {
+      "id": "duodong-akimbo",
+      "name": "比格多栋 · 叉腰无语瞪眼",
+      "category": "character",
+      "description": "微信透明动图（27 帧抽为 10 帧）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 10,
+      "fps": 5.6,
+      "frameWidth": 198,
+      "frameHeight": 154,
+      "cols": 4,
+      "rows": 3,
+      "sheetWidth": 792,
+      "sheetHeight": 462,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-akimbo.webp",
+          "bytes": 54140
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-akimbo.webp",
+          "bytes": 59720
+        }
+      }
+    },
+    {
+      "id": "duodong-angry-roar",
+      "name": "比格多栋 · 生气冒火咆哮",
+      "category": "character",
+      "description": "微信透明动图（42 帧抽为 10 帧）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 10,
+      "fps": 5.3,
+      "frameWidth": 190,
+      "frameHeight": 198,
+      "cols": 4,
+      "rows": 3,
+      "sheetWidth": 760,
+      "sheetHeight": 594,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-angry-roar.webp",
+          "bytes": 78406
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-angry-roar.webp",
+          "bytes": 85398
+        }
+      }
+    },
+    {
+      "id": "duodong-punch-cam",
+      "name": "比格多栋 · 一拳砸镜头",
+      "category": "character",
+      "description": "微信透明动图（10 帧）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 10,
+      "fps": 14.0,
+      "frameWidth": 198,
+      "frameHeight": 198,
+      "cols": 4,
+      "rows": 3,
+      "sheetWidth": 792,
+      "sheetHeight": 594,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-punch-cam.webp",
+          "bytes": 58488
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-punch-cam.webp",
+          "bytes": 61408
+        }
+      }
+    },
+    {
+      "id": "duo-duodong-fling-tianzhong",
+      "name": "多栋 · 绳甩张田中",
+      "category": "partner",
+      "description": "微信透明动图（77 帧抽为 12 帧）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 12,
+      "fps": 4.0,
+      "frameWidth": 184,
+      "frameHeight": 198,
+      "cols": 4,
+      "rows": 3,
+      "sheetWidth": 736,
+      "sheetHeight": 594,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duo-duodong-fling-tianzhong.webp",
+          "bytes": 78722
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duo-duodong-fling-tianzhong.webp",
+          "bytes": 89184
+        }
+      }
+    },
+    {
+      "id": "duo-duodong-kick-tianzhong",
+      "name": "多栋 · 踹飞张田中",
+      "category": "partner",
+      "description": "微信透明动图（54 帧抽为 12 帧）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 12,
+      "fps": 5.3,
+      "frameWidth": 198,
+      "frameHeight": 158,
+      "cols": 4,
+      "rows": 3,
+      "sheetWidth": 792,
+      "sheetHeight": 474,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duo-duodong-kick-tianzhong.webp",
+          "bytes": 97808
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duo-duodong-kick-tianzhong.webp",
+          "bytes": 107410
+        }
+      }
+    },
+    {
+      "id": "duo-xiuzhen-pass-carrot",
+      "name": "秀珍递张田中给多栋",
+      "category": "partner",
+      "description": "微信透明动图（67 帧抽为 12 帧）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 12,
+      "fps": 4.5,
+      "frameWidth": 198,
+      "frameHeight": 116,
+      "cols": 4,
+      "rows": 3,
+      "sheetWidth": 792,
+      "sheetHeight": 348,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duo-xiuzhen-pass-carrot.webp",
+          "bytes": 78256
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duo-xiuzhen-pass-carrot.webp",
+          "bytes": 81208
+        }
+      }
+    },
+    {
+      "id": "partner-xiaohe-headshake",
+      "name": "鹈鹕 · 小河得意甩头",
+      "category": "partner",
+      "description": "微信透明动图（6 帧）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 6,
+      "fps": 10.0,
+      "frameWidth": 196,
+      "frameHeight": 192,
+      "cols": 3,
+      "rows": 2,
+      "sheetWidth": 588,
+      "sheetHeight": 384,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiaohe-headshake.webp",
+          "bytes": 39384
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiaohe-headshake.webp",
+          "bytes": 31446
+        }
+      }
+    },
+    {
+      "id": "partner-zhangtianzhong-spin",
+      "name": "胡萝卜 · 张田中倒立旋转",
+      "category": "partner",
+      "description": "微信透明动图（10 帧，深水鱼雷合体绝配）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 10,
+      "fps": 7.1,
+      "frameWidth": 198,
+      "frameHeight": 158,
+      "cols": 4,
+      "rows": 3,
+      "sheetWidth": 792,
+      "sheetHeight": 474,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-zhangtianzhong-spin.webp",
+          "bytes": 38862
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-zhangtianzhong-spin.webp",
+          "bytes": 43654
+        }
+      }
+    },
+    {
+      "id": "partner-zhangtianzhong-panic",
+      "name": "胡萝卜 · 张田中慌张抖腿",
+      "category": "partner",
+      "description": "微信透明动图（16 帧抽为 10 帧）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 10,
+      "fps": 13.2,
+      "frameWidth": 176,
+      "frameHeight": 198,
+      "cols": 4,
+      "rows": 3,
+      "sheetWidth": 704,
+      "sheetHeight": 594,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-zhangtianzhong-panic.webp",
+          "bytes": 73076
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-zhangtianzhong-panic.webp",
+          "bytes": 54658
+        }
+      }
+    },
+    {
+      "id": "partner-xiuzhen-question",
+      "name": "粉兔 · 秀珍冒问号疑惑",
+      "category": "partner",
+      "description": "微信透明动图（38 帧抽为 10 帧）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 10,
+      "fps": 4.2,
+      "frameWidth": 142,
+      "frameHeight": 198,
+      "cols": 4,
+      "rows": 3,
+      "sheetWidth": 568,
+      "sheetHeight": 594,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiuzhen-question.webp",
+          "bytes": 71636
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiuzhen-question.webp",
+          "bytes": 83300
+        }
+      }
+    },
+    {
+      "id": "partner-xiuzhen-nod",
+      "name": "粉兔 · 秀珍眨眼点头",
+      "category": "partner",
+      "description": "微信透明动图（9 帧）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 9,
+      "fps": 14.0,
+      "frameWidth": 130,
+      "frameHeight": 198,
+      "cols": 3,
+      "rows": 3,
+      "sheetWidth": 390,
+      "sheetHeight": 594,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiuzhen-nod.webp",
+          "bytes": 63840
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiuzhen-nod.webp",
+          "bytes": 69594
+        }
+      }
+    },
+    {
+      "id": "partner-xiuzhen-pat",
+      "name": "粉兔 · 秀珍拍拍地面",
+      "category": "partner",
+      "description": "微信透明动图（6 帧）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 6,
+      "fps": 14.0,
+      "frameWidth": 198,
+      "frameHeight": 160,
+      "cols": 3,
+      "rows": 2,
+      "sheetWidth": 594,
+      "sheetHeight": 320,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiuzhen-pat.webp",
+          "bytes": 44464
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiuzhen-pat.webp",
+          "bytes": 53106
+        }
+      }
+    },
+    {
+      "id": "npc-lipu-shock",
+      "name": "暹罗猫 · 厘普插电变骨架",
+      "category": "partner",
+      "description": "微信透明动图（12 帧，绝配 W13 断电睡梦海）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 12,
+      "fps": 10.0,
+      "frameWidth": 198,
+      "frameHeight": 180,
+      "cols": 4,
+      "rows": 3,
+      "sheetWidth": 792,
+      "sheetHeight": 540,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/npc-lipu-shock.webp",
+          "bytes": 83152
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/npc-lipu-shock.webp",
+          "bytes": 85586
+        }
+      }
+    },
+    {
+      "id": "npc-lipu-whistle",
+      "name": "暹罗猫 · 厘普吹口哨吐音符",
+      "category": "partner",
+      "description": "微信透明动图（50 帧抽为 10 帧）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 10,
+      "fps": 5.0,
+      "frameWidth": 198,
+      "frameHeight": 198,
+      "cols": 4,
+      "rows": 3,
+      "sheetWidth": 792,
+      "sheetHeight": 594,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/npc-lipu-whistle.webp",
+          "bytes": 61314
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/npc-lipu-whistle.webp",
+          "bytes": 63020
+        }
+      }
+    },
+    {
+      "id": "npc-lipu-wobble",
+      "name": "暹罗猫 · 厘普站立摇晃",
+      "category": "partner",
+      "description": "微信透明动图（14 帧抽为 8 帧）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 8,
+      "fps": 6.5,
+      "frameWidth": 188,
+      "frameHeight": 198,
+      "cols": 3,
+      "rows": 3,
+      "sheetWidth": 564,
+      "sheetHeight": 594,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/npc-lipu-wobble.webp",
+          "bytes": 54460
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/npc-lipu-wobble.webp",
+          "bytes": 54812
+        }
+      }
+    },
+    {
+      "id": "npc-lipu-heart",
+      "name": "暹罗猫 · 厘普比大心",
+      "category": "partner",
+      "description": "微信透明动图（18 帧抽为 10 帧）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 10,
+      "fps": 5.6,
+      "frameWidth": 160,
+      "frameHeight": 198,
+      "cols": 4,
+      "rows": 3,
+      "sheetWidth": 640,
+      "sheetHeight": 594,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/npc-lipu-heart.webp",
+          "bytes": 84162
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/npc-lipu-heart.webp",
+          "bytes": 92444
+        }
+      }
+    },
+    {
+      "id": "npc-lipu-dash",
+      "name": "暹罗猫 · 厘普飞奔残影",
+      "category": "partner",
+      "description": "微信透明动图（23 帧抽为 10 帧）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 10,
+      "fps": 5.0,
+      "frameWidth": 146,
+      "frameHeight": 198,
+      "cols": 4,
+      "rows": 3,
+      "sheetWidth": 584,
+      "sheetHeight": 594,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/npc-lipu-dash.webp",
+          "bytes": 59002
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/npc-lipu-dash.webp",
+          "bytes": 67330
+        }
+      }
+    },
+    {
+      "id": "duo-xiuzhen-lipu-pray",
+      "name": "秀珍与厘普 · 并排磕头祈祷",
+      "category": "partner",
+      "description": "微信透明动图（50 帧抽为 10 帧）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 10,
+      "fps": 4.3,
+      "frameWidth": 198,
+      "frameHeight": 156,
+      "cols": 4,
+      "rows": 3,
+      "sheetWidth": 792,
+      "sheetHeight": 468,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duo-xiuzhen-lipu-pray.webp",
+          "bytes": 100072
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duo-xiuzhen-lipu-pray.webp",
+          "bytes": 105184
+        }
+      }
     }
   ]
 }
