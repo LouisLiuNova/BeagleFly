@@ -115,4 +115,22 @@ describe('themeTokens & tokens.css WCAG AA 护栏', () => {
     expect(DARK_TOKENS.bg.toUpperCase()).not.toBe('#000000')
     expect(relativeLuminance(DARK_TOKENS.bg)).toBeGreaterThan(0.01)
   })
+
+  it('主菜单水面前景底色与文字满足 WCAG AA 对比度', () => {
+    const cssPath = path.resolve(process.cwd(), 'src/styles/tokens.css')
+    const css = fs.readFileSync(cssPath, 'utf-8')
+    const lightCss = parseCssThemeBlock(css, '[data-theme="light"]')
+    const darkCss = parseCssThemeBlock(css, '[data-theme="dark"]')
+
+    expect(lightCss['stage-wave-front']).toBeDefined()
+    expect(darkCss['stage-wave-front']).toBeDefined()
+    expect(
+      contrastRatio(LIGHT_TOKENS.fg, lightCss['stage-wave-front']!),
+      'light fg vs stage-wave-front',
+    ).toBeGreaterThanOrEqual(4.5)
+    expect(
+      contrastRatio(DARK_TOKENS.fg, darkCss['stage-wave-front']!),
+      'dark fg vs stage-wave-front',
+    ).toBeGreaterThanOrEqual(4.5)
+  })
 })

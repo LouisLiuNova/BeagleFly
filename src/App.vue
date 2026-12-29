@@ -66,11 +66,7 @@ onBeforeUnmount(() => {
       </div>
     </template>
 
-    <MainMenuView
-      v-else
-      @open-settings="settingsOpen = true"
-      @navigate-review="navigateTo('/asset-review')"
-    />
+    <MainMenuView v-else />
   </StageShell>
 
   <SettingsDialog v-model:open="settingsOpen" />

@@ -1,24 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import {
-  Compass,
-  ImagePlus,
-  Infinity as InfinityIcon,
-  Lock,
-  Play,
-  Settings,
-  Store,
-  Trophy,
-  Waves,
-} from 'lucide-vue-next'
+import { Info, Lock, Play, Store, Trophy } from 'lucide-vue-next'
 import CrayonButton from '@/components/ui/CrayonButton.vue'
 import CrayonDialog from '@/components/ui/CrayonDialog.vue'
+import AboutDialog from '@/components/menu/AboutDialog.vue'
 
-const emit = defineEmits<{
-  openSettings: []
-  navigateReview: []
-}>()
-
+const selectedMode = ref<'campaign' | 'endless'>('campaign')
+const aboutOpen = ref(false)
 const previewDialogOpen = ref(false)
 const previewTitle = ref('')
 const previewDescription = ref('')
@@ -38,11 +26,11 @@ function showPreview(
   previewDialogOpen.value = true
 }
 
-function handleStartCampaign() {
+function handleStart() {
   showPreview(
     '闯关远征模式 · 10,000m',
     'M1 开放可玩垂直切片',
-    '当前为 M0-3 局外视觉与交互原型，固定步长水空双态物理引擎与动态镜头将于 M1 正式接入。',
+    '当前为 M0 局外视觉与交互原型，固定步长水空双态物理引擎与动态镜头将于 M1 正式接入。',
     [
       '单指按压：深潜蓄力 → 松手破水高飞 → 空中大耳缓降滑翔',
       '借势连潜：高空落水 120ms 预输入窗口保留下坠动量继续扎深',
@@ -90,58 +78,62 @@ function handleMuseumPreview() {
     ],
   )
 }
-
-const isDev = import.meta.env.DEV
 </script>
 
 <template>
   <div class="relative flex-1 flex flex-col justify-between min-h-0 overflow-hidden">
-    <!-- 背景手账晴空与双层蜡笔波浪装饰层（严格响应 prefers-reduced-motion） -->
+    <!-- 水天一体手账场景背景（严格响应 prefers-reduced-motion） -->
     <div
       class="pointer-events-none absolute inset-0 z-0"
       aria-hidden="true"
-      style="background: linear-gradient(180deg, var(--stage-sky-top) 0%, var(--stage-sky-bottom) 62%, var(--stage-wave-back) 62%, var(--stage-wave-front) 100%);"
+      style="background: linear-gradient(180deg, var(--stage-sky-top) 0%, var(--stage-sky-bottom) 72%, var(--stage-wave-front) 100%);"
     >
-      <!-- 柔和纸云 -->
+      <!-- 右上柔和暖阳与云朵（保持等比不拉伸变形） -->
       <svg
-        class="absolute top-[10%] left-[8%] w-40 h-20 opacity-75"
-        viewBox="0 0 180 80"
+        class="w-full h-full"
+        viewBox="0 0 1280 720"
+        preserveAspectRatio="xMidYMin slice"
         fill="none"
       >
+        <circle cx="1068" cy="148" r="56" fill="var(--accent)" fill-opacity="0.34" />
         <path
-          d="M22 60 C10 60 6 42 20 38 C24 22 48 18 58 30 C68 14 102 12 114 30 C130 22 152 34 148 48 C164 48 166 64 148 64 L22 64 Z"
+          d="M150 156 C132 156 126 132 146 126 C152 104 182 98 196 114 C212 94 256 92 270 114 C290 104 316 120 310 138 C330 138 332 158 310 158 L150 158 Z"
           fill="var(--surface)"
-          stroke="var(--border-subtle)"
-          stroke-width="3"
+          fill-opacity="0.72"
+        />
+        <path
+          d="M846 210 C834 210 830 194 844 190 C848 176 868 172 878 184 C888 170 918 168 928 184 C944 178 960 188 956 200 C970 200 972 212 956 212 L846 212 Z"
+          fill="var(--surface)"
+          fill-opacity="0.52"
         />
       </svg>
 
-      <!-- 后层波浪分界 -->
+      <!-- 后层缓浪 -->
       <svg
-        class="anim-wave-drift-slow absolute bottom-[18%] left-[-6%] w-[114%] h-24"
-        viewBox="0 0 1440 100"
+        class="anim-wave-drift-slow absolute bottom-0 left-[-6%] w-[114%] h-[39%]"
+        viewBox="0 0 1440 240"
         preserveAspectRatio="none"
         fill="none"
       >
         <path
-          d="M0 48 Q120 12 240 46 T480 44 T720 48 T960 40 T1200 46 T1440 42 L1440 100 L0 100 Z"
+          d="M0 44 Q120 14 240 42 T480 40 T720 46 T960 36 T1200 42 T1440 38 L1440 240 L0 240 Z"
           fill="var(--stage-wave-back)"
         />
       </svg>
 
-      <!-- 前层手绘波浪线 -->
+      <!-- 前层手绘蜡笔波浪线 -->
       <svg
-        class="anim-wave-drift absolute bottom-[12%] left-[-6%] w-[114%] h-24"
-        viewBox="0 0 1440 100"
+        class="anim-wave-drift absolute bottom-0 left-[-6%] w-[114%] h-[34%]"
+        viewBox="0 0 1440 240"
         preserveAspectRatio="none"
         fill="none"
       >
         <path
-          d="M0 44 Q120 76 240 42 T480 44 T720 40 T960 48 T1200 42 T1440 44 L1440 100 L0 100 Z"
+          d="M0 36 Q120 62 240 34 T480 38 T720 30 T960 42 T1200 34 T1440 38 L1440 240 L0 240 Z"
           fill="var(--stage-wave-front)"
         />
         <path
-          d="M0 44 Q120 76 240 42 T480 44 T720 40 T960 48 T1200 42 T1440 44"
+          d="M0 36 Q120 62 240 34 T480 38 T720 30 T960 42 T1200 34 T1440 38"
           stroke="var(--crayon-ink)"
           stroke-opacity="0.32"
           stroke-width="4"
@@ -150,125 +142,142 @@ const isDev = import.meta.env.DEV
       </svg>
     </div>
 
-    <!-- 主内容网格：左侧角色贴纸预留位（23% 视觉锚点），右侧标题与操作 -->
+    <!-- 中心第一、二级视觉焦点：标题 + 唯一主行动按钮 + 轻量模式切换胶囊 -->
     <div
-      class="relative z-10 flex-1 grid grid-cols-1 md:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] gap-5 lg:gap-8 items-center px-5 sm:px-8 lg:px-12 py-3 sm:py-5"
+      class="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-5 pt-20 pb-4 md:pt-14 md:pb-12"
     >
-      <!-- 左侧官方角色贴纸展示位（M0-5 接入真实官方多栋精灵图，严禁伪造角色插画） -->
-      <div class="flex flex-col items-center justify-center order-2 md:order-1">
-        <div
-          class="anim-gentle-bob crayon-card relative w-full max-w-[290px] aspect-[5/4] p-5 flex flex-col items-center justify-center text-center border-dashed"
+      <h1
+        class="font-display text-5xl sm:text-6xl lg:text-[4.5rem] leading-[1.05] text-[var(--fg)] tracking-wider"
+        style="text-shadow: 0 4px 0 var(--surface), 0 7px 0 color-mix(in srgb, var(--crayon-ink) 12%, transparent);"
+      >
+        多栋快飞！
+      </h1>
+
+      <p class="mt-2.5 text-sm sm:text-base font-medium text-[var(--fg-muted)] tracking-wide">
+        深潜蓄力 · 破水高飞 · 大耳滑翔
+      </p>
+
+      <!-- 全屏唯一高饱和主行动按钮 -->
+      <button
+        type="button"
+        class="crayon-press crayon-hover-lift mt-6 sm:mt-7 inline-flex items-center justify-center gap-3 min-h-[58px] px-10 sm:px-12 rounded-full bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-[var(--primary-fg)] text-lg sm:text-xl font-bold border-[3px] border-[var(--crayon-ink)] shadow-[0_5px_0_0_var(--crayon-shadow)] cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ring)]"
+        @click="handleStart"
+      >
+        <Play class="w-5 h-5 fill-current shrink-0" aria-hidden="true" />
+        <span>开始起飞</span>
+      </button>
+
+      <!-- 第二级：紧随主按钮的轻量模式切换胶囊 -->
+      <div
+        role="group"
+        aria-label="游戏模式"
+        class="mt-3.5 inline-flex items-center gap-1 p-1 rounded-full bg-[var(--surface)]/88 border-2 border-[var(--crayon-ink)] shadow-[0_2px_0_0_var(--crayon-shadow)]"
+      >
+        <button
+          type="button"
+          :aria-pressed="selectedMode === 'campaign'"
+          class="crayon-press inline-flex items-center justify-center min-h-[36px] px-4 rounded-full text-xs sm:text-sm font-bold tabular-nums cursor-pointer"
+          :class="
+            selectedMode === 'campaign'
+              ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
+              : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
+          "
+          @click="selectedMode = 'campaign'"
         >
-          <span
-            class="absolute -top-3 left-4 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--accent)] text-[var(--accent-fg)] border-2 border-[var(--crayon-ink)]"
-          >
-            角色锚点 23%
-          </span>
+          闯关 10,000m
+        </button>
 
-          <div
-            class="w-16 h-16 rounded-2xl bg-[var(--primary-soft)] border-2 border-[var(--border)] flex items-center justify-center mb-3"
-          >
-            <ImagePlus class="w-8 h-8 text-[var(--primary)]" aria-hidden="true" />
-          </div>
-
-          <p class="font-display text-lg text-[var(--fg)]">
-            官方贴纸展示位
-          </p>
-          <p class="mt-1.5 text-xs leading-relaxed text-[var(--fg-muted)]">
-            待 M0-5 接入《暹罗厘普》官方原图拆帧精灵（绝不伪造角色插画）
-          </p>
-
-          <button
-            v-if="isDev"
-            type="button"
-            class="mt-3 text-xs font-semibold text-[var(--secondary)] underline underline-offset-4 hover:opacity-80 cursor-pointer min-h-[32px]"
-            @click="emit('navigateReview')"
-          >
-            前往 /asset-review 审阅双版本抠图
-          </button>
-        </div>
+        <button
+          type="button"
+          class="crayon-press inline-flex items-center justify-center gap-1 min-h-[36px] px-3.5 rounded-full text-xs sm:text-sm font-semibold text-[var(--fg-muted)] hover:text-[var(--fg)] cursor-pointer"
+          aria-label="高随机无尽模式（已锁定，点击查看解锁条件）"
+          @click="handleEndlessLocked"
+        >
+          <Lock class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          <span>无尽</span>
+        </button>
       </div>
 
-      <!-- 右侧标题、进度摘要与入口按钮 -->
-      <div class="flex flex-col items-center md:items-start text-center md:text-left order-1 md:order-2">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--surface)] border-2 border-[var(--crayon-ink)] text-xs font-bold text-[var(--fg)] mb-3">
-          <Waves class="w-3.5 h-3.5 text-[var(--secondary)]" aria-hidden="true" />
-          <span>单指按压 · 深潜蓄力 · 大耳滑翔</span>
+      <!-- 移动端窄屏：主角浪面贴纸位流式置于模式胶囊下方，避免与按钮重叠 -->
+      <div class="mt-7 flex flex-col items-center md:hidden pointer-events-none">
+        <div
+          class="anim-gentle-bob px-5 py-2.5 rounded-full border-2 border-dashed border-[var(--crayon-ink)]/65 bg-[var(--surface)]/62 text-center"
+        >
+          <span class="block text-xs font-bold text-[var(--fg)]">多栋贴纸位</span>
+          <span class="block text-[11px] text-[var(--fg-muted)]">M0-5 接入官方精灵</span>
         </div>
-
-        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-none text-[var(--fg)] tracking-wide">
-          多栋快飞！
-        </h1>
-        <p class="mt-2.5 text-sm sm:text-base text-[var(--fg-muted)] max-w-[44ch] leading-relaxed">
-          潜入下层蓄满浮力，破水冲上云端扇动大垂耳，借势连潜冲向 10,000 米终点台。
-        </p>
-
-        <!-- 单局进度摘要胶囊（全量 tabular-nums） -->
-        <div class="mt-4 flex flex-wrap justify-center md:justify-start gap-2.5">
-          <div class="crayon-pill bg-[var(--surface)] px-3.5 py-1.5 flex items-center gap-2 text-xs sm:text-sm">
-            <Compass class="w-4 h-4 text-[var(--primary)] shrink-0" aria-hidden="true" />
-            <span class="text-[var(--fg-muted)]">远征</span>
-            <span class="tabular-nums font-bold text-[var(--fg)]">0 / 10,000 m</span>
-          </div>
-          <div class="crayon-pill bg-[var(--surface)] px-3.5 py-1.5 flex items-center gap-2 text-xs sm:text-sm">
-            <Trophy class="w-4 h-4 text-[var(--warning)] shrink-0" aria-hidden="true" />
-            <span class="text-[var(--fg-muted)]">世界</span>
-            <span class="tabular-nums font-bold text-[var(--fg)]">0 / 20</span>
-          </div>
-        </div>
-
-        <!-- 主操作与次级入口 -->
-        <div class="mt-5 w-full max-w-[540px] space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-[1.15fr_0.95fr] gap-3">
-            <CrayonButton variant="primary" size="lg" block class="!px-4" @click="handleStartCampaign">
-              <template #icon><Play class="w-5 h-5 fill-current shrink-0" aria-hidden="true" /></template>
-              闯关远征 · 10,000m
-            </CrayonButton>
-
-            <button
-              type="button"
-              class="crayon-press flex items-center justify-center gap-2 min-h-[54px] px-4 rounded-[20px] border-[2.5px] border-dashed border-[var(--border)] bg-[var(--surface-muted)]/92 text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] cursor-pointer text-left"
-              @click="handleEndlessLocked"
-            >
-              <Lock class="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span class="flex flex-col leading-tight min-w-0">
-                <span class="inline-flex items-center gap-1 text-sm font-bold text-[var(--fg)]">
-                  <InfinityIcon class="w-4 h-4 shrink-0" aria-hidden="true" />
-                  高随机无尽模式
-                </span>
-                <span class="text-[11px] text-[var(--fg-muted)] truncate">
-                  首通 10,000m 解锁
-                </span>
-              </span>
-            </button>
-          </div>
-
-          <div class="grid grid-cols-3 gap-2.5">
-            <CrayonButton variant="sticker" size="sm" block @click="handleShopPreview">
-              <template #icon><Store class="w-4 h-4 shrink-0" aria-hidden="true" /></template>
-              厘普黑店
-            </CrayonButton>
-
-            <CrayonButton variant="sticker" size="sm" block @click="handleMuseumPreview">
-              <template #icon><Trophy class="w-4 h-4 shrink-0" aria-hidden="true" /></template>
-              藏品柜
-            </CrayonButton>
-
-            <CrayonButton variant="sticker" size="sm" block @click="emit('openSettings')">
-              <template #icon><Settings class="w-4 h-4 shrink-0" aria-hidden="true" /></template>
-              设置
-            </CrayonButton>
-          </div>
-        </div>
+        <div class="mt-1.5 w-20 h-2 rounded-full bg-[var(--crayon-ink)]/15" aria-hidden="true" />
       </div>
     </div>
 
-    <!-- 底部常驻非商用同人版权声明栏 -->
-    <footer
-      class="relative z-10 px-4 py-2.5 bg-[var(--surface)]/92 border-t-2 border-[var(--crayon-ink)] text-center text-[11px] sm:text-xs text-[var(--fg-muted)] leading-snug shrink-0"
+    <!-- 桌面端：左侧 23% 浪面主角贴纸锚点（无外框卡片，直接漂浮于水面之上） -->
+    <div
+      class="hidden md:flex flex-col items-center pointer-events-none absolute z-10 left-[9%] lg:left-[12%] bottom-[21%]"
+      aria-hidden="true"
     >
-      非商业开源同人作品 · 原创源代码采用 MIT 协议 · 《暹罗厘普》（LIPU FRIENDS）角色形象及官方原图版权归原版权方所有，仅限非商用交流，严禁商用。
+      <div
+        class="anim-gentle-bob px-5 py-3.5 rounded-full border-2 border-dashed border-[var(--crayon-ink)]/65 bg-[var(--surface)]/58 text-center"
+      >
+        <span class="block font-display text-sm text-[var(--fg)] leading-tight">
+          多栋贴纸位
+        </span>
+        <span class="mt-0.5 block text-[11px] font-medium text-[var(--fg-muted)]">
+          M0-5 接入
+        </span>
+      </div>
+      <div class="mt-2 w-24 h-2.5 rounded-full bg-[var(--crayon-ink)]/16" />
+    </div>
+
+    <!-- 底部边角停靠栏：左下极简纪录与「关于」入口，右下紧凑双图标贴纸按钮 -->
+    <footer
+      class="relative z-20 flex items-end justify-between gap-3 px-4 pb-3.5 pt-2 sm:px-5 sm:pb-4 shrink-0"
+    >
+      <!-- 左下：极简进度胶囊 + 关于与版权声明弹窗入口 -->
+      <div class="flex flex-col items-start gap-1.5 min-w-0">
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tabular-nums bg-[var(--surface)]/80 border-[1.5px] border-[var(--border)] text-[var(--fg)]"
+        >
+          <span>最佳 0 m</span>
+          <span class="opacity-50">·</span>
+          <span>世界 0/20</span>
+        </div>
+
+        <button
+          type="button"
+          class="crayon-press inline-flex items-center gap-1.5 min-h-[44px] px-2.5 -ml-2.5 rounded-full text-xs font-semibold text-[var(--fg)] hover:bg-[var(--surface)]/45 cursor-pointer"
+          @click="aboutOpen = true"
+        >
+          <Info class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          <span>关于 · 非商用同人</span>
+        </button>
+      </div>
+
+      <!-- 右下：紧凑低权重系统贴纸入口（面积显著小于主 CTA） -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button
+          type="button"
+          aria-label="厘普改装黑店"
+          class="crayon-press crayon-hover-lift flex flex-col items-center justify-center w-16 h-16 rounded-[18px] bg-[var(--surface)] text-[var(--fg)] border-2 border-[var(--crayon-ink)] shadow-[0_3px_0_0_var(--crayon-shadow)] hover:bg-[var(--surface-hover)] cursor-pointer"
+          @click="handleShopPreview"
+        >
+          <Store class="w-5 h-5 text-[var(--secondary)] mb-0.5" aria-hidden="true" />
+          <span class="text-xs font-bold leading-none">黑店</span>
+        </button>
+
+        <button
+          type="button"
+          aria-label="荣誉藏品柜"
+          class="crayon-press crayon-hover-lift flex flex-col items-center justify-center w-16 h-16 rounded-[18px] bg-[var(--surface)] text-[var(--fg)] border-2 border-[var(--crayon-ink)] shadow-[0_3px_0_0_var(--crayon-shadow)] hover:bg-[var(--surface-hover)] cursor-pointer"
+          @click="handleMuseumPreview"
+        >
+          <Trophy class="w-5 h-5 text-[var(--primary)] mb-0.5" aria-hidden="true" />
+          <span class="text-xs font-bold leading-none">藏品</span>
+        </button>
+      </div>
     </footer>
+
+    <!-- 关于与非商用版权声明弹窗 -->
+    <AboutDialog v-model:open="aboutOpen" />
 
     <!-- M0 入口预览说明弹窗 -->
     <CrayonDialog
