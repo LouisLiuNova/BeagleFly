@@ -2274,6 +2274,166 @@
           "bytes": 105184
         }
       }
+    },
+    {
+      "id": "duodong-goggles-swim",
+      "name": "比格多栋 · 戴泳镜游泳（4 帧动态）",
+      "category": "character",
+      "description": "小红书《来和我一起游泳呀～werwer～》4 帧连续游泳图经墨线屏障去底合成。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 4,
+      "fps": 6.0,
+      "frameWidth": 196,
+      "frameHeight": 198,
+      "cols": 2,
+      "rows": 2,
+      "sheetWidth": 392,
+      "sheetHeight": 396,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-goggles-swim.webp",
+          "bytes": 28938
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-goggles-swim.webp",
+          "bytes": 39428
+        }
+      }
+    },
+    {
+      "id": "duodong-goggles",
+      "name": "比格多栋 · 戴泳镜仰浮",
+      "category": "character",
+      "description": "小红书戴蓝色泳镜多栋第 1 帧高清静图（经墨线屏障去底，适合泳镜皮肤/海报）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 150,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 150,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-goggles.webp",
+          "bytes": 8004
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-goggles.webp",
+          "bytes": 10420
+        }
+      }
+    },
+    {
+      "id": "duodong-fan",
+      "name": "比格多栋 · 吹蓝色小风扇",
+      "category": "character",
+      "description": "官方 @暹罗厘普《征集高效的解暑招数》500×500 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 192,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 192,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-fan.webp",
+          "bytes": 11828
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-fan.webp",
+          "bytes": 15246
+        }
+      }
+    },
+    {
+      "id": "npc-lipu-shower",
+      "name": "暹罗猫 · 厘普花洒冲凉",
+      "category": "partner",
+      "description": "官方 @暹罗厘普《征集高效的解暑招数》500×500 纯白底无字原图（适配 W03 洗澡日）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 190,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 190,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/npc-lipu-shower.webp",
+          "bytes": 11768
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/npc-lipu-shower.webp",
+          "bytes": 17944
+        }
+      }
+    },
+    {
+      "id": "partner-xiaohe-fan",
+      "name": "鹈鹕 · 小河吹电风扇",
+      "category": "partner",
+      "description": "官方 @暹罗厘普《征集高效的解暑招数》500×500 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 178,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 178,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiaohe-fan.webp",
+          "bytes": 9422
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiaohe-fan.webp",
+          "bytes": 14284
+        }
+      }
     }
   ]
 }
