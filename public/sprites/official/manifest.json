@@ -2434,6 +2434,166 @@
           "bytes": 14284
         }
       }
+    },
+    {
+      "id": "duodong-yellow-goggles",
+      "name": "比格多栋 · 黄色泳镜泳池正脸",
+      "category": "character",
+      "description": "小红书《暹罗厘普小剧场之游泳篇！四荤一素～》Slide 2/5 超清特写去底。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 132,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 132,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-yellow-goggles.webp",
+          "bytes": 7354
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-yellow-goggles.webp",
+          "bytes": 9650
+        }
+      }
+    },
+    {
+      "id": "partner-xiuzhen-watermelon",
+      "name": "粉兔 · 秀珍泳池啃西瓜",
+      "category": "partner",
+      "description": "小红书《暹罗厘普小剧场之游泳篇！四荤一素～》Slide 1/5 超清特写去底。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 146,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 146,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiuzhen-watermelon.webp",
+          "bytes": 7272
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiuzhen-watermelon.webp",
+          "bytes": 9766
+        }
+      }
+    },
+    {
+      "id": "npc-lipu-ring-cry",
+      "name": "暹罗猫 · 厘普泳池崩溃大哭",
+      "category": "partner",
+      "description": "小红书《暹罗厘普小剧场之游泳篇！四荤一素～》Slide 3/5 超清特写去底。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 168,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 168,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/npc-lipu-ring-cry.webp",
+          "bytes": 8550
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/npc-lipu-ring-cry.webp",
+          "bytes": 12124
+        }
+      }
+    },
+    {
+      "id": "partner-zhangtianzhong-float",
+      "name": "胡萝卜 · 张田中仰躺漂浮",
+      "category": "partner",
+      "description": "小红书《暹罗厘普小剧场之游泳篇！四荤一素～》Slide 4/5 超清特写去底。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 146,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 146,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-zhangtianzhong-float.webp",
+          "bytes": 6238
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-zhangtianzhong-float.webp",
+          "bytes": 8900
+        }
+      }
+    },
+    {
+      "id": "partner-xiaohe-ducks",
+      "name": "鹈鹕 · 小河背双小黄鸭仰泳",
+      "category": "partner",
+      "description": "小红书《暹罗厘普小剧场之游泳篇！四荤一素～》Slide 5/5 超清特写去底（含双小黄鸭）。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 178,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 178,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiaohe-ducks.webp",
+          "bytes": 8188
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiaohe-ducks.webp",
+          "bytes": 11676
+        }
+      }
     }
   ]
 }
