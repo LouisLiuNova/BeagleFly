@@ -487,19 +487,19 @@
       "id": "duodong-piano",
       "name": "比格多栋 · 弹钢琴与音符",
       "category": "character",
-      "description": "SigStick《n》500px 透明底无字静图，含蓝钢琴与手绘音符。",
+      "description": "小红书官方 1080×1080 浅米黄底超清原图（替换原 500px 静图，清晰度提升 2.16×）。",
       "isDemoFixture": false,
-      "mattingMode": "alpha_keep",
+      "mattingMode": "floodfill",
       "normalizedStyle": false,
       "outlinePx": 5,
       "frameCount": 1,
       "fps": 1.0,
-      "frameWidth": 198,
-      "frameHeight": 170,
+      "frameWidth": 188,
+      "frameHeight": 198,
       "cols": 1,
       "rows": 1,
-      "sheetWidth": 198,
-      "sheetHeight": 170,
+      "sheetWidth": 188,
+      "sheetHeight": 198,
       "anchor": {
         "x": 0.5,
         "y": 0.5
@@ -507,11 +507,11 @@
       "variants": {
         "white-outline": {
           "path": "/sprites/official/white-outline/duodong-piano.webp",
-          "bytes": 8504
+          "bytes": 6988
         },
         "raw-clean": {
           "path": "/sprites/official/raw-clean/duodong-piano.webp",
-          "bytes": 11980
+          "bytes": 10008
         }
       }
     },
@@ -1319,7 +1319,7 @@
       "id": "item-slipper-duodong",
       "name": "官方样板 · 洞洞鞋拖鞋",
       "category": "item",
-      "description": "SigStick《比格多栋 更多贴纸》512px（剥离外白边生成像素级对齐双版本）。",
+      "description": "小红书官方 #1 笔记 600×600 纯白底无字无水印原图（替换原 512px 贴纸）。",
       "isDemoFixture": false,
       "mattingMode": "floodfill",
       "normalizedStyle": false,
@@ -1327,11 +1327,11 @@
       "frameCount": 1,
       "fps": 1.0,
       "frameWidth": 160,
-      "frameHeight": 104,
+      "frameHeight": 102,
       "cols": 1,
       "rows": 1,
       "sheetWidth": 160,
-      "sheetHeight": 104,
+      "sheetHeight": 102,
       "anchor": {
         "x": 0.5,
         "y": 0.5
@@ -1339,11 +1339,11 @@
       "variants": {
         "white-outline": {
           "path": "/sprites/official/white-outline/item-slipper-duodong.webp",
-          "bytes": 4256
+          "bytes": 4022
         },
         "raw-clean": {
           "path": "/sprites/official/raw-clean/item-slipper-duodong.webp",
-          "bytes": 6068
+          "bytes": 5522
         }
       }
     },
@@ -2592,6 +2592,1638 @@
         "raw-clean": {
           "path": "/sprites/official/raw-clean/partner-xiaohe-ducks.webp",
           "bytes": 11676
+        }
+      }
+    },
+    {
+      "id": "duodong-bat",
+      "name": "比格多栋 · 持棒准备",
+      "category": "character",
+      "description": "小红书官方 1039×1039 纯白底无字无水印原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 190,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 190,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-bat.webp",
+          "bytes": 8556
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-bat.webp",
+          "bytes": 11074
+        }
+      }
+    },
+    {
+      "id": "duodong-karate",
+      "name": "比格多栋 · 空手道竖拇指",
+      "category": "character",
+      "description": "小红书官方 1043×1043 浅暖灰底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 196,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 196,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-karate.webp",
+          "bytes": 10320
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-karate.webp",
+          "bytes": 12876
+        }
+      }
+    },
+    {
+      "id": "duodong-badminton",
+      "name": "比格多栋 · 打羽毛球",
+      "category": "character",
+      "description": "小红书官方 1054×1054 浅绿底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 164,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 164,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-badminton.webp",
+          "bytes": 8336
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-badminton.webp",
+          "bytes": 11158
+        }
+      }
+    },
+    {
+      "id": "duodong-chef",
+      "name": "比格多栋 · 小厨师做蛋糕",
+      "category": "character",
+      "description": "小红书官方 949×949 浅粉底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 156,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 156,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-chef.webp",
+          "bytes": 8406
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-chef.webp",
+          "bytes": 11036
+        }
+      }
+    },
+    {
+      "id": "duodong-apron",
+      "name": "比格多栋 · 围裙打工仔",
+      "category": "character",
+      "description": "小红书官方 1039×1039 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 180,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 180,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-apron.webp",
+          "bytes": 8114
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-apron.webp",
+          "bytes": 10022
+        }
+      }
+    },
+    {
+      "id": "duodong-xmas-gift",
+      "name": "比格多栋 · 圣诞礼盒蹲",
+      "category": "character",
+      "description": "小红书官方 1048×1048 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 186,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 186,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-xmas-gift.webp",
+          "bytes": 12534
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-xmas-gift.webp",
+          "bytes": 17724
+        }
+      }
+    },
+    {
+      "id": "partner-xiaohe-stand-hd",
+      "name": "鹈鹕 · 小河纯白底高清站姿",
+      "category": "partner",
+      "description": "小红书官方 1028×1028 纯白底超清无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 180,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 180,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiaohe-stand-hd.webp",
+          "bytes": 6512
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiaohe-stand-hd.webp",
+          "bytes": 9010
+        }
+      }
+    },
+    {
+      "id": "partner-xiuzhen-sword",
+      "name": "粉兔 · 秀珍举宝剑",
+      "category": "partner",
+      "description": "小红书官方 1046×1046 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 158,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 158,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiuzhen-sword.webp",
+          "bytes": 7790
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiuzhen-sword.webp",
+          "bytes": 10542
+        }
+      }
+    },
+    {
+      "id": "npc-lipu-axe",
+      "name": "暹罗猫 · 厘普拎斧头",
+      "category": "partner",
+      "description": "小红书官方 1049×1049 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 144,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 144,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/npc-lipu-axe.webp",
+          "bytes": 6992
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/npc-lipu-axe.webp",
+          "bytes": 9426
+        }
+      }
+    },
+    {
+      "id": "duodong-tennis-pro",
+      "name": "比格多栋 · 网球战袍挥拍",
+      "category": "character",
+      "description": "小红书官方 1080×1080 纯白底超清无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 182,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 182,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-tennis-pro.webp",
+          "bytes": 11852
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-tennis-pro.webp",
+          "bytes": 14068
+        }
+      }
+    },
+    {
+      "id": "duodong-bugnet",
+      "name": "比格多栋 · 持捕虫网光环",
+      "category": "character",
+      "description": "小红书官方 1136×1080 纯白底超清无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 166,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 166,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-bugnet.webp",
+          "bytes": 11578
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-bugnet.webp",
+          "bytes": 14000
+        }
+      }
+    },
+    {
+      "id": "duodong-pingpong",
+      "name": "比格多栋 · 打乒乓球",
+      "category": "character",
+      "description": "小红书官方 1080×1080 浅粉纯底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 186,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 186,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-pingpong.webp",
+          "bytes": 6724
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-pingpong.webp",
+          "bytes": 8956
+        }
+      }
+    },
+    {
+      "id": "duodong-workout",
+      "name": "比格多栋 · 健身举哑铃",
+      "category": "character",
+      "description": "小红书官方 1080×1081 浅紫纯底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 184,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 184,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-workout.webp",
+          "bytes": 9324
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-workout.webp",
+          "bytes": 13728
+        }
+      }
+    },
+    {
+      "id": "duodong-tennis-green",
+      "name": "比格多栋 · 网球绿底挥拍",
+      "category": "character",
+      "description": "小红书官方 1081×1080 浅绿纯底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 136,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 136,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-tennis-green.webp",
+          "bytes": 8738
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-tennis-green.webp",
+          "bytes": 10966
+        }
+      }
+    },
+    {
+      "id": "duodong-wukong",
+      "name": "比格多栋 · 齐天大圣踏云",
+      "category": "character",
+      "description": "小红书官方 500×500 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 178,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 178,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-wukong.webp",
+          "bytes": 10638
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-wukong.webp",
+          "bytes": 13896
+        }
+      }
+    },
+    {
+      "id": "duodong-ear-pick",
+      "name": "比格多栋 · 被拎大耳朵",
+      "category": "character",
+      "description": "小红书官方 600×600 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 108,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 108,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-ear-pick.webp",
+          "bytes": 5426
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-ear-pick.webp",
+          "bytes": 7168
+        }
+      }
+    },
+    {
+      "id": "duodong-carrot-clip",
+      "name": "比格多栋 · 头顶胡萝卜发卡",
+      "category": "character",
+      "description": "小红书官方 600×600 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 122,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 122,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-carrot-clip.webp",
+          "bytes": 7570
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-carrot-clip.webp",
+          "bytes": 10248
+        }
+      }
+    },
+    {
+      "id": "duodong-bed-cry-phone",
+      "name": "比格多栋 · 窝被哭泣看手机",
+      "category": "character",
+      "description": "小红书官方 600×600 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 158,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 158,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-bed-cry-phone.webp",
+          "bytes": 7656
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-bed-cry-phone.webp",
+          "bytes": 10118
+        }
+      }
+    },
+    {
+      "id": "npc-lipu-smoke-desk",
+      "name": "暹罗猫 · 厘普趴桌抽烟（初设）",
+      "category": "partner",
+      "description": "小红书官方 #505 700×700 纯白底无字初设原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 182,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 182,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/npc-lipu-smoke-desk.webp",
+          "bytes": 7852
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/npc-lipu-smoke-desk.webp",
+          "bytes": 9582
+        }
+      }
+    },
+    {
+      "id": "duodong-sit-classic",
+      "name": "比格多栋 · 经典坐姿（初设）",
+      "category": "character",
+      "description": "小红书官方 #504 700×700 纯白底无字初设原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 196,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 196,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-sit-classic.webp",
+          "bytes": 9150
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-sit-classic.webp",
+          "bytes": 9908
+        }
+      }
+    },
+    {
+      "id": "partner-xiuzhen-smile-classic",
+      "name": "粉兔 · 秀珍举手微笑（初设）",
+      "category": "partner",
+      "description": "小红书官方 #503 700×700 纯白底无字初设原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 158,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 158,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiuzhen-smile-classic.webp",
+          "bytes": 7708
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiuzhen-smile-classic.webp",
+          "bytes": 8926
+        }
+      }
+    },
+    {
+      "id": "partner-zhangtianzhong-classic",
+      "name": "胡萝卜 · 张田中单人（初设）",
+      "category": "partner",
+      "description": "小红书官方 #502 700×700 纯白底无字初设原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 96,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 96,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-zhangtianzhong-classic.webp",
+          "bytes": 5284
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-zhangtianzhong-classic.webp",
+          "bytes": 5632
+        }
+      }
+    },
+    {
+      "id": "duo-xiuzhen-hold-carrot",
+      "name": "秀珍牵张田中（初设）",
+      "category": "partner",
+      "description": "小红书官方 #502 P2 700×700 纯白底无字初设原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 180,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 180,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duo-xiuzhen-hold-carrot.webp",
+          "bytes": 9332
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duo-xiuzhen-hold-carrot.webp",
+          "bytes": 11030
+        }
+      }
+    },
+    {
+      "id": "duo-xiaohe-head-bite-xiuzhen",
+      "name": "小河 · 鹈鹕灌顶秀珍",
+      "category": "partner",
+      "description": "小红书官方 #488 700×700 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 184,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 184,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duo-xiaohe-head-bite-xiuzhen.webp",
+          "bytes": 10448
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duo-xiaohe-head-bite-xiuzhen.webp",
+          "bytes": 11658
+        }
+      }
+    },
+    {
+      "id": "partner-zhangtianzhong-rain",
+      "name": "胡萝卜 · 张田中乌云淋雨",
+      "category": "partner",
+      "description": "小红书官方 #482 700×700 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 104,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 104,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-zhangtianzhong-rain.webp",
+          "bytes": 6112
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-zhangtianzhong-rain.webp",
+          "bytes": 6292
+        }
+      }
+    },
+    {
+      "id": "duodong-surprised-classic",
+      "name": "比格多栋 · 惊讶黄狗",
+      "category": "character",
+      "description": "小红书官方 #471 700×700 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 166,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 166,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-surprised-classic.webp",
+          "bytes": 8970
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-surprised-classic.webp",
+          "bytes": 10054
+        }
+      }
+    },
+    {
+      "id": "duodong-bite-tennis",
+      "name": "比格多栋 · 叼绿网球",
+      "category": "character",
+      "description": "小红书官方 #452 700×700 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 174,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 174,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-bite-tennis.webp",
+          "bytes": 9072
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-bite-tennis.webp",
+          "bytes": 9738
+        }
+      }
+    },
+    {
+      "id": "ball-xiaohe",
+      "name": "Q版圆球 · 鹈鹕小河",
+      "category": "easter_egg",
+      "description": "小红书官方 #148《一荤四素》500×500 纯白底 Q版圆球。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 146,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 146,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/ball-xiaohe.webp",
+          "bytes": 5560
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/ball-xiaohe.webp",
+          "bytes": 7896
+        }
+      }
+    },
+    {
+      "id": "ball-duodong",
+      "name": "Q版圆球 · 比格多栋",
+      "category": "easter_egg",
+      "description": "小红书官方 #148《一荤四素》500×500 纯白底 Q版圆球。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 160,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 160,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/ball-duodong.webp",
+          "bytes": 7452
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/ball-duodong.webp",
+          "bytes": 10308
+        }
+      }
+    },
+    {
+      "id": "ball-xiuzhen",
+      "name": "Q版圆球 · 粉兔秀珍",
+      "category": "easter_egg",
+      "description": "小红书官方 #148《一荤四素》500×500 纯白底 Q版圆球。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 190,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 190,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/ball-xiuzhen.webp",
+          "bytes": 8778
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/ball-xiuzhen.webp",
+          "bytes": 12354
+        }
+      }
+    },
+    {
+      "id": "ball-lipu",
+      "name": "Q版圆球 · 暹罗厘普",
+      "category": "easter_egg",
+      "description": "小红书官方 #148《一荤四素》500×500 纯白底 Q版圆球。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 190,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 190,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/ball-lipu.webp",
+          "bytes": 7858
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/ball-lipu.webp",
+          "bytes": 11202
+        }
+      }
+    },
+    {
+      "id": "ball-zhangtianzhong",
+      "name": "Q版圆球 · 胡萝卜张田中",
+      "category": "easter_egg",
+      "description": "小红书官方 #148《一荤四素》500×500 纯白底 Q版圆球。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 150,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 150,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/ball-zhangtianzhong.webp",
+          "bytes": 7010
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/ball-zhangtianzhong.webp",
+          "bytes": 9076
+        }
+      }
+    },
+    {
+      "id": "partner-zhangtianzhong-grin",
+      "name": "胡萝卜 · 张田中露齿大笑",
+      "category": "partner",
+      "description": "小红书官方 #342 600×600 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 104,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 104,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-zhangtianzhong-grin.webp",
+          "bytes": 5390
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-zhangtianzhong-grin.webp",
+          "bytes": 7908
+        }
+      }
+    },
+    {
+      "id": "duodong-blank-stand",
+      "name": "比格多栋 · 呆滞站姿",
+      "category": "character",
+      "description": "小红书官方 #342 600×600 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 166,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 166,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-blank-stand.webp",
+          "bytes": 8688
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-blank-stand.webp",
+          "bytes": 11200
+        }
+      }
+    },
+    {
+      "id": "partner-xiuzhen-ghost-wave",
+      "name": "粉兔 · 秀珍挥手出窍",
+      "category": "partner",
+      "description": "小红书官方 #342 600×600 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 184,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 184,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiuzhen-ghost-wave.webp",
+          "bytes": 7536
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiuzhen-ghost-wave.webp",
+          "bytes": 10202
+        }
+      }
+    },
+    {
+      "id": "npc-lipu-melt-cry",
+      "name": "暹罗猫 · 厘普躺地哭成水",
+      "category": "partner",
+      "description": "小红书官方 #342 600×600 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 96,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 96,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/npc-lipu-melt-cry.webp",
+          "bytes": 5280
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/npc-lipu-melt-cry.webp",
+          "bytes": 6708
+        }
+      }
+    },
+    {
+      "id": "duodong-afterimage-fall",
+      "name": "比格多栋 · 残影扑倒",
+      "category": "character",
+      "description": "小红书官方 #342 600×600 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 170,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 170,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-afterimage-fall.webp",
+          "bytes": 8096
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-afterimage-fall.webp",
+          "bytes": 10812
+        }
+      }
+    },
+    {
+      "id": "partner-xiuzhen-blank-stand",
+      "name": "粉兔 · 秀珍无语站姿",
+      "category": "partner",
+      "description": "小红书官方 #342 600×600 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 116,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 116,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiuzhen-blank-stand.webp",
+          "bytes": 6352
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiuzhen-blank-stand.webp",
+          "bytes": 8370
+        }
+      }
+    },
+    {
+      "id": "partner-zhangtianzhong-cleaver",
+      "name": "胡萝卜 · 张田中拎菜刀",
+      "category": "partner",
+      "description": "小红书官方 #342 600×600 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 152,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 152,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-zhangtianzhong-cleaver.webp",
+          "bytes": 6346
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-zhangtianzhong-cleaver.webp",
+          "bytes": 8686
+        }
+      }
+    },
+    {
+      "id": "duodong-cover-mouth",
+      "name": "比格多栋 · 捂嘴心虚",
+      "category": "character",
+      "description": "小红书官方 #342 600×600 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 164,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 164,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-cover-mouth.webp",
+          "bytes": 8060
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-cover-mouth.webp",
+          "bytes": 10114
+        }
+      }
+    },
+    {
+      "id": "duodong-steam-rage",
+      "name": "比格多栋 · 气到冒烟咆哮",
+      "category": "character",
+      "description": "小红书官方 #342 600×600 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 188,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 188,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-steam-rage.webp",
+          "bytes": 10198
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-steam-rage.webp",
+          "bytes": 13750
+        }
+      }
+    },
+    {
+      "id": "npc-lipu-petrified",
+      "name": "暹罗猫 · 厘普石化震惊",
+      "category": "partner",
+      "description": "小红书官方 #342 600×600 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 122,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 122,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/npc-lipu-petrified.webp",
+          "bytes": 7548
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/npc-lipu-petrified.webp",
+          "bytes": 9506
+        }
+      }
+    },
+    {
+      "id": "partner-xiaohe-back",
+      "name": "鹈鹕 · 小河呆萌背面",
+      "category": "partner",
+      "description": "小红书官方 #342 600×600 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 182,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 182,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiaohe-back.webp",
+          "bytes": 6294
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiaohe-back.webp",
+          "bytes": 8566
+        }
+      }
+    },
+    {
+      "id": "duo-lipu-cry-xiuzhen",
+      "name": "厘普大哭与墨镜秀珍",
+      "category": "partner",
+      "description": "小红书官方 #1 600×600 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 166,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 166,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duo-lipu-cry-xiuzhen.webp",
+          "bytes": 9430
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duo-lipu-cry-xiuzhen.webp",
+          "bytes": 13734
+        }
+      }
+    },
+    {
+      "id": "duodong-stethoscope",
+      "name": "比格多栋 · 戴听诊器",
+      "category": "character",
+      "description": "小红书官方 #1 600×600 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 166,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 166,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-stethoscope.webp",
+          "bytes": 8906
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-stethoscope.webp",
+          "bytes": 11190
+        }
+      }
+    },
+    {
+      "id": "partner-xiuzhen-axe",
+      "name": "粉兔 · 秀珍拎大斧",
+      "category": "partner",
+      "description": "小红书官方 #1 600×600 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 156,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 156,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiuzhen-axe.webp",
+          "bytes": 7724
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiuzhen-axe.webp",
+          "bytes": 12490
+        }
+      }
+    },
+    {
+      "id": "partner-zhangtianzhong-study",
+      "name": "胡萝卜 · 张田中台灯写字",
+      "category": "partner",
+      "description": "小红书官方 #1 600×600 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 190,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 190,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-zhangtianzhong-study.webp",
+          "bytes": 9944
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-zhangtianzhong-study.webp",
+          "bytes": 16222
+        }
+      }
+    },
+    {
+      "id": "duodong-suit-briefcase",
+      "name": "比格多栋 · 西装拎公文包",
+      "category": "character",
+      "description": "小红书官方 #1 600×600 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 196,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 196,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-suit-briefcase.webp",
+          "bytes": 8742
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-suit-briefcase.webp",
+          "bytes": 11866
+        }
+      }
+    },
+    {
+      "id": "partner-xiaohe-bite-earth",
+      "name": "鹈鹕 · 小河啃地球",
+      "category": "partner",
+      "description": "小红书官方 #1 600×600 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 190,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 190,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiaohe-bite-earth.webp",
+          "bytes": 6894
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiaohe-bite-earth.webp",
+          "bytes": 8736
+        }
+      }
+    },
+    {
+      "id": "duo-lipu-pat-duodong",
+      "name": "厘普压头安慰多栋",
+      "category": "partner",
+      "description": "小红书官方 #1 600×600 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 154,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 154,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duo-lipu-pat-duodong.webp",
+          "bytes": 8236
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duo-lipu-pat-duodong.webp",
+          "bytes": 10702
+        }
+      }
+    },
+    {
+      "id": "partner-xiuzhen-starry-shy",
+      "name": "粉兔 · 秀珍星星眼对手指",
+      "category": "partner",
+      "description": "小红书官方 #1 600×600 纯白底无字原图。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 130,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 130,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/partner-xiuzhen-starry-shy.webp",
+          "bytes": 7428
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/partner-xiuzhen-starry-shy.webp",
+          "bytes": 10062
         }
       }
     }
