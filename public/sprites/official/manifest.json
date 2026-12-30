@@ -3462,7 +3462,7 @@
     {
       "id": "ball-xiaohe",
       "name": "Q版圆球 · 鹈鹕小河",
-      "category": "easter_egg",
+      "category": "partner",
       "description": "小红书官方 #148《一荤四素》500×500 纯白底 Q版圆球。",
       "isDemoFixture": false,
       "mattingMode": "floodfill",
@@ -3494,7 +3494,7 @@
     {
       "id": "ball-duodong",
       "name": "Q版圆球 · 比格多栋",
-      "category": "easter_egg",
+      "category": "partner",
       "description": "小红书官方 #148《一荤四素》500×500 纯白底 Q版圆球。",
       "isDemoFixture": false,
       "mattingMode": "floodfill",
@@ -3526,7 +3526,7 @@
     {
       "id": "ball-xiuzhen",
       "name": "Q版圆球 · 粉兔秀珍",
-      "category": "easter_egg",
+      "category": "partner",
       "description": "小红书官方 #148《一荤四素》500×500 纯白底 Q版圆球。",
       "isDemoFixture": false,
       "mattingMode": "floodfill",
@@ -3558,7 +3558,7 @@
     {
       "id": "ball-lipu",
       "name": "Q版圆球 · 暹罗厘普",
-      "category": "easter_egg",
+      "category": "partner",
       "description": "小红书官方 #148《一荤四素》500×500 纯白底 Q版圆球。",
       "isDemoFixture": false,
       "mattingMode": "floodfill",
@@ -3590,7 +3590,7 @@
     {
       "id": "ball-zhangtianzhong",
       "name": "Q版圆球 · 胡萝卜张田中",
-      "category": "easter_egg",
+      "category": "partner",
       "description": "小红书官方 #148《一荤四素》500×500 纯白底 Q版圆球。",
       "isDemoFixture": false,
       "mattingMode": "floodfill",
@@ -4224,6 +4224,1094 @@
         "raw-clean": {
           "path": "/sprites/official/raw-clean/partner-xiuzhen-starry-shy.webp",
           "bytes": 10062
+        }
+      }
+    },
+    {
+      "id": "item-official-blue-bowl",
+      "name": "官方原图 · 小河蓝色饭盆",
+      "category": "item",
+      "description": "提取自瑞幸×暹罗厘普官方联名贴纸打工版（小河「我饭呢」蓝碗）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 84,
+      "frameHeight": 64,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 84,
+      "sheetHeight": 64,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/item-official-blue-bowl.webp",
+          "bytes": 1684
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/item-official-blue-bowl.webp",
+          "bytes": 1466
+        }
+      }
+    },
+    {
+      "id": "item-official-flame",
+      "name": "官方原图 · 怒火小火焰",
+      "category": "item",
+      "description": "提取自瑞幸×暹罗厘普官方联名贴纸快乐版。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 116,
+      "frameHeight": 148,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 116,
+      "sheetHeight": 148,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/item-official-flame.webp",
+          "bytes": 2806
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/item-official-flame.webp",
+          "bytes": 2206
+        }
+      }
+    },
+    {
+      "id": "item-official-coffee-cup",
+      "name": "官方原图 · 冰美式咖啡杯",
+      "category": "item",
+      "description": "提取自瑞幸×暹罗厘普官方联名贴纸快乐版，适配 W10 整顿职场。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 102,
+      "frameHeight": 122,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 102,
+      "sheetHeight": 122,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/item-official-coffee-cup.webp",
+          "bytes": 4012
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/item-official-coffee-cup.webp",
+          "bytes": 3556
+        }
+      }
+    },
+    {
+      "id": "item-official-unicorn-float",
+      "name": "官方原图 · 独角兽大泳圈",
+      "category": "item",
+      "description": "提取自官方泳池壁纸，适配 W01 夏日海滩泳圈弹性跳台。",
+      "isDemoFixture": false,
+      "mattingMode": "alpha_keep",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 216,
+      "frameHeight": 116,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 216,
+      "sheetHeight": 116,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/item-official-unicorn-float.webp",
+          "bytes": 2588
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/item-official-unicorn-float.webp",
+          "bytes": 5250
+        }
+      }
+    },
+    {
+      "id": "duo-xiuzhen-leash-duodong",
+      "name": "秀珍 · 牵引绳遛多栋",
+      "category": "partner",
+      "description": "提取自瑞幸×暹罗厘普官方联名贴纸打工版（已去文字），含牵引绳。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 216,
+      "frameHeight": 154,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 216,
+      "sheetHeight": 154,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duo-xiuzhen-leash-duodong.webp",
+          "bytes": 9392
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duo-xiuzhen-leash-duodong.webp",
+          "bytes": 13404
+        }
+      }
+    },
+    {
+      "id": "duodong-bite-bone",
+      "name": "比格多栋 · 叼大白骨头",
+      "category": "character",
+      "description": "提取自官方多栋合集网格（末行第 2 格），啃白骨头名场面。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 188,
+      "frameHeight": 160,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 188,
+      "sheetHeight": 160,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-bite-bone.webp",
+          "bytes": 7548
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-bite-bone.webp",
+          "bytes": 7088
+        }
+      }
+    },
+    {
+      "id": "duodong-lick-bowl",
+      "name": "比格多栋 · 舔盘干饭",
+      "category": "character",
+      "description": "提取自官方多栋合集网格（末行第 4 格），适配 W05 偷吃厨房。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 184,
+      "frameHeight": 182,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 184,
+      "sheetHeight": 182,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-lick-bowl.webp",
+          "bytes": 7418
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-lick-bowl.webp",
+          "bytes": 7012
+        }
+      }
+    },
+    {
+      "id": "duodong-office-chair",
+      "name": "比格多栋 · 旋转办公椅摸鱼",
+      "category": "character",
+      "description": "提取自官方多栋合集网格（第 3 行第 3 格），适配 W10 职场弹射器。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 166,
+      "frameHeight": 182,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 166,
+      "sheetHeight": 182,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-office-chair.webp",
+          "bytes": 7162
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-office-chair.webp",
+          "bytes": 6974
+        }
+      }
+    },
+    {
+      "id": "duodong-hairdryer",
+      "name": "比格多栋 · 吹风机抗拒洗澡",
+      "category": "character",
+      "description": "提取自小红书官方泡泡壁纸，适配 W03 洗澡日。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 204,
+      "frameHeight": 196,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 204,
+      "sheetHeight": 196,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/duodong-hairdryer.webp",
+          "bytes": 13424
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/duodong-hairdryer.webp",
+          "bytes": 12332
+        }
+      }
+    },
+    {
+      "id": "item-bone-biscuit",
+      "name": "局内道具 · 骨头饼干",
+      "category": "item",
+      "description": "局内基础收集货币（粉彩蜡笔风生成，待 /asset-review 审阅）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 178,
+      "frameHeight": 168,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 178,
+      "sheetHeight": 168,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/item-bone-biscuit.webp",
+          "bytes": 5498
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/item-bone-biscuit.webp",
+          "bytes": 7478
+        }
+      }
+    },
+    {
+      "id": "item-golden-bone",
+      "name": "局内道具 · 大金骨头币",
+      "category": "item",
+      "description": "高价值大金骨头币（粉彩蜡笔风生成，待 /asset-review 审阅）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 178,
+      "frameHeight": 164,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 178,
+      "sheetHeight": 164,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/item-golden-bone.webp",
+          "bytes": 7524
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/item-golden-bone.webp",
+          "bytes": 10486
+        }
+      }
+    },
+    {
+      "id": "item-magnet-collar",
+      "name": "局内道具 · 磁铁项圈",
+      "category": "item",
+      "description": "限时大范围吸附骨头币道具（粉彩蜡笔风生成，待 /asset-review 审阅）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 178,
+      "frameHeight": 176,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 178,
+      "sheetHeight": 176,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/item-magnet-collar.webp",
+          "bytes": 7808
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/item-magnet-collar.webp",
+          "bytes": 10478
+        }
+      }
+    },
+    {
+      "id": "item-meat-jerky",
+      "name": "局内道具 · 偷吃肉干",
+      "category": "item",
+      "description": "稀有恢复 1 颗心心道具（粉彩蜡笔风生成，待 /asset-review 审阅）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 178,
+      "frameHeight": 162,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 178,
+      "sheetHeight": 162,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/item-meat-jerky.webp",
+          "bytes": 6318
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/item-meat-jerky.webp",
+          "bytes": 8228
+        }
+      }
+    },
+    {
+      "id": "item-beagle-crown",
+      "name": "首通大奖 · 比格大魔王皇冠",
+      "category": "item",
+      "description": "10,000m 首通必得可穿戴头饰（粉彩蜡笔风生成，待 /asset-review 审阅）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 188,
+      "frameHeight": 160,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 188,
+      "sheetHeight": 160,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/item-beagle-crown.webp",
+          "bytes": 9044
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/item-beagle-crown.webp",
+          "bytes": 12254
+        }
+      }
+    },
+    {
+      "id": "item-elizabeth-cone",
+      "name": "藏品物件 · 伊丽莎白耻辱圈",
+      "category": "item",
+      "description": "W06 宠物医院代表物件（粉彩蜡笔风生成，待 /asset-review 审阅）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 188,
+      "frameHeight": 188,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 188,
+      "sheetHeight": 188,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/item-elizabeth-cone.webp",
+          "bytes": 9744
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/item-elizabeth-cone.webp",
+          "bytes": 11648
+        }
+      }
+    },
+    {
+      "id": "item-roast-drumstick",
+      "name": "藏品物件 · 大烤鸡腿",
+      "category": "item",
+      "description": "W05 偷吃厨房代表物件（粉彩蜡笔风生成，待 /asset-review 审阅）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 168,
+      "frameHeight": 188,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 168,
+      "sheetHeight": 188,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/item-roast-drumstick.webp",
+          "bytes": 5530
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/item-roast-drumstick.webp",
+          "bytes": 7432
+        }
+      }
+    },
+    {
+      "id": "item-werwer-megaphone",
+      "name": "藏品物件 · werwer 大喇叭",
+      "category": "item",
+      "description": "W07 怪叫演唱会代表物件（粉彩蜡笔风生成，待 /asset-review 审阅）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 188,
+      "frameHeight": 168,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 188,
+      "sheetHeight": 168,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/item-werwer-megaphone.webp",
+          "bytes": 7136
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/item-werwer-megaphone.webp",
+          "bytes": 9952
+        }
+      }
+    },
+    {
+      "id": "item-bath-loofah",
+      "name": "藏品物件 · 泡泡浴球",
+      "category": "item",
+      "description": "W03 洗澡日代表物件（粉彩蜡笔风生成，待 /asset-review 审阅）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 156,
+      "frameHeight": 188,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 156,
+      "sheetHeight": 188,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/item-bath-loofah.webp",
+          "bytes": 7966
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/item-bath-loofah.webp",
+          "bytes": 10006
+        }
+      }
+    },
+    {
+      "id": "item-warning-sign",
+      "name": "藏品物件 · 警告立牌",
+      "category": "item",
+      "description": "W08 导航公路与表面巨障代表物件（粉彩蜡笔风生成，待 /asset-review 审阅）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": false,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 166,
+      "frameHeight": 188,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 166,
+      "sheetHeight": 188,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/item-warning-sign.webp",
+          "bytes": 8442
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/item-warning-sign.webp",
+          "bytes": 11222
+        }
+      }
+    },
+    {
+      "id": "ee-nanjing-wutong",
+      "name": "E16 南京 · 金秋梧桐叶",
+      "category": "easter_egg",
+      "description": "E16 金陵南京梧桐秋韵彩蛋贴纸（已生成并归一化）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": true,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 198,
+      "frameHeight": 196,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 198,
+      "sheetHeight": 196,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/ee-nanjing-wutong.webp",
+          "bytes": 9008
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/ee-nanjing-wutong.webp",
+          "bytes": 12904
+        }
+      }
+    },
+    {
+      "id": "ee-nanjing-boat",
+      "name": "E16 南京 · 秦淮画舫花灯",
+      "category": "easter_egg",
+      "description": "E16 金陵南京梧桐秋韵弹跳机关贴纸（已生成并归一化）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": true,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 208,
+      "frameHeight": 160,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 208,
+      "sheetHeight": 160,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/ee-nanjing-boat.webp",
+          "bytes": 11972
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/ee-nanjing-boat.webp",
+          "bytes": 15564
+        }
+      }
+    },
+    {
+      "id": "ee-nanjing-soup",
+      "name": "E16 南京 · 鸭血粉丝汤",
+      "category": "easter_egg",
+      "description": "E16 金陵南京梧桐秋韵美食贴纸（已生成并归一化）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": true,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 190,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 190,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/ee-nanjing-soup.webp",
+          "bytes": 10340
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/ee-nanjing-soup.webp",
+          "bytes": 14670
+        }
+      }
+    },
+    {
+      "id": "ee-canada-maple-leaf",
+      "name": "E17 加拿大 · 红枫叶",
+      "category": "easter_egg",
+      "description": "E17 枫叶加拿大冰川雪原彩蛋贴纸（已生成并归一化）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": true,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 192,
+      "frameHeight": 198,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 192,
+      "sheetHeight": 198,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/ee-canada-maple-leaf.webp",
+          "bytes": 7134
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/ee-canada-maple-leaf.webp",
+          "bytes": 10902
+        }
+      }
+    },
+    {
+      "id": "ee-canada-hockey",
+      "name": "E17 加拿大 · 冰球与球杆",
+      "category": "easter_egg",
+      "description": "E17 枫叶加拿大冰川雪原弹跳机关贴纸（已生成并归一化）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": true,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 200,
+      "frameHeight": 208,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 200,
+      "sheetHeight": 208,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/ee-canada-hockey.webp",
+          "bytes": 7818
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/ee-canada-hockey.webp",
+          "bytes": 11442
+        }
+      }
+    },
+    {
+      "id": "ee-canada-beaver",
+      "name": "E17 加拿大 · 呆萌河狸",
+      "category": "easter_egg",
+      "description": "E17 枫叶加拿大冰川雪原彩蛋角色贴纸（已生成并归一化）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": true,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 192,
+      "frameHeight": 208,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 192,
+      "sheetHeight": 208,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/ee-canada-beaver.webp",
+          "bytes": 11504
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/ee-canada-beaver.webp",
+          "bytes": 14904
+        }
+      }
+    },
+    {
+      "id": "ee-chaoshan-goose",
+      "name": "E18 潮汕 · 卤水狮头鹅",
+      "category": "easter_egg",
+      "description": "E18 潮汕卤水狮头鹅盛宴彩蛋贴纸（已生成并归一化）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": true,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 160,
+      "frameHeight": 214,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 160,
+      "sheetHeight": 214,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/ee-chaoshan-goose.webp",
+          "bytes": 7994
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/ee-chaoshan-goose.webp",
+          "bytes": 11342
+        }
+      }
+    },
+    {
+      "id": "ee-chaoshan-beefball",
+      "name": "E18 潮汕 · 手打牛肉丸串",
+      "category": "easter_egg",
+      "description": "E18 潮汕超高弹蹦床机关贴纸（已生成并归一化）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": true,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 124,
+      "frameHeight": 204,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 124,
+      "sheetHeight": 204,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/ee-chaoshan-beefball.webp",
+          "bytes": 6176
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/ee-chaoshan-beefball.webp",
+          "bytes": 9882
+        }
+      }
+    },
+    {
+      "id": "ee-chaoshan-tea",
+      "name": "E18 潮汕 · 工夫茶具",
+      "category": "easter_egg",
+      "description": "E18 潮汕蒸汽上升柱彩蛋贴纸（已生成并归一化）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": true,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 204,
+      "frameHeight": 184,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 204,
+      "sheetHeight": 184,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/ee-chaoshan-tea.webp",
+          "bytes": 8442
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/ee-chaoshan-tea.webp",
+          "bytes": 13192
+        }
+      }
+    },
+    {
+      "id": "ee-italy-pizza",
+      "name": "E19 意大利 · 玛格丽特披萨",
+      "category": "easter_egg",
+      "description": "E19 意大利美食狂欢厨房彩蛋贴纸（已生成并归一化）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": true,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 204,
+      "frameHeight": 190,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 204,
+      "sheetHeight": 190,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/ee-italy-pizza.webp",
+          "bytes": 9544
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/ee-italy-pizza.webp",
+          "bytes": 12210
+        }
+      }
+    },
+    {
+      "id": "ee-italy-gelato",
+      "name": "E19 意大利 · Gelato 雪糕杯",
+      "category": "easter_egg",
+      "description": "E19 意大利 Gelato 雪糕跳台机关贴纸（已生成并归一化）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": true,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 156,
+      "frameHeight": 204,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 156,
+      "sheetHeight": 204,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/ee-italy-gelato.webp",
+          "bytes": 8608
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/ee-italy-gelato.webp",
+          "bytes": 11252
+        }
+      }
+    },
+    {
+      "id": "ee-italy-cheese",
+      "name": "E19 意大利 · 拉丝芝士",
+      "category": "easter_egg",
+      "description": "E19 意大利马苏里拉拉丝弹力索彩蛋贴纸（已生成并归一化）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": true,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 148,
+      "frameHeight": 204,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 148,
+      "sheetHeight": 204,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/ee-italy-cheese.webp",
+          "bytes": 6430
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/ee-italy-cheese.webp",
+          "bytes": 9100
+        }
+      }
+    },
+    {
+      "id": "ee-luxury-chandelier",
+      "name": "E20 奢华酒店 · 水晶大吊灯",
+      "category": "easter_egg",
+      "description": "E20 顶奢名品商场与水晶酒店彩蛋贴纸（已生成并归一化）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": true,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 180,
+      "frameHeight": 214,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 180,
+      "sheetHeight": 214,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/ee-luxury-chandelier.webp",
+          "bytes": 11300
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/ee-luxury-chandelier.webp",
+          "bytes": 20416
+        }
+      }
+    },
+    {
+      "id": "ee-luxury-champagne",
+      "name": "E20 奢华酒店 · 香槟软木塞",
+      "category": "easter_egg",
+      "description": "E20 香槟软木塞喷射推进器机关贴纸（已生成并归一化）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": true,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 176,
+      "frameHeight": 208,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 176,
+      "sheetHeight": 208,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/ee-luxury-champagne.webp",
+          "bytes": 6860
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/ee-luxury-champagne.webp",
+          "bytes": 10912
+        }
+      }
+    },
+    {
+      "id": "ee-luxury-sofa",
+      "name": "E20 奢华酒店 · 天鹅绒贵妃榻",
+      "category": "easter_egg",
+      "description": "E20 天鹅绒贵妃榻蹦床机关贴纸（已生成并归一化）。",
+      "isDemoFixture": false,
+      "mattingMode": "floodfill",
+      "normalizedStyle": true,
+      "outlinePx": 5,
+      "frameCount": 1,
+      "fps": 1.0,
+      "frameWidth": 214,
+      "frameHeight": 148,
+      "cols": 1,
+      "rows": 1,
+      "sheetWidth": 214,
+      "sheetHeight": 148,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "white-outline": {
+          "path": "/sprites/official/white-outline/ee-luxury-sofa.webp",
+          "bytes": 6754
+        },
+        "raw-clean": {
+          "path": "/sprites/official/raw-clean/ee-luxury-sofa.webp",
+          "bytes": 9584
         }
       }
     }
