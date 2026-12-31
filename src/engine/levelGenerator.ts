@@ -104,11 +104,11 @@ export function createMechanicEntity(
         kind: 'mechanic',
         mechanicType,
         x,
-        y: -140,
-        width: 96,
-        height: 96,
-        radius: 48,
-        impulse: 520,
+        y: -75,
+        width: 108,
+        height: 108,
+        radius: 54,
+        impulse: 720,
         consumed: false,
         phase: 0,
       }
@@ -246,6 +246,35 @@ export function generateLevelChunk(state: EngineState, forcedModule?: ModuleType
         : MECHANIC_ROTATION[chunkIndex % MECHANIC_ROTATION.length]!
     const mechX = startX + 240
     state.entities.push(createMechanicEntity(allocId(state), mechanicType, mechX, world))
+    if (mechanicType === 'shockwave_ring') {
+      // 大喇叭前方布置 2 个可震碎障碍，确保一触即爆清障爽感
+      state.entities.push({
+        id: allocId(state),
+        kind: 'obstacle_air',
+        x: mechX + 240,
+        y: -110,
+        width: 78,
+        height: 78,
+        radius: 36,
+        breakable: true,
+        spriteId: world.obstacleAirSprite,
+        consumed: false,
+        phase: 0.4,
+      })
+      state.entities.push({
+        id: allocId(state),
+        kind: 'obstacle_surface',
+        x: mechX + 400,
+        y: WATER_SURFACE_Y - 12,
+        width: 96,
+        height: 94,
+        radius: 44,
+        breakable: true,
+        spriteId: world.obstacleSurfaceSprite,
+        consumed: false,
+        phase: 0.8,
+      })
+    }
     // 机关前方放置奖励骨头弧
     for (let i = 0; i < 4; i++) {
       state.entities.push(makeCoin(state, mechX + 220 + i * 95, -180 - i * 45, i === 3))

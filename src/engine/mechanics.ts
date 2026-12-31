@@ -117,23 +117,55 @@ export function resolveMechanicInteractions(
       }
 
       case 'shockwave_ring': {
-        if ((entity.cooldown ?? 0) <= 0 && isPlayerInsideRect(player, entity, 24)) {
-          const blastRadius = entity.impulse ?? 460
+        if ((entity.cooldown ?? 0) <= 0 && isPlayerInsideRect(player, entity, 36)) {
+          const blastRadius = entity.impulse ?? 720
           entity.consumed = true
           outcome.triggered.push('shockwave_ring')
-          outcome.newShockwaves.push({
-            x: entity.x,
-            y: entity.y,
-            radius: 20,
-            maxRadius: blastRadius,
-            color: '#F08A4B',
-            life: 0.45,
-            maxLife: 0.45,
-          })
+          // 双层扩散声波环
+          outcome.newShockwaves.push(
+            {
+              x: entity.x,
+              y: entity.y,
+              radius: 26,
+              maxRadius: blastRadius,
+              color: '#F08A4B',
+              life: 0.7,
+              maxLife: 0.7,
+            },
+            {
+              x: entity.x,
+              y: entity.y,
+              radius: 10,
+              maxRadius: blastRadius * 0.72,
+              color: '#F5D47A',
+              life: 0.55,
+              maxLife: 0.55,
+            },
+          )
 
-          // 震碎半径内可破坏障碍物并转化为骨头币
+          // 保底奖励 + 短时加速与无敌冲刺保护
+          const baseReward = Math.max(3, Math.round(3 * coinMultiplier))
+          player.bones += baseReward
+          outcome.bonusCoins += baseReward
+          player.speedBoostMultiplier = Math.max(player.speedBoostMultiplier, 1.28)
+          player.speedBoostTimer = Math.max(player.speedBoostTimer, 1.0)
+          player.invincibleTimer = Math.max(player.invincibleTimer, 0.9)
+
+          // 震碎半径内全部障碍物（含空中/水下/表面）并转化为骨头币；顺带吸附范围内骨头币
           for (const target of entities) {
             if (target.consumed) continue
+            const dx = target.x - entity.x
+            const dy = target.y - entity.y
+            const distSq = dx * dx + dy * dy
+            if (distSq > blastRadius * blastRadius) continue
+
+            if (target.kind === 'coin' || target.kind === 'golden_coin') {
+              const dist = Math.max(1, Math.sqrt(distSq))
+              target.x -= (dx / dist) * Math.min(dist * 0.65, 280)
+              target.y -= (dy / dist) * Math.min(dist * 0.65, 280)
+              continue
+            }
+
             if (
               target.kind !== 'obstacle_air' &&
               target.kind !== 'obstacle_water' &&
@@ -141,16 +173,11 @@ export function resolveMechanicInteractions(
             ) {
               continue
             }
-            if (target.breakable === false) continue
-            const dx = target.x - entity.x
-            const dy = target.y - entity.y
-            if (dx * dx + dy * dy <= blastRadius * blastRadius) {
-              target.consumed = true
-              const gain = Math.max(3, Math.round(3 * coinMultiplier))
-              player.bones += gain
-              outcome.bonusCoins += gain
-              outcome.smashedObstacles.push(target)
-            }
+            target.consumed = true
+            const gain = Math.max(3, Math.round(3 * coinMultiplier))
+            player.bones += gain
+            outcome.bonusCoins += gain
+            outcome.smashedObstacles.push(target)
           }
         }
         break

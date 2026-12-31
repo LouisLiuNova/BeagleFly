@@ -9,6 +9,7 @@ export const DEMO_WORLDS: WorldConfig[] = [
     name: '夏日撒欢海滩',
     subtitle: '奶油晴空 · 薄荷清凉海浪',
     tier: 'beagle',
+    themeKind: 'beach',
     palette: {
       skyTop: '#EBF4F2',
       skyBottom: '#FBF4E4',
@@ -36,6 +37,7 @@ export const DEMO_WORLDS: WorldConfig[] = [
     name: '拆家大魔王客厅',
     subtitle: '靠垫飞舞 · 蓬松棉花海',
     tier: 'beagle',
+    themeKind: 'living_room',
     palette: {
       skyTop: '#F5EFE4',
       skyBottom: '#FBEBD8',
@@ -50,7 +52,7 @@ export const DEMO_WORLDS: WorldConfig[] = [
     mechanicLabel: '弹簧沙发垫蹦床',
     obstacleAirSprite: 'item-cup-duodong',
     obstacleWaterSprite: 'item-slipper-duodong',
-    obstacleSurfaceSprite: 'item-burger-duodong',
+    obstacleSurfaceSprite: 'item-elizabeth-cone',
     coinMultiplier: 1.0,
     physicsScale: {
       gravity: 1,
@@ -63,6 +65,7 @@ export const DEMO_WORLDS: WorldConfig[] = [
     name: '洗澡日泡泡大逃亡',
     subtitle: '香波蒸汽 · 绵密泡泡海',
     tier: 'beagle',
+    themeKind: 'bathroom',
     palette: {
       skyTop: '#E8F2F8',
       skyBottom: '#F4F9FC',
@@ -75,9 +78,9 @@ export const DEMO_WORLDS: WorldConfig[] = [
     },
     primaryMechanic: 'speed_boost',
     mechanicLabel: '滑溜肥皂加速板',
-    obstacleAirSprite: 'item-question-duodong',
+    obstacleAirSprite: 'item-elizabeth-cone',
     obstacleWaterSprite: 'item-bath-loofah',
-    obstacleSurfaceSprite: 'item-official-blue-bowl',
+    obstacleSurfaceSprite: 'item-warning-sign',
     coinMultiplier: 1.0,
     physicsScale: {
       gravity: 1,

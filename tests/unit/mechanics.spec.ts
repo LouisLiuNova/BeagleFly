@@ -85,16 +85,16 @@ describe('6 大机关物理原语', () => {
     expect(ring.consumed).toBe(true)
   })
 
-  it('shockwave_ring 震碎半径内可破坏障碍转化为骨头币并生成声波圈', () => {
+  it('shockwave_ring 震碎半径内全部障碍（含表面障碍）并给予保底奖励、加速与无敌保护', () => {
     const params = { ...DEFAULT_PHYSICS_PARAMS }
     const player = createInitialPlayerState(params)
-    player.y = -140
+    player.y = -75
     const wave = createMechanicEntity(1, 'shockwave_ring', 0, DEMO_WORLDS[0]!)
     const nearObs: Entity = {
       id: 2,
       kind: 'obstacle_air',
       x: 180,
-      y: -140,
+      y: -75,
       width: 64,
       height: 64,
       radius: 32,
@@ -102,13 +102,28 @@ describe('6 大机关物理原语', () => {
       consumed: false,
       phase: 0,
     }
+    const surfaceObs: Entity = {
+      id: 3,
+      kind: 'obstacle_surface',
+      x: 340,
+      y: -10,
+      width: 96,
+      height: 96,
+      radius: 44,
+      breakable: false,
+      consumed: false,
+      phase: 0,
+    }
 
-    const res = resolveMechanicInteractions(player, [wave, nearObs], params, FIXED_DT)
+    const res = resolveMechanicInteractions(player, [wave, nearObs, surfaceObs], params, FIXED_DT)
     expect(res.triggered).toContain('shockwave_ring')
-    expect(res.newShockwaves.length).toBe(1)
-    expect(res.smashedObstacles.length).toBe(1)
+    expect(res.newShockwaves.length).toBe(2)
+    expect(res.smashedObstacles.length).toBe(2)
     expect(nearObs.consumed).toBe(true)
-    expect(player.bones).toBe(3)
+    expect(surfaceObs.consumed).toBe(true)
+    expect(player.bones).toBe(9) // 3 保底 + 2×3 震碎障碍
+    expect(player.speedBoostTimer).toBeGreaterThan(0)
+    expect(player.invincibleTimer).toBeGreaterThan(0)
   })
 
   it('buoyancy_zone 标记处于高浮力介质区', () => {

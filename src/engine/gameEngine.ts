@@ -218,8 +218,43 @@ export class BeagleFlyEngine {
   spawnMechanicAhead(mechanicType: MechanicType) {
     const id = this.state.nextEntityId
     this.state.nextEntityId += 1
-    const entity = createMechanicEntity(id, mechanicType, this.state.player.x + 260, this.state.world)
+    const mechX = this.state.player.x + 260
+    const entity = createMechanicEntity(id, mechanicType, mechX, this.state.world)
     this.state.entities.push(entity)
+    if (mechanicType === 'shockwave_ring') {
+      const obs1Id = this.state.nextEntityId++
+      const obs2Id = this.state.nextEntityId++
+      this.state.entities.push(
+        {
+          id: obs1Id,
+          kind: 'obstacle_air',
+          x: mechX + 210,
+          y: -110,
+          width: 78,
+          height: 78,
+          radius: 36,
+          breakable: true,
+          spriteId: this.state.world.obstacleAirSprite,
+          consumed: false,
+          phase: 0.3,
+        },
+        {
+          id: obs2Id,
+          kind: 'obstacle_surface',
+          x: mechX + 360,
+          y: WATER_SURFACE_Y - 12,
+          width: 96,
+          height: 94,
+          radius: 44,
+          breakable: true,
+          spriteId: this.state.world.obstacleSurfaceSprite,
+          consumed: false,
+          phase: 0.7,
+        },
+      )
+      this.pushEventText('投放：大喇叭清障 + 2 目标', '#B8481F', 1.0)
+      return
+    }
     this.pushEventText(`投放机关：${mechanicType}`, '#B8481F', 1.0)
   }
 
@@ -288,8 +323,15 @@ export class BeagleFlyEngine {
         this.pushEventText('穿环接力 +5', '#B8481F', 1.2)
         this.spawnBurst(this.state.player.x, this.state.player.y, '#F5D47A', 12)
       } else if (trig === 'shockwave_ring') {
-        this.pushEventText('werwer 扩音声波！', '#B8481F', 1.25)
-        triggerCameraShake(this.state.camera, 8, 0.2)
+        const smashedCount = mech.smashedObstacles.length
+        this.pushEventText(
+          smashedCount > 0 ? `WERWER! 震碎 ${smashedCount} 障碍 +${mech.bonusCoins}` : 'WERWER! 扩音声波 +3',
+          '#B8481F',
+          1.3,
+        )
+        this.spawnBurst(this.state.player.x, this.state.player.y, '#F08A4B', 16)
+        this.spawnBurst(this.state.player.x, this.state.player.y, '#F5D47A', 12)
+        triggerCameraShake(this.state.camera, 10, 0.24)
       }
     }
     for (const sw of mech.newShockwaves) {

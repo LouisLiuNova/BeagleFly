@@ -239,11 +239,14 @@ export interface WorldPalette {
   bubbleColor: string
 }
 
+export type WorldThemeKind = 'beach' | 'living_room' | 'bathroom'
+
 export interface WorldConfig {
   id: string
   name: string
   subtitle: string
   tier: 'beagle' | 'easter'
+  themeKind: WorldThemeKind
   palette: WorldPalette
   primaryMechanic: MechanicType
   mechanicLabel: string

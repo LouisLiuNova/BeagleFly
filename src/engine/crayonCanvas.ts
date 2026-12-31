@@ -104,18 +104,37 @@ export class CrayonRenderer {
       this.drawEntity(ctx, entity, world, cam, elapsedSec, reducedMotion)
     }
 
-    // 5. 扩音声波特效
+    // 5. 扩音声波特效（双环 + 橙金光晕 + WER! 短撇）
     for (const wave of state.shockwaves) {
       const p = worldToScreen(cam, wave.x, wave.y)
       const ratio = 1 - wave.life / wave.maxLife
+      const fade = Math.max(0, 1 - ratio)
       ctx.save()
+      ctx.fillStyle = wave.color
+      ctx.globalAlpha = fade * 0.12
+      ctx.beginPath()
+      ctx.arc(p.sx, p.sy, wave.radius * cam.zoom, 0, Math.PI * 2)
+      ctx.fill()
+
       ctx.strokeStyle = wave.color
-      ctx.globalAlpha = Math.max(0, (1 - ratio) * 0.85)
-      ctx.lineWidth = 8 * cam.zoom
-      ctx.setLineDash([22, 10])
+      ctx.globalAlpha = fade * 0.9
+      ctx.lineWidth = Math.max(4, 10 * cam.zoom * fade + 3)
+      ctx.setLineDash([24, 10])
       ctx.beginPath()
       ctx.arc(p.sx, p.sy, wave.radius * cam.zoom, 0, Math.PI * 2)
       ctx.stroke()
+
+      if (ratio < 0.72) {
+        ctx.setLineDash([])
+        ctx.font = `700 ${Math.round(28 * cam.zoom)}px "BeagleDisplay", "PingFang SC", sans-serif`
+        ctx.textAlign = 'center'
+        ctx.textBaseline = 'middle'
+        ctx.lineWidth = 5
+        ctx.strokeStyle = '#FFFDF8'
+        ctx.strokeText('WER!', p.sx + wave.radius * cam.zoom * 0.65, p.sy - wave.radius * cam.zoom * 0.35)
+        ctx.fillStyle = '#B8481F'
+        ctx.fillText('WER!', p.sx + wave.radius * cam.zoom * 0.65, p.sy - wave.radius * cam.zoom * 0.35)
+      }
       ctx.restore()
     }
 
@@ -154,6 +173,23 @@ export class CrayonRenderer {
     cam: InterpolatedCamera,
     elapsedSec: number,
   ) {
+    if (world.themeKind === 'living_room') {
+      this.drawLivingRoomBackdrop(ctx, world, cam, elapsedSec)
+      return
+    }
+    if (world.themeKind === 'bathroom') {
+      this.drawBathroomBackdrop(ctx, world, cam, elapsedSec)
+      return
+    }
+    this.drawBeachBackdrop(ctx, world, cam, elapsedSec)
+  }
+
+  private drawBeachBackdrop(
+    ctx: CanvasRenderingContext2D,
+    world: WorldConfig,
+    cam: InterpolatedCamera,
+    elapsedSec: number,
+  ) {
     // 右上暖阳（官方太阳贴纸或蜡笔圆盘降级）
     const sunX = STAGE_WIDTH * 0.82 - ((cam.x * 0.015) % 240)
     const sunY = STAGE_HEIGHT * 0.17
@@ -177,7 +213,7 @@ export class CrayonRenderer {
       ctx.restore()
     }
 
-    // 视差纸云（先合体纯色填充，避免内部重叠描边穿线）
+    // 视差纸云
     ctx.save()
     ctx.fillStyle = 'rgba(255, 253, 248, 0.86)'
     for (let i = 0; i < 6; i++) {
@@ -189,6 +225,219 @@ export class CrayonRenderer {
       ctx.ellipse(baseX, baseY, 74, 28, 0, 0, Math.PI * 2)
       ctx.ellipse(baseX - 36, baseY + 6, 40, 22, 0, 0, Math.PI * 2)
       ctx.ellipse(baseX + 38, baseY + 8, 42, 20, 0, 0, Math.PI * 2)
+      ctx.fill()
+    }
+    ctx.restore()
+
+    // 远景椰子小岛与手绘海鸥剪影
+    const waterLine = worldToScreen(cam, cam.x, WATER_SURFACE_Y).sy
+    ctx.save()
+    for (let i = 0; i < 3; i++) {
+      const span = STAGE_WIDTH + 720
+      const ix = ((i * 680 - cam.x * 0.14) % span + span) % span - 260
+      const iy = waterLine - 8
+      // 沙岛丘
+      ctx.fillStyle = 'rgba(240, 214, 152, 0.62)'
+      ctx.beginPath()
+      ctx.ellipse(ix, iy, 120, 34, 0, Math.PI, Math.PI * 2)
+      ctx.fill()
+      // 椰树干
+      ctx.strokeStyle = 'rgba(130, 96, 68, 0.42)'
+      ctx.lineWidth = 10
+      ctx.lineCap = 'round'
+      ctx.beginPath()
+      ctx.moveTo(ix - 18, iy - 12)
+      ctx.quadraticCurveTo(ix - 2, iy - 76, ix + 16, iy - 118)
+      ctx.stroke()
+      // 椰叶
+      ctx.strokeStyle = 'rgba(65, 138, 108, 0.48)'
+      ctx.lineWidth = 7
+      for (const ang of [-2.5, -1.9, -1.1, -0.5, 0.1]) {
+        ctx.beginPath()
+        ctx.moveTo(ix + 16, iy - 118)
+        ctx.quadraticCurveTo(
+          ix + 16 + Math.cos(ang) * 34,
+          iy - 134 + Math.sin(ang) * 14,
+          ix + 16 + Math.cos(ang) * 62,
+          iy - 110 + Math.sin(ang) * 30,
+        )
+        ctx.stroke()
+      }
+    }
+
+    // 折线海鸥
+    ctx.strokeStyle = 'rgba(54, 40, 32, 0.34)'
+    ctx.lineWidth = 3
+    ctx.lineCap = 'round'
+    for (let i = 0; i < 4; i++) {
+      const span = STAGE_WIDTH + 300
+      const gx = ((i * 390 - cam.x * 0.18 + elapsedSec * 18) % span + span) % span - 150
+      const gy = 140 + (i % 2) * 90 + Math.sin(elapsedSec * 2 + i) * 10
+      const flap = Math.sin(elapsedSec * 5 + i * 1.6) * 6
+      ctx.beginPath()
+      ctx.moveTo(gx - 16, gy - 4 - flap)
+      ctx.quadraticCurveTo(gx - 7, gy - 14 - flap * 0.5, gx, gy)
+      ctx.quadraticCurveTo(gx + 7, gy - 14 - flap * 0.5, gx + 16, gy - 4 - flap)
+      ctx.stroke()
+    }
+    ctx.restore()
+  }
+
+  private drawLivingRoomBackdrop(
+    ctx: CanvasRenderingContext2D,
+    _world: WorldConfig,
+    cam: InterpolatedCamera,
+    elapsedSec: number,
+  ) {
+    // 墙纸低饱和竖条纹
+    ctx.save()
+    const stripeW = 84
+    const offset = ((-cam.x * 0.06) % stripeW + stripeW) % stripeW
+    ctx.fillStyle = 'rgba(208, 174, 138, 0.12)'
+    for (let x = offset - stripeW; x < STAGE_WIDTH + stripeW; x += stripeW * 2) {
+      ctx.fillRect(x, 0, stripeW, STAGE_HEIGHT)
+    }
+
+    // 吊灯剪影
+    for (let i = 0; i < 3; i++) {
+      const span = STAGE_WIDTH + 480
+      const lx = ((i * 620 - cam.x * 0.1) % span + span) % span - 200
+      ctx.strokeStyle = 'rgba(58, 42, 32, 0.25)'
+      ctx.lineWidth = 4
+      ctx.beginPath()
+      ctx.moveTo(lx, 0)
+      ctx.lineTo(lx, 88)
+      ctx.stroke()
+      ctx.fillStyle = 'rgba(240, 198, 108, 0.42)'
+      ctx.beginPath()
+      ctx.moveTo(lx - 48, 118)
+      ctx.lineTo(lx - 26, 78)
+      ctx.lineTo(lx + 26, 78)
+      ctx.lineTo(lx + 48, 118)
+      ctx.closePath()
+      ctx.fill()
+      ctx.stroke()
+    }
+
+    // 远景挂画与书架
+    const waterLine = worldToScreen(cam, cam.x, WATER_SURFACE_Y).sy
+    for (let i = 0; i < 4; i++) {
+      const span = STAGE_WIDTH + 600
+      const fx = ((i * 510 - cam.x * 0.12) % span + span) % span - 220
+      if (i % 2 === 0) {
+        // 墙上歪挂画框
+        ctx.save()
+        ctx.translate(fx, Math.min(260, waterLine - 180))
+        ctx.rotate(i === 0 ? -0.08 : 0.06)
+        ctx.fillStyle = 'rgba(255, 250, 240, 0.72)'
+        ctx.strokeStyle = 'rgba(130, 96, 68, 0.36)'
+        ctx.lineWidth = 6
+        ctx.fillRect(-52, -40, 104, 80)
+        ctx.strokeRect(-52, -40, 104, 80)
+        ctx.fillStyle = 'rgba(232, 155, 108, 0.38)'
+        ctx.beginPath()
+        ctx.arc(0, 4, 20, 0, Math.PI * 2)
+        ctx.fill()
+        ctx.restore()
+      } else {
+        // 沙发靠背与书架远景剪影
+        const by = waterLine - 12
+        ctx.fillStyle = 'rgba(196, 154, 122, 0.36)'
+        ctx.strokeStyle = 'rgba(58, 42, 32, 0.18)'
+        ctx.lineWidth = 3
+        ctx.beginPath()
+        ctx.roundRect(fx - 110, by - 92, 220, 92, 26)
+        ctx.fill()
+        ctx.stroke()
+      }
+    }
+
+    // 空中慢飘白棉絮
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.78)'
+    for (let i = 0; i < 16; i++) {
+      const span = STAGE_WIDTH + 200
+      const cx = ((i * 150 - cam.x * 0.22 + elapsedSec * (12 + (i % 3) * 6)) % span + span) % span - 100
+      const cy = ((i * 97 + Math.sin(elapsedSec * 1.4 + i) * 32) % 520) + 40
+      ctx.beginPath()
+      ctx.arc(cx, cy, 5 + (i % 4) * 3, 0, Math.PI * 2)
+      ctx.arc(cx + 6, cy + 2, 4 + (i % 3) * 2, 0, Math.PI * 2)
+      ctx.fill()
+    }
+    ctx.restore()
+  }
+
+  private drawBathroomBackdrop(
+    ctx: CanvasRenderingContext2D,
+    _world: WorldConfig,
+    cam: InterpolatedCamera,
+    elapsedSec: number,
+  ) {
+    // 淡蓝瓷砖方格淡纹
+    ctx.save()
+    const tile = 92
+    const offX = ((-cam.x * 0.08) % tile + tile) % tile
+    const offY = ((-cam.y * 0.08) % tile + tile) % tile
+    ctx.strokeStyle = 'rgba(92, 152, 184, 0.14)'
+    ctx.lineWidth = 2
+    for (let x = offX - tile; x < STAGE_WIDTH + tile; x += tile) {
+      ctx.beginPath()
+      ctx.moveTo(x, 0)
+      ctx.lineTo(x, STAGE_HEIGHT)
+      ctx.stroke()
+    }
+    for (let y = offY - tile; y < STAGE_HEIGHT + tile; y += tile) {
+      ctx.beginPath()
+      ctx.moveTo(0, y)
+      ctx.lineTo(STAGE_WIDTH, y)
+      ctx.stroke()
+    }
+
+    // 远景淋浴花洒与喷水弧线
+    for (let i = 0; i < 2; i++) {
+      const span = STAGE_WIDTH + 600
+      const sx = ((i * 940 - cam.x * 0.1) % span + span) % span - 180
+      ctx.strokeStyle = 'rgba(41, 50, 61, 0.24)'
+      ctx.lineWidth = 8
+      ctx.lineCap = 'round'
+      ctx.beginPath()
+      ctx.moveTo(sx, 0)
+      ctx.lineTo(sx, 78)
+      ctx.lineTo(sx + 48, 96)
+      ctx.stroke()
+      ctx.fillStyle = 'rgba(130, 178, 204, 0.48)'
+      ctx.beginPath()
+      ctx.ellipse(sx + 56, 102, 26, 12, 0.4, 0, Math.PI * 2)
+      ctx.fill()
+      // 喷水虚线弧
+      ctx.strokeStyle = 'rgba(104, 174, 214, 0.35)'
+      ctx.lineWidth = 3
+      ctx.setLineDash([8, 12])
+      for (let j = -1; j <= 1; j++) {
+        ctx.beginPath()
+        ctx.moveTo(sx + 56 + j * 12, 114)
+        ctx.quadraticCurveTo(sx + 92 + j * 22, 190, sx + 120 + j * 34, 340)
+        ctx.stroke()
+      }
+      ctx.setLineDash([])
+    }
+
+    // 空中漂浮彩色肥皂泡
+    for (let i = 0; i < 14; i++) {
+      const span = STAGE_WIDTH + 240
+      const bx = ((i * 168 - cam.x * 0.2 + Math.sin(elapsedSec + i) * 26) % span + span) % span - 120
+      const by = ((i * 113 - elapsedSec * (18 + (i % 4) * 6)) % 560 + 560) % 560 + 20
+      const br = 14 + (i % 4) * 10
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.38)'
+      ctx.strokeStyle = i % 2 === 0 ? 'rgba(160, 210, 240, 0.65)' : 'rgba(245, 212, 122, 0.55)'
+      ctx.lineWidth = 2.5
+      ctx.beginPath()
+      ctx.arc(bx, by, br, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.stroke()
+      // 高光点
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)'
+      ctx.beginPath()
+      ctx.arc(bx - br * 0.32, by - br * 0.32, Math.max(3, br * 0.18), 0, Math.PI * 2)
       ctx.fill()
     }
     ctx.restore()
@@ -269,6 +518,9 @@ export class CrayonRenderer {
     ctx.stroke()
     ctx.restore()
 
+    // 世界专属分界线与介质内纹理
+    this.drawMediumDecor(ctx, world, cam, bounds, elapsedSec)
+
     // 底部硬边界蜡笔警示床线（+750）
     const floorScreen = worldToScreen(cam, cam.x, WORLD_BOTTOM_Y)
     if (floorScreen.sy < STAGE_HEIGHT + 40) {
@@ -287,6 +539,71 @@ export class CrayonRenderer {
     }
   }
 
+  private drawMediumDecor(
+    ctx: CanvasRenderingContext2D,
+    world: WorldConfig,
+    cam: InterpolatedCamera,
+    bounds: { left: number; right: number; top: number; bottom: number },
+    elapsedSec: number,
+  ) {
+    ctx.save()
+    if (world.themeKind === 'living_room') {
+      // 客厅棉花海：分界线连续蓬松棉团圆弧 + 介质内棉絮团与缝线
+      const spacing = 110
+      const startX = Math.floor(bounds.left / spacing) * spacing - spacing
+      const endX = bounds.right + spacing
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.78)'
+      for (let wx = startX; wx <= endX; wx += spacing) {
+        const pt = worldToScreen(cam, wx, WATER_SURFACE_Y + 4 + Math.sin(wx * 0.015 + elapsedSec) * 6)
+        const r = 38 * cam.zoom
+        ctx.beginPath()
+        ctx.arc(pt.sx, pt.sy, r, Math.PI * 0.9, Math.PI * 2.1)
+        ctx.fill()
+      }
+      ctx.strokeStyle = 'rgba(58, 42, 32, 0.16)'
+      ctx.lineWidth = 3
+      ctx.setLineDash([16, 14])
+      for (let row = 1; row <= 3; row++) {
+        const pt = worldToScreen(cam, bounds.left, WATER_SURFACE_Y + row * 170)
+        ctx.beginPath()
+        ctx.moveTo(0, pt.sy)
+        ctx.lineTo(STAGE_WIDTH, pt.sy)
+        ctx.stroke()
+      }
+    } else if (world.themeKind === 'bathroom') {
+      // 浴室泡泡海：层叠绵密泡沫圆球轮廓 + 半透明泡泡光晕
+      const spacing = 74
+      const startX = Math.floor(bounds.left / spacing) * spacing - spacing
+      const endX = bounds.right + spacing
+      for (let wx = startX; wx <= endX; wx += spacing) {
+        const pt = worldToScreen(cam, wx, WATER_SURFACE_Y + Math.sin(wx * 0.02 + elapsedSec * 1.8) * 5)
+        const r = (24 + ((Math.abs(wx) * 13) % 16)) * cam.zoom
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)'
+        ctx.strokeStyle = 'rgba(92, 152, 184, 0.35)'
+        ctx.lineWidth = 2
+        ctx.beginPath()
+        ctx.arc(pt.sx, pt.sy, r, 0, Math.PI * 2)
+        ctx.fill()
+        ctx.stroke()
+      }
+    } else {
+      // 海滩水下珊瑚剪影
+      const spacing = 420
+      const startX = Math.floor(bounds.left / spacing) * spacing - spacing
+      const endX = bounds.right + spacing
+      for (let wx = startX; wx <= endX; wx += spacing) {
+        const pt = worldToScreen(cam, wx, WORLD_BOTTOM_Y - 12)
+        ctx.fillStyle = 'rgba(232, 142, 118, 0.28)'
+        ctx.beginPath()
+        ctx.arc(pt.sx - 24 * cam.zoom, pt.sy - 38 * cam.zoom, 26 * cam.zoom, 0, Math.PI * 2)
+        ctx.arc(pt.sx + 6 * cam.zoom, pt.sy - 56 * cam.zoom, 30 * cam.zoom, 0, Math.PI * 2)
+        ctx.arc(pt.sx + 34 * cam.zoom, pt.sy - 32 * cam.zoom, 22 * cam.zoom, 0, Math.PI * 2)
+        ctx.fill()
+      }
+    }
+    ctx.restore()
+  }
+
   private drawEntity(
     ctx: CanvasRenderingContext2D,
     entity: Entity,
@@ -301,12 +618,37 @@ export class CrayonRenderer {
     const bgHex = entity.y >= WATER_SURFACE_Y ? world.palette.waveFront : world.palette.skyBottom
 
     if (entity.kind === 'coin' || entity.kind === 'golden_coin') {
-      const spriteId = entity.kind === 'golden_coin' ? 'item-golden-bone' : 'item-bone-biscuit'
-      const drawSize = (entity.kind === 'golden_coin' ? 68 : 48) * sizeScale
+      const isGolden = entity.kind === 'golden_coin'
+      const spriteId = isGolden ? 'item-golden-bone' : 'item-bone-biscuit'
+      const drawSize = (isGolden ? 72 : 50) * sizeScale
+      // 暖金色柔光底晕 + 旋转星芒（明确“可拾取奖励”）
+      ctx.save()
+      const glowR = (isGolden ? 44 : 28) * sizeScale
+      ctx.fillStyle = isGolden ? 'rgba(245, 212, 122, 0.42)' : 'rgba(255, 232, 166, 0.34)'
+      ctx.beginPath()
+      ctx.arc(p.sx, p.sy, glowR, 0, Math.PI * 2)
+      ctx.fill()
+      if (isGolden) {
+        ctx.strokeStyle = 'rgba(240, 138, 75, 0.72)'
+        ctx.lineWidth = 3 * cam.zoom
+        ctx.beginPath()
+        ctx.arc(p.sx, p.sy, glowR + 6 * cam.zoom, 0, Math.PI * 2)
+        ctx.stroke()
+      }
+      // 小星芒
+      const sparkAngle = reducedMotion ? 0 : elapsedSec * 2.4 + entity.phase
+      ctx.fillStyle = isGolden ? '#FFF7D1' : '#FFFFFF'
+      const spX = p.sx + Math.cos(sparkAngle) * (glowR * 0.78)
+      const spY = p.sy + Math.sin(sparkAngle) * (glowR * 0.78)
+      ctx.beginPath()
+      ctx.arc(spX, spY, (isGolden ? 6 : 4) * cam.zoom, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.restore()
+
       const drew = this.atlas.drawSprite(ctx, spriteId, elapsedSec, p.sx, p.sy, drawSize, bgHex)
       if (!drew) {
         ctx.save()
-        ctx.fillStyle = entity.kind === 'golden_coin' ? '#F5D47A' : '#FFFDF8'
+        ctx.fillStyle = isGolden ? '#F5D47A' : '#FFFDF8'
         ctx.strokeStyle = world.palette.ink
         ctx.lineWidth = 3 * cam.zoom
         ctx.beginPath()
@@ -320,15 +662,16 @@ export class CrayonRenderer {
 
     if (entity.kind === 'partner_bubble') {
       const r = entity.radius * sizeScale
-      ctx.save()
-      ctx.fillStyle = 'rgba(255, 253, 248, 0.78)'
-      ctx.strokeStyle =
+      const ringColor =
         entity.partnerType === 'xiaohe'
           ? '#F08A4B'
           : entity.partnerType === 'zhangtianzhong'
             ? '#1E6B69'
             : '#E57A9E'
-      ctx.lineWidth = 4 * cam.zoom
+      ctx.save()
+      ctx.fillStyle = 'rgba(255, 253, 248, 0.88)'
+      ctx.strokeStyle = ringColor
+      ctx.lineWidth = 4.5 * cam.zoom
       ctx.beginPath()
       ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2)
       ctx.fill()
@@ -342,6 +685,15 @@ export class CrayonRenderer {
             ? 'partner-zhangtianzhong'
             : 'partner-xiuzhen'
       this.atlas.drawSprite(ctx, spriteId, elapsedSec, p.sx, p.sy, r * 1.48, '#FFFDF8')
+
+      // 伙伴中文名牌
+      const partnerName =
+        entity.partnerType === 'xiaohe'
+          ? '小河'
+          : entity.partnerType === 'zhangtianzhong'
+            ? '张田中'
+            : '秀珍'
+      this.drawMiniBadge(ctx, p.sx, p.sy + r + 14 * cam.zoom, partnerName, ringColor, '#FFFFFF', cam.zoom)
       return
     }
 
@@ -350,8 +702,40 @@ export class CrayonRenderer {
       return
     }
 
-    // 障碍物（空中 / 水下 / 表面巨障）
+    // 危险障碍物（珊瑚红虚线危险底圈 + 表面警戒底托 + 右上角红三角 ! 警示角标）
     const drawSize = Math.max(entity.width, entity.height) * sizeScale
+    const hazardR = (Math.max(entity.width, entity.height) * 0.56) * sizeScale
+    ctx.save()
+    ctx.fillStyle = entity.kind === 'obstacle_surface' ? 'rgba(184, 52, 52, 0.16)' : 'rgba(208, 68, 56, 0.14)'
+    ctx.strokeStyle = 'rgba(196, 52, 45, 0.72)'
+    ctx.lineWidth = 3 * cam.zoom
+    ctx.setLineDash([10, 7])
+    ctx.beginPath()
+    ctx.arc(p.sx, p.sy, hazardR, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.stroke()
+    ctx.setLineDash([])
+
+    if (entity.kind === 'obstacle_surface') {
+      // 表面巨障红白斜纹警戒底托
+      const barW = entity.width * 1.05 * cam.zoom
+      const barH = 14 * cam.zoom
+      const barY = p.sy + (entity.height * 0.42) * cam.zoom
+      ctx.fillStyle = '#C63832'
+      ctx.beginPath()
+      ctx.roundRect(p.sx - barW / 2, barY, barW, barH, 6 * cam.zoom)
+      ctx.fill()
+      ctx.strokeStyle = '#FFFDF8'
+      ctx.lineWidth = 3 * cam.zoom
+      ctx.setLineDash([10 * cam.zoom, 10 * cam.zoom])
+      ctx.beginPath()
+      ctx.moveTo(p.sx - barW / 2 + 8 * cam.zoom, barY + barH / 2)
+      ctx.lineTo(p.sx + barW / 2 - 8 * cam.zoom, barY + barH / 2)
+      ctx.stroke()
+      ctx.setLineDash([])
+    }
+    ctx.restore()
+
     const spriteId = entity.spriteId ?? world.obstacleAirSprite
     const drew = this.atlas.drawSprite(ctx, spriteId, elapsedSec, p.sx, p.sy, drawSize, bgHex)
     if (!drew) {
@@ -371,6 +755,57 @@ export class CrayonRenderer {
       ctx.stroke()
       ctx.restore()
     }
+
+    // 右上角手绘红三角 ! 警示角标
+    const badgeX = p.sx + hazardR * 0.68
+    const badgeY = p.sy - hazardR * 0.68
+    const tr = 13 * cam.zoom
+    ctx.save()
+    ctx.fillStyle = '#C63832'
+    ctx.strokeStyle = '#FFFDF8'
+    ctx.lineWidth = 2.5 * cam.zoom
+    ctx.beginPath()
+    ctx.moveTo(badgeX, badgeY - tr)
+    ctx.lineTo(badgeX + tr * 0.95, badgeY + tr * 0.78)
+    ctx.lineTo(badgeX - tr * 0.95, badgeY + tr * 0.78)
+    ctx.closePath()
+    ctx.fill()
+    ctx.stroke()
+    ctx.fillStyle = '#FFFFFF'
+    ctx.font = `800 ${Math.round(14 * cam.zoom)}px sans-serif`
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.fillText('!', badgeX, badgeY + tr * 0.22)
+    ctx.restore()
+  }
+
+  private drawMiniBadge(
+    ctx: CanvasRenderingContext2D,
+    cx: number,
+    cy: number,
+    label: string,
+    bgColor: string,
+    fgColor: string,
+    zoom: number,
+  ) {
+    ctx.save()
+    ctx.font = `700 ${Math.max(11, Math.round(14 * zoom))}px "PingFang SC", sans-serif`
+    const padX = 9 * zoom
+    const textW = ctx.measureText(label).width
+    const bw = textW + padX * 2
+    const bh = 22 * zoom
+    ctx.fillStyle = bgColor
+    ctx.strokeStyle = '#FFFDF8'
+    ctx.lineWidth = 2 * zoom
+    ctx.beginPath()
+    ctx.roundRect(cx - bw / 2, cy - bh / 2, bw, bh, bh / 2)
+    ctx.fill()
+    ctx.stroke()
+    ctx.fillStyle = fgColor
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.fillText(label, cx, cy + 0.5)
+    ctx.restore()
   }
 
   private drawMechanic(
@@ -398,6 +833,7 @@ export class CrayonRenderer {
         if (entity.spriteId) {
           this.atlas.drawSprite(ctx, entity.spriteId, elapsedSec, sx, sy - 6 * cam.zoom, w * 0.9, world.palette.waveFront)
         }
+        this.drawMiniBadge(ctx, sx, sy + h * 0.72, '弹射!', '#B8481F', '#FFFFFF', cam.zoom)
         break
       }
       case 'speed_boost': {
@@ -408,7 +844,6 @@ export class CrayonRenderer {
         ctx.roundRect(sx - w / 2, sy - h / 2, w, h, 14 * cam.zoom)
         ctx.fill()
         ctx.stroke()
-        // 前进箭头
         ctx.strokeStyle = '#FFFDF8'
         ctx.lineWidth = 4 * cam.zoom
         for (let i = -1; i <= 1; i++) {
@@ -419,6 +854,7 @@ export class CrayonRenderer {
           ctx.lineTo(ax - 8 * cam.zoom, sy + 10 * cam.zoom)
           ctx.stroke()
         }
+        this.drawMiniBadge(ctx, sx, sy + h * 0.85, '加速>>', '#1E6B69', '#FFFFFF', cam.zoom)
         break
       }
       case 'updraft_column': {
@@ -439,6 +875,8 @@ export class CrayonRenderer {
           ctx.lineTo(lx, sy - h / 2)
           ctx.stroke()
         }
+        ctx.setLineDash([])
+        this.drawMiniBadge(ctx, sx, sy + h * 0.42, '上升气流', '#1E6B69', '#FFFFFF', cam.zoom)
         break
       }
       case 'aerial_ring': {
@@ -450,11 +888,20 @@ export class CrayonRenderer {
         ctx.strokeStyle = world.palette.ink
         ctx.lineWidth = 2.5 * cam.zoom
         ctx.stroke()
+        this.drawMiniBadge(ctx, sx, sy + h * 0.62, '穿环+5', '#B8481F', '#FFFFFF', cam.zoom)
         break
       }
       case 'shockwave_ring': {
+        // 呼吸感暖金增益外环
+        const pulse = 1 + Math.sin(elapsedSec * 6) * 0.08
+        ctx.strokeStyle = 'rgba(245, 212, 122, 0.85)'
+        ctx.lineWidth = 4 * cam.zoom
+        ctx.beginPath()
+        ctx.arc(sx, sy, entity.radius * 0.92 * cam.zoom * pulse, 0, Math.PI * 2)
+        ctx.stroke()
+
         ctx.fillStyle = '#F08A4B'
-        ctx.strokeStyle = world.palette.ink
+        ctx.strokeStyle = '#FFFDF8'
         ctx.lineWidth = 3.5 * cam.zoom
         ctx.beginPath()
         ctx.arc(sx, sy, entity.radius * 0.72 * cam.zoom, 0, Math.PI * 2)
@@ -469,6 +916,7 @@ export class CrayonRenderer {
           entity.radius * 1.4 * cam.zoom,
           world.palette.skyBottom,
         )
+        this.drawMiniBadge(ctx, sx, sy + entity.radius * 0.98 * cam.zoom, '大喇叭清障!', '#B8481F', '#FFFFFF', cam.zoom)
         break
       }
       case 'buoyancy_zone': {
@@ -480,6 +928,8 @@ export class CrayonRenderer {
         ctx.roundRect(sx - w / 2, sy - h / 2, w, h, 28 * cam.zoom)
         ctx.fill()
         ctx.stroke()
+        ctx.setLineDash([])
+        this.drawMiniBadge(ctx, sx, sy - h * 0.42, '高浮力', '#1E6B69', '#FFFFFF', cam.zoom)
         break
       }
     }
