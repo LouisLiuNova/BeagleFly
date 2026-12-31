@@ -69,10 +69,10 @@ const PARTNERS: Array<{ id: PartnerType | null; label: string }> = [
 </script>
 
 <template>
-  <div class="pointer-events-auto absolute right-3 bottom-14 z-30 flex flex-col items-end gap-2">
+  <div class="pointer-events-auto absolute right-3 top-16 bottom-14 z-30 flex flex-col items-end justify-end gap-2">
     <button
       type="button"
-      class="crayon-press inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-full border-[1.5px] border-dashed border-[var(--border)] bg-[var(--surface)]/92 text-xs font-bold text-[var(--secondary)] hover:bg-[var(--surface)] cursor-pointer shadow-sm"
+      class="crayon-press shrink-0 inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-full border-[1.5px] border-dashed border-[var(--border)] bg-[var(--surface)]/92 text-xs font-bold text-[var(--secondary)] hover:bg-[var(--surface)] cursor-pointer shadow-sm"
       @click="toggleOpen"
     >
       <SlidersHorizontal class="w-3.5 h-3.5" aria-hidden="true" />
@@ -81,7 +81,7 @@ const PARTNERS: Array<{ id: PartnerType | null; label: string }> = [
 
     <aside
       v-if="open"
-      class="crayon-card w-[300px] sm:w-[330px] max-h-[68vh] overflow-y-auto p-3.5 text-left text-xs text-[var(--fg)]"
+      class="crayon-card w-[300px] sm:w-[330px] max-h-full overflow-y-auto p-3.5 text-left text-xs text-[var(--fg)]"
       aria-label="DEV 物理调参与调试面板"
     >
       <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border-subtle)]">

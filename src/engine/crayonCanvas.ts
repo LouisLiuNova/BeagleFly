@@ -177,23 +177,19 @@ export class CrayonRenderer {
       ctx.restore()
     }
 
-    // 视差纸云
+    // 视差纸云（先合体纯色填充，避免内部重叠描边穿线）
     ctx.save()
-    ctx.fillStyle = 'rgba(255, 253, 248, 0.72)'
-    ctx.strokeStyle = world.palette.ink
-    ctx.lineWidth = 3
+    ctx.fillStyle = 'rgba(255, 253, 248, 0.86)'
     for (let i = 0; i < 6; i++) {
       const span = STAGE_WIDTH + 460
       const baseX = ((i * 340 - cam.x * 0.08) % span + span) % span - 230
       const baseY = 95 + (i % 3) * 85 - Math.max(-140, Math.min(80, cam.y * 0.08))
-      ctx.globalAlpha = 0.65
+      ctx.globalAlpha = 0.78
       ctx.beginPath()
       ctx.ellipse(baseX, baseY, 74, 28, 0, 0, Math.PI * 2)
       ctx.ellipse(baseX - 36, baseY + 6, 40, 22, 0, 0, Math.PI * 2)
       ctx.ellipse(baseX + 38, baseY + 8, 42, 20, 0, 0, Math.PI * 2)
       ctx.fill()
-      ctx.globalAlpha = 0.16
-      ctx.stroke()
     }
     ctx.restore()
   }
