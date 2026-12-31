@@ -89,11 +89,14 @@ export class CrayonRenderer {
     ctx.fillStyle = skyGrad
     ctx.fillRect(0, 0, STAGE_WIDTH, STAGE_HEIGHT)
 
-    // 2. 视差太阳与手绘纸云
+    // 2. 视差太阳、背景层与官方动态背景小物件
     this.drawSkyBackdrop(ctx, world, cam, elapsedSec)
+    this.drawBackdropProps(ctx, world, cam, elapsedSec, reducedMotion, 'sky')
+    this.drawBackdropProps(ctx, world, cam, elapsedSec, reducedMotion, 'horizon')
 
     // 3. 介质层（后浪、主介质填充、前浪手绘蜡笔波浪线）
     this.drawWaterLayers(ctx, world, cam, bounds, elapsedSec, reducedMotion)
+    this.drawBackdropProps(ctx, world, cam, elapsedSec, reducedMotion, 'water')
 
     // 4. 实体渲染（机关、骨头币、障碍、伙伴气泡）
     for (const entity of state.entities) {
@@ -186,34 +189,11 @@ export class CrayonRenderer {
 
   private drawBeachBackdrop(
     ctx: CanvasRenderingContext2D,
-    world: WorldConfig,
+    _world: WorldConfig,
     cam: InterpolatedCamera,
     elapsedSec: number,
   ) {
-    // 右上暖阳（官方太阳贴纸或蜡笔圆盘降级）
-    const sunX = STAGE_WIDTH * 0.82 - ((cam.x * 0.015) % 240)
-    const sunY = STAGE_HEIGHT * 0.17
-    const drewSun = this.atlas.drawSprite(
-      ctx,
-      'item-official-sun',
-      elapsedSec,
-      sunX,
-      sunY,
-      118,
-      world.palette.skyTop,
-      { alpha: 0.9 },
-    )
-    if (!drewSun) {
-      ctx.save()
-      ctx.fillStyle = world.palette.accent
-      ctx.globalAlpha = 0.45
-      ctx.beginPath()
-      ctx.arc(sunX, sunY, 54, 0, Math.PI * 2)
-      ctx.fill()
-      ctx.restore()
-    }
-
-    // 视差纸云
+    // 视差纸云（太阳等官方小物件由 backdropProps 统一驱动动效）
     ctx.save()
     ctx.fillStyle = 'rgba(255, 253, 248, 0.86)'
     for (let i = 0; i < 6; i++) {
@@ -298,58 +278,36 @@ export class CrayonRenderer {
       ctx.fillRect(x, 0, stripeW, STAGE_HEIGHT)
     }
 
-    // 吊灯剪影
+    // 吊灯连线（由官方 ee-luxury-chandelier 精灵接管主体）
     for (let i = 0; i < 3; i++) {
-      const span = STAGE_WIDTH + 480
-      const lx = ((i * 620 - cam.x * 0.1) % span + span) % span - 200
-      ctx.strokeStyle = 'rgba(58, 42, 32, 0.25)'
-      ctx.lineWidth = 4
+      const span = 720
+      const lx = ((i * span - cam.x * 0.08) % (STAGE_WIDTH + span) + (STAGE_WIDTH + span)) % (STAGE_WIDTH + span) - 240
+      ctx.strokeStyle = 'rgba(58, 42, 32, 0.2)'
+      ctx.lineWidth = 3
       ctx.beginPath()
       ctx.moveTo(lx, 0)
-      ctx.lineTo(lx, 88)
-      ctx.stroke()
-      ctx.fillStyle = 'rgba(240, 198, 108, 0.42)'
-      ctx.beginPath()
-      ctx.moveTo(lx - 48, 118)
-      ctx.lineTo(lx - 26, 78)
-      ctx.lineTo(lx + 26, 78)
-      ctx.lineTo(lx + 48, 118)
-      ctx.closePath()
-      ctx.fill()
+      ctx.lineTo(lx, 54)
       ctx.stroke()
     }
 
-    // 远景挂画与书架
+    // 远景墙上歪挂画框
     const waterLine = worldToScreen(cam, cam.x, WATER_SURFACE_Y).sy
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 2; i++) {
       const span = STAGE_WIDTH + 600
-      const fx = ((i * 510 - cam.x * 0.12) % span + span) % span - 220
-      if (i % 2 === 0) {
-        // 墙上歪挂画框
-        ctx.save()
-        ctx.translate(fx, Math.min(260, waterLine - 180))
-        ctx.rotate(i === 0 ? -0.08 : 0.06)
-        ctx.fillStyle = 'rgba(255, 250, 240, 0.72)'
-        ctx.strokeStyle = 'rgba(130, 96, 68, 0.36)'
-        ctx.lineWidth = 6
-        ctx.fillRect(-52, -40, 104, 80)
-        ctx.strokeRect(-52, -40, 104, 80)
-        ctx.fillStyle = 'rgba(232, 155, 108, 0.38)'
-        ctx.beginPath()
-        ctx.arc(0, 4, 20, 0, Math.PI * 2)
-        ctx.fill()
-        ctx.restore()
-      } else {
-        // 沙发靠背与书架远景剪影
-        const by = waterLine - 12
-        ctx.fillStyle = 'rgba(196, 154, 122, 0.36)'
-        ctx.strokeStyle = 'rgba(58, 42, 32, 0.18)'
-        ctx.lineWidth = 3
-        ctx.beginPath()
-        ctx.roundRect(fx - 110, by - 92, 220, 92, 26)
-        ctx.fill()
-        ctx.stroke()
-      }
+      const fx = ((i * 980 - cam.x * 0.12) % span + span) % span - 220
+      ctx.save()
+      ctx.translate(fx, Math.min(260, waterLine - 180))
+      ctx.rotate(i === 0 ? -0.08 : 0.06)
+      ctx.fillStyle = 'rgba(255, 250, 240, 0.72)'
+      ctx.strokeStyle = 'rgba(130, 96, 68, 0.36)'
+      ctx.lineWidth = 6
+      ctx.fillRect(-52, -40, 104, 80)
+      ctx.strokeRect(-52, -40, 104, 80)
+      ctx.fillStyle = 'rgba(232, 155, 108, 0.38)'
+      ctx.beginPath()
+      ctx.arc(0, 4, 20, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.restore()
     }
 
     // 空中慢飘白棉絮
@@ -536,6 +494,91 @@ export class CrayonRenderer {
       ctx.lineTo(STAGE_WIDTH, floorScreen.sy)
       ctx.stroke()
       ctx.restore()
+    }
+  }
+
+  private drawBackdropProps(
+    ctx: CanvasRenderingContext2D,
+    world: WorldConfig,
+    cam: InterpolatedCamera,
+    elapsedSec: number,
+    reducedMotion: boolean,
+    targetLayer: 'sky' | 'horizon' | 'water',
+  ) {
+    const waterLine = worldToScreen(cam, cam.x, WATER_SURFACE_Y).sy
+    for (const prop of world.backdropProps) {
+      if (prop.layer !== targetLayer) continue
+      const speed = prop.speed ?? 1
+      const basePhase = prop.phase ?? 0
+      const count = Math.ceil((STAGE_WIDTH + prop.spacing * 2) / prop.spacing)
+      const totalSpan = count * prop.spacing
+      const bgHex =
+        targetLayer === 'water'
+          ? world.palette.waveFront
+          : world.palette.skyTop
+
+      for (let i = 0; i < count; i++) {
+        const rawX = i * prop.spacing - cam.x * prop.parallax
+        const sx = ((rawX % totalSpan) + totalSpan) % totalSpan - prop.spacing * 0.5
+        if (sx < -prop.size || sx > STAGE_WIDTH + prop.size) continue
+
+        const syBase =
+          targetLayer === 'sky'
+            ? prop.yOffset - Math.max(-110, Math.min(90, cam.y * prop.parallax * 1.4))
+            : waterLine + prop.yOffset
+
+        const t = elapsedSec * speed + basePhase + i * 1.37
+        let dx = 0
+        let dy = 0
+        let rotation = 0
+        let scaleX = 1
+        let scaleY = 1
+
+        if (!reducedMotion) {
+          switch (prop.motion) {
+            case 'pulse':
+              scaleX = 1 + Math.sin(t * 1.8) * 0.06
+              scaleY = scaleX
+              rotation = Math.sin(t * 0.6) * 0.04
+              break
+            case 'flutter':
+              dx = Math.sin(t * 1.4) * 28
+              dy = Math.sin(t * 2.8) * 18
+              rotation = Math.cos(t * 1.8) * 0.16
+              scaleX = 0.86 + Math.abs(Math.sin(t * 5.6)) * 0.2
+              break
+            case 'bob':
+              dy = Math.sin(t * 2.0) * 10
+              rotation = Math.sin(t * 1.4) * 0.09
+              break
+            case 'sway':
+              dy = Math.sin(t * 1.3) * 6
+              rotation = Math.sin(t * 1.6) * 0.11
+              break
+            case 'spin':
+              dy = Math.sin(t * 1.2) * 14
+              rotation = t * 0.55
+              break
+          }
+        }
+
+        const drawSize = prop.size * (targetLayer === 'sky' ? 1 : Math.max(0.75, cam.zoom))
+        this.atlas.drawSprite(
+          ctx,
+          prop.spriteId,
+          elapsedSec,
+          sx + dx,
+          syBase + dy,
+          drawSize,
+          bgHex,
+          {
+            alpha: prop.alpha,
+            rotation,
+            scaleX,
+            scaleY,
+          },
+        )
+      }
     }
   }
 

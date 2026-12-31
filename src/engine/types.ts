@@ -241,6 +241,21 @@ export interface WorldPalette {
 
 export type WorldThemeKind = 'beach' | 'living_room' | 'bathroom'
 
+export type BackdropPropMotion = 'sway' | 'flutter' | 'bob' | 'spin' | 'pulse'
+
+export interface BackdropPropConfig {
+  spriteId: string
+  layer: 'sky' | 'horizon' | 'water'
+  motion: BackdropPropMotion
+  size: number
+  spacing: number
+  parallax: number
+  yOffset: number
+  alpha: number
+  phase?: number
+  speed?: number
+}
+
 export interface WorldConfig {
   id: string
   name: string
@@ -248,6 +263,7 @@ export interface WorldConfig {
   tier: 'beagle' | 'easter'
   themeKind: WorldThemeKind
   palette: WorldPalette
+  backdropProps: BackdropPropConfig[]
   primaryMechanic: MechanicType
   mechanicLabel: string
   obstacleAirSprite: string

@@ -46,6 +46,18 @@ const PRELOAD_SPRITES = [
   'item-slipper-duodong',
   'item-warning-sign',
   'item-official-butterfly',
+  'item-official-coffee-cup',
+  'item-official-blue-bowl',
+  'item-bath-loofah',
+  'item-elizabeth-cone',
+  'item-cup-duodong',
+  'partner-xiaohe-ducks',
+  'partner-xiuzhen-watermelon',
+  'partner-zhangtianzhong-float',
+  'npc-lipu-sleep',
+  'npc-lipu-shower',
+  'ee-luxury-chandelier',
+  'ee-luxury-sofa',
 ]
 
 export class BeagleFlyEngine {
