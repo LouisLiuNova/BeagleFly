@@ -223,8 +223,8 @@ const PARTNERS: Array<{ id: PartnerType | null; label: string }> = [
           <div class="flex justify-between"><span>空中重力 gravityAir</span><span>{{ draft.gravityAir }}</span></div>
           <input
             type="range"
-            min="800"
-            max="2400"
+            min="500"
+            max="2200"
             step="20"
             :value="draft.gravityAir"
             class="w-full accent-[var(--primary)]"
@@ -236,12 +236,25 @@ const PARTNERS: Array<{ id: PartnerType | null; label: string }> = [
           <div class="flex justify-between"><span>深潜加速 diveAccel</span><span>{{ draft.diveAccel }}</span></div>
           <input
             type="range"
-            min="900"
-            max="3000"
+            min="1200"
+            max="4000"
             step="50"
             :value="draft.diveAccel"
             class="w-full accent-[var(--primary)]"
             @input="applyParam('diveAccel', Number(($event.target as HTMLInputElement).value))"
+          />
+        </label>
+
+        <label class="block">
+          <div class="flex justify-between"><span>深潜最高速 diveMaxVy</span><span>{{ draft.diveMaxVy }}</span></div>
+          <input
+            type="range"
+            min="500"
+            max="1400"
+            step="20"
+            :value="draft.diveMaxVy"
+            class="w-full accent-[var(--primary)]"
+            @input="applyParam('diveMaxVy', Number(($event.target as HTMLInputElement).value))"
           />
         </label>
 
