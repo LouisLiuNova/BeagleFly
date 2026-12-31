@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 import { THEME_TOKENS, type ResolvedTheme, type ThemeMode } from '@/styles/themeTokens'
 
 export type { ResolvedTheme, ThemeMode }
@@ -104,15 +104,27 @@ const resolvedTheme = computed<ResolvedTheme>(() => {
   return mode.value
 })
 
-function applyWithZeroGhosting(nextTheme: ResolvedTheme, useTransition: boolean): void {
+function applyWithZeroGhosting(
+  nextMode: ThemeMode,
+  useTransition: boolean,
+): void {
+  const prevResolved = resolvedTheme.value
+  const willChangeTheme =
+    (nextMode === 'system' ? (systemDark.value ? 'dark' : 'light') : nextMode) !== prevResolved
+
+  const commit = () => {
+    mode.value = nextMode
+    syncBrowserChrome(resolvedTheme.value)
+  }
+
   if (typeof document === 'undefined') {
+    mode.value = nextMode
     return
   }
-  const root = document.documentElement
-  root.classList.add('theme-switching')
 
+  const root = document.documentElement
   const docWithVT = document as Document & {
-    startViewTransition?: (callback: () => void) => { finished: Promise<void> }
+    startViewTransition?: (callback: () => void | Promise<void>) => { finished: Promise<void> }
   }
 
   const cleanupClass = () => {
@@ -127,10 +139,18 @@ function applyWithZeroGhosting(nextTheme: ResolvedTheme, useTransition: boolean)
     }
   }
 
-  if (useTransition && !prefersReducedMotion() && typeof docWithVT.startViewTransition === 'function') {
+  root.classList.add('theme-switching')
+
+  if (
+    useTransition &&
+    willChangeTheme &&
+    !prefersReducedMotion() &&
+    typeof docWithVT.startViewTransition === 'function'
+  ) {
     try {
-      const transition = docWithVT.startViewTransition(() => {
-        syncBrowserChrome(nextTheme)
+      const transition = docWithVT.startViewTransition(async () => {
+        commit()
+        await nextTick()
       })
       transition.finished.catch(() => undefined).finally(cleanupClass)
       return
@@ -139,7 +159,7 @@ function applyWithZeroGhosting(nextTheme: ResolvedTheme, useTransition: boolean)
     }
   }
 
-  syncBrowserChrome(nextTheme)
+  commit()
   cleanupClass()
 }
 
@@ -157,7 +177,7 @@ export function initThemeStore(): void {
     mediaListener = (event: MediaQueryListEvent) => {
       systemDark.value = event.matches
       if (mode.value === 'system') {
-        applyWithZeroGhosting(resolvedTheme.value, true)
+        applyWithZeroGhosting('system', true)
       }
     }
     if (typeof mediaQuery.addEventListener === 'function') {
@@ -168,8 +188,6 @@ export function initThemeStore(): void {
 
 export function setThemeMode(nextMode: ThemeMode, options?: { animate?: boolean }): void {
   const normalized = normalizeThemeMode(nextMode)
-  const prevResolved = resolvedTheme.value
-  mode.value = normalized
 
   if (typeof window !== 'undefined') {
     try {
@@ -179,8 +197,7 @@ export function setThemeMode(nextMode: ThemeMode, options?: { animate?: boolean 
     }
   }
 
-  const shouldAnimate = options?.animate !== false && prevResolved !== resolvedTheme.value
-  applyWithZeroGhosting(resolvedTheme.value, shouldAnimate)
+  applyWithZeroGhosting(normalized, options?.animate !== false)
 }
 
 export function cycleThemeMode(): void {

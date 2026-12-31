@@ -8,6 +8,7 @@ defineProps<{
   bones?: number
   showAssetReviewLink?: boolean
   inAssetReview?: boolean
+  hideChrome?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -36,7 +37,13 @@ const themeIcon = computed(() => {
     <!-- 16:9 横屏自适应主舞台壳层 -->
     <div
       class="paper-grain crayon-stage-frame relative w-full flex flex-col overflow-hidden bg-[var(--bg)]"
-      :class="inAssetReview ? 'max-w-[1440px] min-h-[min(92dvh,860px)]' : 'max-w-[1440px] min-h-[600px] sm:aspect-video sm:min-h-0 sm:max-w-[min(1440px,calc((100dvh-28px)*16/9))]'"
+      :class="
+        inAssetReview
+          ? 'max-w-[1440px] min-h-[min(92dvh,860px)]'
+          : hideChrome
+            ? 'max-w-[1440px] h-[calc(100dvh-24px)] sm:h-auto sm:aspect-video sm:max-w-[min(1440px,calc((100dvh-28px)*16/9))]'
+            : 'max-w-[1440px] min-h-[min(calc(100dvh-24px),580px)] md:aspect-video md:min-h-0 md:max-w-[min(1440px,calc((100dvh-28px)*16/9))]'
+      "
     >
       <!-- 手绘微抖内衬干刷轮廓线（shape-rendering="crispEdges" 轻二值锯齿感） -->
       <svg
@@ -56,8 +63,9 @@ const themeIcon = computed(() => {
         />
       </svg>
 
-      <!-- 顶部工具栏：主菜单态悬浮覆盖于天空之上不割裂画面，审阅页保持常规流式顶栏 -->
+      <!-- 顶部工具栏：主菜单态悬浮覆盖于天空之上不割裂画面，审阅页保持常规流式顶栏，游戏进行中由 GameHud 接管 -->
       <header
+        v-if="!hideChrome"
         class="z-20 flex items-center justify-between gap-2 px-3.5 py-3 sm:px-5 sm:py-3.5 shrink-0"
         :class="inAssetReview ? 'relative' : 'absolute inset-x-0 top-0 pointer-events-none'"
       >

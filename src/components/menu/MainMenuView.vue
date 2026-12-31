@@ -25,6 +25,10 @@ interface HeroSpriteMeta {
   }
 }
 
+const emit = defineEmits<{
+  startGame: []
+}>()
+
 const selectedMode = ref<'campaign' | 'endless'>('campaign')
 const aboutOpen = ref(false)
 const previewDialogOpen = ref(false)
@@ -125,16 +129,7 @@ function showPreview(
 }
 
 function handleStart() {
-  showPreview(
-    '闯关远征模式 · 10,000m',
-    'M1 开放可玩垂直切片',
-    '当前为 M0 局外视觉与交互原型，固定步长水空双态物理引擎与动态镜头将于 M1 正式接入。',
-    [
-      '单指按压：深潜蓄力 → 松手破水高飞 → 空中大耳缓降滑翔',
-      '借势连潜：高空落水 120ms 预输入窗口保留下坠动量继续扎深',
-      '首通 10,000m 必得【比格大魔王皇冠】并解锁高随机无尽模式',
-    ],
-  )
+  emit('startGame')
 }
 
 function handleEndlessLocked() {
@@ -292,7 +287,7 @@ function handleMuseumPreview() {
 
     <!-- 中心第一、二级视觉焦点：标题 + 唯一主行动按钮 + 轻量模式切换胶囊 -->
     <div
-      class="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-5 pt-20 pb-4 md:pt-14 md:pb-12"
+      class="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-5 pt-16 pb-2 md:pt-14 md:pb-12"
     >
       <h1
         class="font-display text-5xl sm:text-6xl lg:text-[4.5rem] leading-[1.05] text-[var(--fg)] tracking-wider"
@@ -346,12 +341,12 @@ function handleMuseumPreview() {
         </button>
       </div>
 
-      <!-- 移动端窄屏：主角浪面贴纸位流式置于模式胶囊下方，避免与按钮重叠 -->
-      <div class="mt-5 flex flex-col items-center md:hidden pointer-events-none">
+      <!-- 移动端/窄视口：主角浪面贴纸位流式置于模式胶囊下方，避免与按钮或底栏重叠 -->
+      <div class="mt-3 flex flex-col items-center md:hidden pointer-events-none">
         <div
           v-if="heroSprite"
           class="anim-gentle-bob shrink-0"
-          :style="getHeroSpriteStyle(0.56)"
+          :style="getHeroSpriteStyle(0.5)"
           role="img"
           :aria-label="heroSprite.name"
         />
