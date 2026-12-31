@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { defineAsyncComponent, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import GameHud from '@/components/game/GameHud.vue'
 import { BeagleFlyEngine } from '@/engine/gameEngine'
 import { useGameBridge } from '@/stores/useGameBridge'
@@ -8,29 +8,35 @@ const emit = defineEmits<{
   exitMenu: []
 }>()
 
+const isDev = import.meta.env.DEV
+const DevTuningPanel = isDev
+  ? defineAsyncComponent(() => import('@/components/dev/DevTuningPanel.vue'))
+  : null
+
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 const { hud } = useGameBridge()
-let engine: BeagleFlyEngine | null = null
+const engineRef = shallowRef<BeagleFlyEngine | null>(null)
 
 function handleKeyShortcut(ev: KeyboardEvent) {
   if (ev.code === 'Escape' || ev.code === 'KeyP') {
     ev.preventDefault()
-    engine?.togglePause()
+    engineRef.value?.togglePause()
   } else if (ev.code === 'KeyR' && hud.value.phase === 'gameover') {
     ev.preventDefault()
-    engine?.restart()
+    engineRef.value?.restart()
   }
 }
 
 function handleResize() {
-  engine?.resizeCanvas()
+  engineRef.value?.resizeCanvas()
 }
 
 onMounted(() => {
   const canvas = canvasRef.value
   if (!canvas) return
-  engine = new BeagleFlyEngine()
-  engine.mount(canvas)
+  const instance = new BeagleFlyEngine()
+  engineRef.value = instance
+  instance.mount(canvas)
   window.addEventListener('keydown', handleKeyShortcut)
   window.addEventListener('resize', handleResize)
 })
@@ -38,8 +44,8 @@ onMounted(() => {
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', handleKeyShortcut)
   window.removeEventListener('resize', handleResize)
-  engine?.destroy()
-  engine = null
+  engineRef.value?.destroy()
+  engineRef.value = null
 })
 </script>
 
@@ -52,9 +58,16 @@ onBeforeUnmount(() => {
     />
     <GameHud
       :hud="hud"
-      @toggle-pause="engine?.togglePause()"
-      @restart="engine?.restart()"
+      @toggle-pause="engineRef?.togglePause()"
+      @restart="engineRef?.restart()"
       @exit-menu="emit('exitMenu')"
+    />
+    <component
+      :is="DevTuningPanel"
+      v-if="DevTuningPanel && engineRef"
+      :engine="engineRef"
+      :current-world-id="hud.worldId"
+      :dev-god-mode="hud.devGodMode"
     />
   </div>
 </template>

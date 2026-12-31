@@ -6,49 +6,27 @@ import {
   WATER_SURFACE_Y,
   clonePhysicsParams,
 } from '@/engine/constants'
-import { resolveEntityCollisions } from '@/engine/collision'
+import { DEMO_WORLDS, getDemoWorldById } from '@/data/worlds'
 import { createCameraState, getInterpolatedCamera, triggerCameraShake, updateCamera } from '@/engine/camera'
+import { resolveEntityCollisions } from '@/engine/collision'
 import { CrayonRenderer, sampleWaveHeight } from '@/engine/crayonCanvas'
 import { FixedStepLoop } from '@/engine/gameLoop'
 import { InputController } from '@/engine/input'
+import { createMechanicEntity, ensureChunksAhead } from '@/engine/levelGenerator'
+import { resolveMechanicInteractions } from '@/engine/mechanics'
 import { createInitialPlayerState, stepPlayerPhysics } from '@/engine/physics'
 import { SpriteAtlasManager } from '@/engine/spriteAtlas'
 import type {
   EngineState,
   HudSnapshot,
+  MechanicType,
+  PartnerType,
   PhysicsParams,
   WorldConfig,
 } from '@/engine/types'
 import { publishHudSnapshot } from '@/stores/useGameBridge'
 
-/** M1-2 默认海滩世界占位（M1-4 会切换至 src/data/worlds.ts 的完整配置） */
-const DEFAULT_BEACH_WORLD: WorldConfig = {
-  id: 'W01',
-  name: '夏日撒欢海滩',
-  subtitle: '奶油晴空 · 薄荷清凉海浪',
-  tier: 'beagle',
-  palette: {
-    skyTop: '#EBF4F2',
-    skyBottom: '#FBF4E4',
-    waveBack: '#CBE6DE',
-    waveFront: '#9FD4C7',
-    waterDeep: '#4B8E89',
-    ink: '#362820',
-    accent: '#F0C65A',
-    bubbleColor: '#FFFDF8',
-  },
-  primaryMechanic: 'bounce_pad',
-  mechanicLabel: '泳圈弹性跳台',
-  obstacleAirSprite: 'item-official-butterfly',
-  obstacleWaterSprite: 'item-slipper-duodong',
-  obstacleSurfaceSprite: 'item-warning-sign',
-  coinMultiplier: 1.0,
-  physicsScale: {
-    gravity: 1,
-    buoyancy: 1,
-    speed: 1,
-  },
-}
+const DEFAULT_BEACH_WORLD: WorldConfig = DEMO_WORLDS[0]!
 
 const PRELOAD_SPRITES = [
   'duodong-swim',
@@ -137,6 +115,7 @@ export class BeagleFlyEngine {
     void this.atlas.loadManifest().then(() => {
       this.atlas.preload(PRELOAD_SPRITES)
     })
+    ensureChunksAhead(this.state)
     this.emitHud(true)
     this.loop.start()
   }
@@ -200,11 +179,126 @@ export class BeagleFlyEngine {
     this.emitHud(true)
   }
 
+  /** DEV：一键切换示范世界 */
+  switchWorld(worldId: string) {
+    this.state.world = getDemoWorldById(worldId)
+    this.pushEventText(`切换：${this.state.world.name}`, '#1E6B69', 1.15)
+    this.emitHud(true)
+  }
+
+  /** DEV：一键召唤或取消三大伙伴合体 */
+  summonPartner(partner: PartnerType | null) {
+    if (partner === null) {
+      this.state.player.activePartner = null
+      this.state.player.partnerTimer = 0
+      this.emitHud(true)
+      return
+    }
+    this.state.player.activePartner = partner
+    this.state.player.partnerTimer = this.params.partnerDuration
+    this.state.player.oxygen = this.params.oxygenMax
+    this.state.player.glideStamina = this.params.glideMaxDuration
+    this.state.player.rabbitJumpsLeft = 2
+    if (partner === 'xiaohe') this.state.player.y = Math.min(this.state.player.y, -480)
+    if (partner === 'zhangtianzhong') this.state.player.y = Math.max(this.state.player.y, 260)
+    if (partner === 'xiuzhen') this.state.player.y = WATER_SURFACE_Y
+    this.pushEventText(
+      partner === 'xiaohe'
+        ? 'DEV 召唤：小河'
+        : partner === 'zhangtianzhong'
+          ? 'DEV 召唤：张田中'
+          : 'DEV 召唤：秀珍',
+      '#1E6B69',
+      1.15,
+    )
+    this.emitHud(true)
+  }
+
+  /** DEV：在前方视野投放任意 6 大机关原语 */
+  spawnMechanicAhead(mechanicType: MechanicType) {
+    const id = this.state.nextEntityId
+    this.state.nextEntityId += 1
+    const entity = createMechanicEntity(id, mechanicType, this.state.player.x + 260, this.state.world)
+    this.state.entities.push(entity)
+    this.pushEventText(`投放机关：${mechanicType}`, '#B8481F', 1.0)
+  }
+
+  /** DEV：无敌开关 */
+  setDevGodMode(enabled: boolean) {
+    this.state.player.devGodMode = enabled
+    if (enabled) {
+      this.state.player.oxygen = this.params.oxygenMax
+      this.state.player.hearts = this.state.player.maxHearts
+    }
+    this.emitHud(true)
+  }
+
+  /** DEV：直接设置米数（同步推进 x 与生成器） */
+  setDistanceMeters(meters: number) {
+    const clamped = Math.max(0, meters)
+    const targetX = clamped * this.params.pixelsPerMeter
+    this.state.player.x = targetX
+    this.state.player.prevX = targetX
+    this.state.player.distanceMeters = clamped
+    this.state.camera.x = targetX
+    this.state.camera.prevX = targetX
+    this.state.nextChunkX = targetX + 420
+    this.state.lastSafeLandingX = targetX
+    this.state.entities = []
+    ensureChunksAhead(this.state)
+    this.emitHud(true)
+  }
+
+  /** DEV：加满心心 */
+  refillHearts() {
+    this.state.player.hearts = this.state.player.maxHearts
+    this.state.player.oxygen = this.params.oxygenMax
+    this.state.player.glideStamina = this.params.glideMaxDuration
+    this.emitHud(true)
+  }
+
   protected onAfterReset() {
-    // 子类/扩展点用于重置关卡与机关
+    ensureChunksAhead(this.state)
   }
 
   protected stepWorldExtras(dt: number) {
+    // 动态补齐前方模组
+    ensureChunksAhead(this.state)
+
+    // 6 大机关物理原语交互
+    const mech = resolveMechanicInteractions(
+      this.state.player,
+      this.state.entities,
+      this.params,
+      dt,
+      this.state.world.coinMultiplier,
+    )
+    this.state.player.inUpdraft = mech.inUpdraft
+    this.state.player.inBuoyancyZone = mech.inBuoyancyZone
+
+    for (const trig of mech.triggered) {
+      if (trig === 'bounce_pad') {
+        this.pushEventText('弹射起飞！', '#B8481F', 1.15)
+        this.spawnBurst(this.state.player.x, this.state.player.y + 18, '#F5D47A', 10)
+        triggerCameraShake(this.state.camera, 6, 0.16)
+      } else if (trig === 'speed_boost') {
+        this.pushEventText('超级滑溜加速！', '#1E6B69', 1.15)
+        this.spawnBurst(this.state.player.x, this.state.player.y, '#6ECAC2', 10)
+      } else if (trig === 'aerial_ring') {
+        this.pushEventText('穿环接力 +5', '#B8481F', 1.2)
+        this.spawnBurst(this.state.player.x, this.state.player.y, '#F5D47A', 12)
+      } else if (trig === 'shockwave_ring') {
+        this.pushEventText('werwer 扩音声波！', '#B8481F', 1.25)
+        triggerCameraShake(this.state.camera, 8, 0.2)
+      }
+    }
+    for (const sw of mech.newShockwaves) {
+      this.state.shockwaves.push(sw)
+    }
+    for (const smashed of mech.smashedObstacles) {
+      this.spawnBurst(smashed.x, smashed.y, '#F08A4B', 8)
+    }
+
     const col = resolveEntityCollisions(
       this.state.player,
       this.state.entities,
