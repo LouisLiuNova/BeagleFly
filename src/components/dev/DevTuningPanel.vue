@@ -4,17 +4,20 @@ import { Copy, RotateCcw, SlidersHorizontal, X } from 'lucide-vue-next'
 import { DEMO_WORLDS } from '@/data/worlds'
 import { DEFAULT_PHYSICS_PARAMS } from '@/engine/constants'
 import type { BeagleFlyEngine } from '@/engine/gameEngine'
-import type { MechanicType, PartnerType, PhysicsParams } from '@/engine/types'
+import type { GamePhase, MechanicType, PartnerType, PhysicsParams } from '@/engine/types'
 
 const props = defineProps<{
   engine: BeagleFlyEngine | null
   currentWorldId: string
   devGodMode: boolean
+  phase?: GamePhase
 }>()
 
 const open = ref(false)
 const copied = ref(false)
 const customMeters = ref(2000)
+const autoPauseOnOpen = ref(true)
+const pausedByPanel = ref(false)
 
 const draft = reactive<PhysicsParams>({ ...DEFAULT_PHYSICS_PARAMS })
 
@@ -23,9 +26,25 @@ function syncFromEngine() {
   Object.assign(draft, props.engine.getParams())
 }
 
+function closePanel() {
+  open.value = false
+  if (pausedByPanel.value && props.phase === 'paused') {
+    props.engine?.resume()
+  }
+  pausedByPanel.value = false
+}
+
 function toggleOpen() {
-  if (!open.value) syncFromEngine()
-  open.value = !open.value
+  if (!open.value) {
+    syncFromEngine()
+    open.value = true
+    if (autoPauseOnOpen.value && props.phase === 'playing') {
+      props.engine?.pause()
+      pausedByPanel.value = true
+    }
+  } else {
+    closePanel()
+  }
 }
 
 function applyParam<K extends keyof PhysicsParams>(key: K, value: number) {
@@ -69,7 +88,7 @@ const PARTNERS: Array<{ id: PartnerType | null; label: string }> = [
 </script>
 
 <template>
-  <div class="pointer-events-auto absolute right-3 top-16 bottom-14 z-30 flex flex-col items-end justify-end gap-2">
+  <div class="pointer-events-auto absolute right-3 top-16 bottom-14 z-25 flex flex-col items-end justify-end gap-2">
     <button
       type="button"
       class="crayon-press shrink-0 inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-full border-[1.5px] border-dashed border-[var(--border)] bg-[var(--surface)]/92 text-xs font-bold text-[var(--secondary)] hover:bg-[var(--surface)] cursor-pointer shadow-sm"
@@ -107,11 +126,28 @@ const PARTNERS: Array<{ id: PartnerType | null; label: string }> = [
             type="button"
             class="p-1 rounded border border-[var(--border-subtle)] hover:bg-[var(--surface-hover)] cursor-pointer"
             title="关闭"
-            @click="open = false"
+            @click="closePanel"
           >
             <X class="w-3.5 h-3.5" aria-hidden="true" />
           </button>
         </div>
+      </div>
+
+      <!-- 展开自动暂停开关 -->
+      <div class="mt-2 flex items-center justify-between gap-2">
+        <span class="text-[11px] text-[var(--fg-muted)]">展开时自动暂停</span>
+        <button
+          type="button"
+          class="px-2 py-0.5 rounded border text-[11px] font-bold cursor-pointer"
+          :class="
+            autoPauseOnOpen
+              ? 'bg-[var(--secondary)] text-[var(--secondary-fg)] border-[var(--crayon-ink)]'
+              : 'bg-[var(--surface-muted)] border-[var(--border-subtle)]'
+          "
+          @click="autoPauseOnOpen = !autoPauseOnOpen"
+        >
+          {{ autoPauseOnOpen ? '开' : '关' }}
+        </button>
       </div>
 
       <!-- 世界快速切换 -->
