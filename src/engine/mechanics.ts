@@ -78,6 +78,7 @@ export function resolveMechanicInteractions(
         if ((entity.cooldown ?? 0) <= 0 && isPlayerInsideRect(player, entity, 18)) {
           const impulse = entity.impulse ?? 980
           player.vy = -impulse
+          player.charge = 0
           player.isEmerging = true
           player.oxygen = params.oxygenMax
           player.glideStamina = params.glideMaxDuration
@@ -103,6 +104,7 @@ export function resolveMechanicInteractions(
         if ((entity.cooldown ?? 0) <= 0 && isPlayerInsideRect(player, entity, 24)) {
           player.glideStamina = params.glideMaxDuration
           player.oxygen = params.oxygenMax
+          player.charge = 0
           player.speedBoostMultiplier = Math.max(player.speedBoostMultiplier, entity.multiplier ?? 1.38)
           player.speedBoostTimer = Math.max(player.speedBoostTimer, entity.duration ?? 1.5)
           player.vy = Math.min(player.vy, -240)

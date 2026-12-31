@@ -141,9 +141,17 @@ export class CrayonRenderer {
       ctx.restore()
     }
 
-    // 6. 玩家角色（含三伙伴官方原图图层拼贴）
+    // 6. 落水前借势连潜靶圈提示 + 玩家角色（含三伙伴官方原图图层拼贴）
     const px = lerp(player.prevX, player.x, alpha)
     const py = lerp(player.prevY, player.y, alpha)
+    if (
+      player.activePartner === null &&
+      py < WATER_SURFACE_Y - 12 &&
+      py > WATER_SURFACE_Y - 260 &&
+      player.vy >= 225
+    ) {
+      this.drawDiveMomentumTarget(ctx, px, py, world, cam)
+    }
     this.drawPlayer(ctx, player, px, py, world, cam, elapsedSec, reducedMotion)
 
     // 7. 粒子池
@@ -999,8 +1007,12 @@ export class CrayonRenderer {
       alpha = Math.floor(elapsedSec * 16) % 2 === 0 ? 0.45 : 1
     }
 
-    // 蓄力环
-    if (player.charge > 0.08 && player.activePartner === null) {
+    // 蓄力环（仅在水下/深潜态展示）
+    if (
+      (player.motionState === 'diving_charge' || player.motionState === 'dive_momentum') &&
+      player.charge > 0.08 &&
+      player.activePartner === null
+    ) {
       ctx.save()
       ctx.strokeStyle = player.charge > 0.75 ? '#F08A4B' : '#F5D47A'
       ctx.globalAlpha = 0.75
@@ -1008,6 +1020,25 @@ export class CrayonRenderer {
       ctx.beginPath()
       ctx.arc(p.sx, p.sy, (44 + player.charge * 20) * cam.zoom, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * player.charge)
       ctx.stroke()
+      ctx.restore()
+    }
+
+    // 大耳滑翔风流托举弧线
+    if (player.activePartner === null && player.motionState === 'ear_glide') {
+      ctx.save()
+      ctx.strokeStyle = 'rgba(255, 253, 248, 0.85)'
+      ctx.lineWidth = Math.max(2.5, 4 * cam.zoom)
+      ctx.lineCap = 'round'
+      for (let i = 0; i < 3; i++) {
+        const offsetY = (14 + i * 16) * cam.zoom
+        const span = (48 - i * 8) * cam.zoom
+        ctx.globalAlpha = 0.85 - i * 0.22
+        ctx.strokeStyle = i === 1 ? '#F5D47A' : '#FFFDF8'
+        ctx.beginPath()
+        ctx.moveTo(p.sx - span, p.sy + offsetY)
+        ctx.quadraticCurveTo(p.sx, p.sy + offsetY + 14 * cam.zoom, p.sx + span, p.sy + offsetY - 4 * cam.zoom)
+        ctx.stroke()
+      }
       ctx.restore()
     }
 
@@ -1113,13 +1144,50 @@ export class CrayonRenderer {
       const ratio = Math.max(0, ft.life / ft.maxLife)
       ctx.globalAlpha = Math.min(1, ratio * 1.4)
       ctx.font = `700 ${Math.round(30 * ft.scale * cam.zoom)}px "BeagleDisplay", "PingFang SC", sans-serif`
+      const halfW = ctx.measureText(ft.text).width * 0.5
+      const sx = Math.max(halfW + 24, Math.min(STAGE_WIDTH - halfW - 24, p.sx))
+      const maxSy = sx < 480 ? STAGE_HEIGHT - 165 : STAGE_HEIGHT - 75
+      const sy = Math.max(110, Math.min(maxSy, p.sy))
       ctx.lineWidth = 6
       ctx.strokeStyle = '#FFFDF8'
-      ctx.strokeText(ft.text, p.sx, p.sy)
+      ctx.strokeText(ft.text, sx, sy)
       ctx.fillStyle = ft.color
-      ctx.fillText(ft.text, p.sx, p.sy)
+      ctx.fillText(ft.text, sx, sy)
     }
     ctx.restore()
+  }
+
+  private drawDiveMomentumTarget(
+    ctx: CanvasRenderingContext2D,
+    playerX: number,
+    playerY: number,
+    _world: WorldConfig,
+    cam: InterpolatedCamera,
+  ) {
+    const surfacePt = worldToScreen(cam, playerX, WATER_SURFACE_Y)
+    if (surfacePt.sy < 80 || surfacePt.sy > STAGE_HEIGHT + 24) return
+    const distRatio = Math.max(0, Math.min(1, (WATER_SURFACE_Y - playerY) / 260))
+    const rx = (34 + distRatio * 48) * cam.zoom
+    const ry = (11 + distRatio * 14) * cam.zoom
+    ctx.save()
+    ctx.strokeStyle = distRatio < 0.45 ? '#F5D47A' : '#6ECAC2'
+    ctx.lineWidth = Math.max(2.5, 4 * cam.zoom)
+    ctx.globalAlpha = 0.45 + (1 - distRatio) * 0.5
+    ctx.setLineDash([12 * cam.zoom, 8 * cam.zoom])
+    ctx.beginPath()
+    ctx.ellipse(surfacePt.sx, surfacePt.sy, rx, ry, 0, 0, Math.PI * 2)
+    ctx.stroke()
+    ctx.setLineDash([])
+    ctx.restore()
+    this.drawMiniBadge(
+      ctx,
+      surfacePt.sx,
+      Math.min(STAGE_HEIGHT - 48, surfacePt.sy + ry + 18 * cam.zoom),
+      '↓ 按住连潜',
+      '#1E6B69',
+      '#FFFFFF',
+      cam.zoom,
+    )
   }
 
   private drawWaterIndicator(

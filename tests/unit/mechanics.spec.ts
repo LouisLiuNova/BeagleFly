@@ -32,17 +32,19 @@ function createTestState(): EngineState {
 }
 
 describe('6 大机关物理原语', () => {
-  it('bounce_pad 赋予强力向上弹射并回满氧气与滑翔耐力', () => {
+  it('bounce_pad 赋予强力向上弹射、清零蓄力并回满氧气与滑翔耐力', () => {
     const params = { ...DEFAULT_PHYSICS_PARAMS }
     const player = createInitialPlayerState(params)
     player.oxygen = 0.5
     player.glideStamina = 0.2
+    player.charge = 0.85
     const pad = createMechanicEntity(1, 'bounce_pad', 0, DEMO_WORLDS[0]!)
     pad.y = 0
 
     const res = resolveMechanicInteractions(player, [pad], params, FIXED_DT)
     expect(res.triggered).toContain('bounce_pad')
     expect(player.vy).toBe(-(pad.impulse ?? 980))
+    expect(player.charge).toBe(0)
     expect(player.oxygen).toBe(params.oxygenMax)
     expect(player.glideStamina).toBe(params.glideMaxDuration)
   })
@@ -71,15 +73,17 @@ describe('6 大机关物理原语', () => {
     expect(player.glideStamina).toBeGreaterThan(0.5)
   })
 
-  it('aerial_ring 回满滑翔耐力并奖励 +5 骨头币', () => {
+  it('aerial_ring 回满滑翔耐力、清零蓄力并奖励 +5 骨头币', () => {
     const params = { ...DEFAULT_PHYSICS_PARAMS }
     const player = createInitialPlayerState(params)
     player.y = -360
     player.glideStamina = 0.1
+    player.charge = 0.65
     const ring = createMechanicEntity(1, 'aerial_ring', 0, DEMO_WORLDS[0]!)
 
     const res = resolveMechanicInteractions(player, [ring], params, FIXED_DT)
     expect(res.triggered).toContain('aerial_ring')
+    expect(player.charge).toBe(0)
     expect(player.glideStamina).toBe(params.glideMaxDuration)
     expect(player.bones).toBe(5)
     expect(ring.consumed).toBe(true)

@@ -162,7 +162,11 @@ export function createPartnerBubble(state: EngineState, partnerType: PartnerType
 /**
  * 生成一段去柱墙化的关卡模组（绝不生成上下封死整屏的柱墙管道）
  */
-export function generateLevelChunk(state: EngineState, forcedModule?: ModuleType): ModuleType {
+export function generateLevelChunk(
+  state: EngineState,
+  forcedModule?: ModuleType,
+  rng: () => number = Math.random,
+): ModuleType {
   const world = state.world
   const startX = state.nextChunkX
   const chunkIndex = state.chunkCount
@@ -183,12 +187,16 @@ export function generateLevelChunk(state: EngineState, forcedModule?: ModuleType
       const cy = -Math.sin(t * Math.PI) * 340 - 40
       state.entities.push(makeCoin(state, cx, cy, i === Math.floor(arcCount / 2)))
     }
-    // 单个空中散点 + 单个水下错位散点（绝不上下对齐封死）
+    // 单个空中散点 + 单个水下错位散点（受控随机变体，绝不上下对齐封死）
+    const airOffsetX = Math.round((rng() - 0.5) * 120)
+    const airY = Math.round(-560 + rng() * 140)
+    const waterOffsetX = Math.round((rng() - 0.5) * 120)
+    const waterY = Math.round(220 + rng() * 140)
     state.entities.push({
       id: allocId(state),
       kind: 'obstacle_air',
-      x: startX + 260,
-      y: -540,
+      x: startX + 260 + airOffsetX,
+      y: airY,
       width: 78,
       height: 78,
       radius: 36,
@@ -200,8 +208,8 @@ export function generateLevelChunk(state: EngineState, forcedModule?: ModuleType
     state.entities.push({
       id: allocId(state),
       kind: 'obstacle_water',
-      x: startX + 560,
-      y: 260,
+      x: startX + 560 + waterOffsetX,
+      y: waterY,
       width: 82,
       height: 76,
       radius: 36,
@@ -210,10 +218,11 @@ export function generateLevelChunk(state: EngineState, forcedModule?: ModuleType
       consumed: false,
       phase: chunkIndex * 1.1,
     })
-    state.nextChunkX = startX + 860
+    state.nextChunkX = startX + (chunkIndex < 2 ? 940 : 860)
   } else if (moduleType === 'surface_choice') {
-    // 2. 表面封锁“水空二选一”巨障：高空与深水均保持开阔安全通行
-    const safeX = Math.max(startX + 220, state.lastSafeLandingX + 280)
+    // 2. 表面封锁“水空二选一”巨障：高空与深水均保持开阔安全通行，引入水平微变体
+    const jitterX = Math.round(40 + rng() * 100)
+    const safeX = Math.max(startX + 220 + jitterX, state.lastSafeLandingX + 300)
     state.entities.push({
       id: allocId(state),
       kind: 'obstacle_surface',

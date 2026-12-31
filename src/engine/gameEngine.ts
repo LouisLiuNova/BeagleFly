@@ -70,6 +70,7 @@ export class BeagleFlyEngine {
   private canvas: HTMLCanvasElement | null = null
   private ctx: CanvasRenderingContext2D | null = null
   private lastHudSyncMs = 0
+  private hitstopTimer = 0
   private reducedMotion = false
   private motionMediaQuery: MediaQueryList | null = null
 
@@ -119,11 +120,11 @@ export class BeagleFlyEngine {
     }
   }
 
-  mount(canvas: HTMLCanvasElement) {
+  mount(canvas: HTMLCanvasElement, inputTarget: HTMLElement = canvas) {
     this.canvas = canvas
     this.ctx = canvas.getContext('2d')
     this.resizeCanvas()
-    this.input.attach(canvas)
+    this.input.attach(inputTarget)
     void this.atlas.loadManifest().then(() => {
       this.atlas.preload(PRELOAD_SPRITES)
     })
@@ -173,6 +174,7 @@ export class BeagleFlyEngine {
   restart(world?: WorldConfig) {
     const nextWorld = world ?? this.state.world
     this.state = this.createFreshState(nextWorld)
+    this.hitstopTimer = 0
     this.input.reset()
     this.onAfterReset()
     this.emitHud(true)
@@ -467,6 +469,11 @@ export class BeagleFlyEngine {
   private step(dt: number, nowMs: number) {
     if (this.state.phase !== 'playing') return
 
+    if (this.hitstopTimer > 0) {
+      this.hitstopTimer = Math.max(0, this.hitstopTimer - dt)
+      return
+    }
+
     this.state.elapsedSec += dt
     const inputSnap = this.input.consumeStepSnapshot()
     const waveY =
@@ -496,7 +503,20 @@ export class BeagleFlyEngine {
         triggerCameraShake(this.state.camera, 5 * (ev.intensity ?? 0.5), 0.14)
       } else if (ev.type === 'dive_momentum') {
         const combo = ev.combo ?? 1
-        this.pushEventText(`丝滑入水 ×${combo}`, '#1E6B69', 1.2)
+        this.pushEventText(`借势连潜 ×${combo}！`, '#1E6B69', 1.25)
+        this.state.shockwaves.push({
+          x: this.state.player.x,
+          y: waveY,
+          radius: 18,
+          maxRadius: 190,
+          color: '#6ECAC2',
+          life: 0.38,
+          maxLife: 0.38,
+        })
+        this.spawnBurst(this.state.player.x, waveY, '#F5D47A', 12)
+        if (!this.reducedMotion) {
+          this.hitstopTimer = 0.045
+        }
         triggerCameraShake(this.state.camera, 7, 0.18)
       } else if (ev.type === 'oxygen_depleted') {
         this.pushEventText('憋不住啦！', '#A82727', 1.15)
@@ -509,6 +529,23 @@ export class BeagleFlyEngine {
       } else if (ev.type === 'partner_expired') {
         this.pushEventText('伙伴回窝啦~', '#57483D', 1.0)
       }
+    }
+
+    // 大耳滑翔风流粒子
+    if (!this.reducedMotion && this.state.player.motionState === 'ear_glide' && Math.random() < 0.4) {
+      this.state.particles.push({
+        x: this.state.player.x - 18 + (Math.random() - 0.5) * 32,
+        y: this.state.player.y + 8 + (Math.random() - 0.5) * 20,
+        vx: -this.state.player.vx * 0.28 - 40,
+        vy: 18 + Math.random() * 24,
+        life: 0.32 + Math.random() * 0.2,
+        maxLife: 0.52,
+        size: 3 + Math.random() * 4,
+        color: Math.random() < 0.65 ? '#FFFDF8' : '#6ECAC2',
+        alpha: 0.6,
+        kind: 'dust',
+        gravity: -20,
+      })
     }
 
     // 深潜气泡装饰

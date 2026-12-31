@@ -159,7 +159,8 @@ export function stepPlayerPhysics(
 
   // ===== 伙伴合体态专属操控 =====
   if (player.activePartner === 'xiaohe') {
-    // 小河：锁定高空层，按住爬升、松开顺风滑翔，无憋气消耗
+    // 小河：锁定高空层，按住爬升、松开自然滑行，无憋气与蓄力消耗
+    player.charge = 0
     player.oxygen = params.oxygenMax
     player.glideStamina = params.glideMaxDuration
     const accelY = input.isPressing ? -1150 : 620
@@ -172,7 +173,7 @@ export function stepPlayerPhysics(
       player.y = XIAOHE_MAX_Y
       player.vy = Math.min(0, player.vy)
     }
-    player.motionState = input.isPressing ? 'water_launch' : 'ear_glide'
+    player.motionState = input.isPressing ? 'water_launch' : 'air_arc'
     player.rotation = lerp(player.rotation, clamp(player.vy / 1100, -0.35, 0.35), Math.min(1, dt * 10))
     const alt = Math.max(0, (waveY - player.y) / params.pixelsPerMeter)
     if (alt > player.maxAltitudeMeters) player.maxAltitudeMeters = alt
@@ -181,6 +182,7 @@ export function stepPlayerPhysics(
 
   if (player.activePartner === 'zhangtianzhong') {
     // 张田中：锁定深水区，无限憋气，按住深潜、松开上浮
+    player.charge = 0
     player.oxygen = params.oxygenMax
     player.glideStamina = params.glideMaxDuration
     const accelY = input.isPressing ? 1280 : -920
@@ -200,6 +202,7 @@ export function stepPlayerPhysics(
 
   if (player.activePartner === 'xiuzhen') {
     // 秀珍：表面高速冲浪，不耗氧，点按二段轻盈兔跳
+    player.charge = 0
     player.oxygen = params.oxygenMax
     player.glideStamina = params.glideMaxDuration
     if (input.justPressed && player.rabbitJumpsLeft > 0) {
@@ -235,14 +238,16 @@ export function stepPlayerPhysics(
   const wasAboveWater = prevY < waveY
   const isNearSurface = Math.abs(player.y - waveY) <= 18
   const isUnderwater = player.y > waveY + 2
+  const isRisingOutOfWater = player.isEmerging && player.vy < -60
   const inDiveMomentumWindow =
     input.isPressing || nowMs - input.lastPressAtMs <= params.diveMomentumWindowMs
 
-  if (!isUnderwater && !(isNearSurface && input.isPressing)) {
-    // 位于空中或表面附近且未按压
+  if (!isUnderwater && (isRisingOutOfWater || !(isNearSurface && input.isPressing))) {
+    // 位于空中或表面附近且未按压（破水高速上升瞬间忽略近水面二次按压误判）
     if (player.y < waveY - 4 || (player.y < waveY && player.vy > 80) || player.vy < -25) {
-      // 空中阶段
-      const isFalling = player.vy > 0
+      // 空中阶段兜底清零蓄力，避免离水残留角标
+      player.charge = 0
+      const canGlide = player.vy >= -30
       let gravity = params.gravityAir * gravityScale
 
       if (inUpdraft) {
@@ -250,13 +255,15 @@ export function stepPlayerPhysics(
         gravity *= 0.45
       }
 
-      if (isFalling && input.isPressing && player.glideStamina > 0) {
-        // 大耳滑翔
+      if (canGlide && input.isPressing && player.glideStamina > 0) {
+        // 大耳滑翔：接近顶点或下落按住即可展开大耳顺滑托举
         gravity *= params.glideGravityScale
-        player.vy += gravity * dt
+        player.vy = Math.max(player.vy, 0) + gravity * dt
         player.vy = Math.min(player.vy, params.glideMaxFallVy)
         player.glideStamina = Math.max(0, player.glideStamina - dt)
         player.motionState = 'ear_glide'
+        player.scaleX = lerp(player.scaleX, 1.12, Math.min(1, dt * 10))
+        player.scaleY = lerp(player.scaleY, 0.92, Math.min(1, dt * 10))
       } else {
         player.vy += gravity * dt
         if (player.vy < 0 && player.isEmerging) {
@@ -318,7 +325,8 @@ export function stepPlayerPhysics(
           events.push({ type: 'water_splash', intensity: clamp(entryVy / 900, 0.25, 0.9) })
         } else {
           // 按压落水（未达借势阈值）直接下潜
-          player.y = waveY + 4
+          player.y = waveY + 6
+          player.charge = 0
           player.oxygen = params.oxygenMax
           player.glideStamina = params.glideMaxDuration
           player.isEmerging = false

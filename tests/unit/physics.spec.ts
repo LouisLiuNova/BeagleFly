@@ -90,28 +90,7 @@ describe('六态双介质物理引擎', () => {
     expect(gliding.glideStamina).toBeLessThan(params.glideMaxDuration)
   })
 
-  it('120ms 预输入窗口内高速落水触发借势连潜并保留下坠动量', () => {
-    const params = { ...DEFAULT_PHYSICS_PARAMS }
-    const player = createInitialPlayerState(params)
-    player.y = -4
-    player.vy = 780
-
-    const events = stepPlayerPhysics(
-      player,
-      inputOf({ isPressing: false, lastPressAtMs: 920 }),
-      params,
-      FIXED_DT,
-      1000,
-    )
-
-    expect(events.some((e) => e.type === 'dive_momentum')).toBe(true)
-    expect(player.motionState).toBe('dive_momentum')
-    expect(player.diveCombo).toBe(1)
-    expect(player.charge).toBeGreaterThanOrEqual(params.diveMomentumChargeBoost)
-    expect(player.vy).toBeGreaterThan(250)
-  })
-
-  it('超过 120ms 窗口且未按压时不触发借势连潜', () => {
+  it('240ms 预输入窗口内高速落水触发借势连潜并保留下坠动量', () => {
     const params = { ...DEFAULT_PHYSICS_PARAMS }
     const player = createInitialPlayerState(params)
     player.y = -4
@@ -125,9 +104,85 @@ describe('六态双介质物理引擎', () => {
       1000,
     )
 
+    expect(events.some((e) => e.type === 'dive_momentum')).toBe(true)
+    expect(player.motionState).toBe('dive_momentum')
+    expect(player.diveCombo).toBe(1)
+    expect(player.charge).toBeGreaterThanOrEqual(params.diveMomentumChargeBoost)
+    expect(player.vy).toBeGreaterThan(250)
+  })
+
+  it('超过 240ms 窗口且未按压时不触发借势连潜', () => {
+    const params = { ...DEFAULT_PHYSICS_PARAMS }
+    const player = createInitialPlayerState(params)
+    player.y = -4
+    player.vy = 780
+
+    const events = stepPlayerPhysics(
+      player,
+      inputOf({ isPressing: false, lastPressAtMs: 700 }),
+      params,
+      FIXED_DT,
+      1000,
+    )
+
     expect(events.some((e) => e.type === 'dive_momentum')).toBe(false)
     expect(player.diveCombo).toBe(0)
     expect(player.motionState).toBe('surface_swim')
+  })
+
+  it('可连续两次触发借势连潜累计 diveCombo ×2', () => {
+    const params = { ...DEFAULT_PHYSICS_PARAMS }
+    const player = createInitialPlayerState(params)
+
+    // 第一次借势入水
+    player.y = -4
+    player.vy = 520
+    stepPlayerPhysics(player, inputOf({ isPressing: false, lastPressAtMs: 900 }), params, FIXED_DT, 1000)
+    expect(player.diveCombo).toBe(1)
+
+    // 模拟再次飞高后二次借势入水
+    player.y = -4
+    player.prevY = -18
+    player.vy = 480
+    stepPlayerPhysics(player, inputOf({ isPressing: false, lastPressAtMs: 2860 }), params, FIXED_DT, 3000)
+    expect(player.diveCombo).toBe(2)
+    expect(player.maxDiveCombo).toBe(2)
+  })
+
+  it('离水空中阶段与伙伴合体态兜底清零蓄力值', () => {
+    const params = { ...DEFAULT_PHYSICS_PARAMS }
+
+    const airPlayer = createInitialPlayerState(params)
+    airPlayer.y = -220
+    airPlayer.vy = -120
+    airPlayer.charge = 0.85
+    stepPlayerPhysics(airPlayer, inputOf(), params, FIXED_DT, 100)
+    expect(airPlayer.charge).toBe(0)
+
+    const xiaohePlayer = createInitialPlayerState(params)
+    xiaohePlayer.activePartner = 'xiaohe'
+    xiaohePlayer.partnerTimer = 5
+    xiaohePlayer.y = -500
+    xiaohePlayer.charge = 0.7
+    stepPlayerPhysics(xiaohePlayer, inputOf({ isPressing: false }), params, FIXED_DT, 100)
+    expect(xiaohePlayer.charge).toBe(0)
+    expect(xiaohePlayer.motionState).toBe('air_arc')
+  })
+
+  it('破水高速上升瞬间短间隔二次按压不会被误拉回深潜蓄力', () => {
+    const params = { ...DEFAULT_PHYSICS_PARAMS }
+    const player = createInitialPlayerState(params)
+    player.y = -2
+    player.prevY = 6
+    player.vy = -500
+    player.isEmerging = true
+    player.charge = 0
+
+    stepPlayerPhysics(player, inputOf({ isPressing: true, lastPressAtMs: 1000 }), params, FIXED_DT, 1000)
+
+    expect(player.motionState).toBe('water_launch')
+    expect(player.charge).toBe(0)
+    expect(player.vy).toBeLessThan(-300)
   })
 
   it('憋气归零或触底扣 1 心并强制弹射，无敌帧内不重复扣心', () => {
