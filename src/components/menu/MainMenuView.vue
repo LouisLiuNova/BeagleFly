@@ -25,6 +25,10 @@ interface HeroSpriteMeta {
   }
 }
 
+const emit = defineEmits<{
+  startGame: []
+}>()
+
 const selectedMode = ref<'campaign' | 'endless'>('campaign')
 const aboutOpen = ref(false)
 const previewDialogOpen = ref(false)
@@ -125,16 +129,7 @@ function showPreview(
 }
 
 function handleStart() {
-  showPreview(
-    '闯关远征模式 · 10,000m',
-    'M1 开放可玩垂直切片',
-    '当前为 M0 局外视觉与交互原型，固定步长水空双态物理引擎与动态镜头将于 M1 正式接入。',
-    [
-      '单指按压：深潜蓄力 → 松手破水高飞 → 空中大耳缓降滑翔',
-      '借势连潜：高空落水 120ms 预输入窗口保留下坠动量继续扎深',
-      '首通 10,000m 必得【比格大魔王皇冠】并解锁高随机无尽模式',
-    ],
-  )
+  emit('startGame')
 }
 
 function handleEndlessLocked() {
