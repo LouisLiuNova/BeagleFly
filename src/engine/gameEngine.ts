@@ -6,6 +6,7 @@ import {
   WATER_SURFACE_Y,
   clonePhysicsParams,
 } from '@/engine/constants'
+import { resolveEntityCollisions } from '@/engine/collision'
 import { createCameraState, getInterpolatedCamera, triggerCameraShake, updateCamera } from '@/engine/camera'
 import { CrayonRenderer, sampleWaveHeight } from '@/engine/crayonCanvas'
 import { FixedStepLoop } from '@/engine/gameLoop'
@@ -203,8 +204,58 @@ export class BeagleFlyEngine {
     // 子类/扩展点用于重置关卡与机关
   }
 
-  protected stepWorldExtras(_dt: number) {
-    // 供 M1-3 / M1-4 扩展碰撞、机关与关卡生成
+  protected stepWorldExtras(dt: number) {
+    const col = resolveEntityCollisions(
+      this.state.player,
+      this.state.entities,
+      this.params,
+      dt,
+      this.state.world.coinMultiplier,
+    )
+
+    if (col.partnerPicked) {
+      const label =
+        col.partnerPicked === 'xiaohe'
+          ? '小河带你飞！'
+          : col.partnerPicked === 'zhangtianzhong'
+            ? '张田中深潜护体！'
+            : '秀珍冲浪出发！'
+      this.pushEventText(label, '#1E6B69', 1.25)
+      this.spawnBurst(this.state.player.x, this.state.player.y, '#F5D47A', 14)
+      triggerCameraShake(this.state.camera, 6, 0.16)
+    }
+
+    for (const smashed of col.smashedObstacles) {
+      this.spawnBurst(smashed.x, smashed.y, '#F08A4B', 10)
+      this.state.floatingTexts.push({
+        x: smashed.x,
+        y: smashed.y - 24,
+        vy: -75,
+        text: '+3 碎障碍',
+        color: '#B8481F',
+        life: 0.75,
+        maxLife: 0.75,
+        scale: 0.9,
+      })
+    }
+
+    if (col.partnerShieldBroken) {
+      this.pushEventText('伙伴替你挡刀啦！', '#B8481F', 1.2)
+      this.spawnBurst(this.state.player.x, this.state.player.y, '#E57A9E', 14)
+      triggerCameraShake(this.state.camera, 9, 0.22)
+    } else if (col.damagedPlayer) {
+      this.pushEventText('破防扣心！', '#A82727', 1.2)
+      this.spawnBurst(this.state.player.x, this.state.player.y, '#FF8F8F', 12)
+      triggerCameraShake(this.state.camera, 11, 0.26)
+    }
+
+    // 清理屏幕左侧过远实体
+    const pruneX = this.state.player.x - 1000
+    if (this.state.entities.length > 0) {
+      this.state.entities = this.state.entities.filter(
+        (entity) => !entity.consumed && entity.x > pruneX,
+      )
+    }
   }
 
   protected pushEventText(text: string, color = '#B8481F', scale = 1.0) {
