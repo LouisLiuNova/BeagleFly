@@ -96,4 +96,27 @@ describe('useThemeStore 三态外观与外壳同步', () => {
     expect(store.resolvedTheme.value).toBe('dark')
     expect(document.documentElement.dataset.theme).toBe('dark')
   })
+
+  it('在 startViewTransition 可用时同步更新 mode、resolvedTheme 与 dataset.theme', async () => {
+    mockMatchMedia(false)
+    const startViewTransition = vi.fn((cb: () => void | Promise<void>) => {
+      const result = Promise.resolve(cb())
+      return { finished: result }
+    })
+    Object.defineProperty(document, 'startViewTransition', {
+      writable: true,
+      configurable: true,
+      value: startViewTransition,
+    })
+
+    initThemeStore()
+    const store = useThemeStore()
+    setThemeMode('dark')
+    await Promise.resolve()
+
+    expect(startViewTransition).toHaveBeenCalledTimes(1)
+    expect(store.mode.value).toBe('dark')
+    expect(store.resolvedTheme.value).toBe('dark')
+    expect(document.documentElement.dataset.theme).toBe('dark')
+  })
 })

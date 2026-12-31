@@ -19,17 +19,21 @@ export class InputController {
   private pendingJustReleased = false
   private lastPressAtMs = -Infinity
 
-  private canvasEl: HTMLCanvasElement | null = null
+  private targetEl: HTMLElement | null = null
   private attached = false
 
   private handlePointerDown = (ev: PointerEvent) => {
     if (ev.button !== 0 && ev.pointerType === 'mouse') return
+    const target = ev.target as Element | null
+    if (target?.closest('button, input, select, textarea, a, aside, [role="dialog"]')) {
+      return
+    }
     if (this.activePointerId !== null && this.activePointerId !== ev.pointerId) return
     ev.preventDefault()
     this.activePointerId = ev.pointerId
     this.pointerDown = true
     try {
-      this.canvasEl?.setPointerCapture(ev.pointerId)
+      this.targetEl?.setPointerCapture(ev.pointerId)
     } catch {
       // 某些测试环境或合成事件不支持 pointer capture
     }
@@ -86,13 +90,13 @@ export class InputController {
     return this.pointerDown || this.keysDown.size > 0
   }
 
-  attach(canvas: HTMLCanvasElement) {
+  attach(target: HTMLElement) {
     if (this.attached) this.detach()
-    this.canvasEl = canvas
-    canvas.addEventListener('pointerdown', this.handlePointerDown)
-    canvas.addEventListener('pointerup', this.handlePointerUp)
-    canvas.addEventListener('pointercancel', this.handlePointerUp)
-    canvas.addEventListener('lostpointercapture', this.handlePointerUp)
+    this.targetEl = target
+    target.addEventListener('pointerdown', this.handlePointerDown)
+    target.addEventListener('pointerup', this.handlePointerUp)
+    target.addEventListener('pointercancel', this.handlePointerUp)
+    target.addEventListener('lostpointercapture', this.handlePointerUp)
     window.addEventListener('keydown', this.handleKeyDown, { passive: false })
     window.addEventListener('keyup', this.handleKeyUp)
     window.addEventListener('blur', this.handleWindowBlur)
@@ -100,12 +104,12 @@ export class InputController {
   }
 
   detach() {
-    if (this.canvasEl) {
-      this.canvasEl.removeEventListener('pointerdown', this.handlePointerDown)
-      this.canvasEl.removeEventListener('pointerup', this.handlePointerUp)
-      this.canvasEl.removeEventListener('pointercancel', this.handlePointerUp)
-      this.canvasEl.removeEventListener('lostpointercapture', this.handlePointerUp)
-      this.canvasEl = null
+    if (this.targetEl) {
+      this.targetEl.removeEventListener('pointerdown', this.handlePointerDown)
+      this.targetEl.removeEventListener('pointerup', this.handlePointerUp)
+      this.targetEl.removeEventListener('pointercancel', this.handlePointerUp)
+      this.targetEl.removeEventListener('lostpointercapture', this.handlePointerUp)
+      this.targetEl = null
     }
     if (this.attached) {
       window.removeEventListener('keydown', this.handleKeyDown)

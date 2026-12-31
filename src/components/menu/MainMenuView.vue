@@ -287,7 +287,7 @@ function handleMuseumPreview() {
 
     <!-- 中心第一、二级视觉焦点：标题 + 唯一主行动按钮 + 轻量模式切换胶囊 -->
     <div
-      class="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-5 pt-20 pb-4 md:pt-14 md:pb-12"
+      class="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-5 pt-16 pb-2 md:pt-14 md:pb-12"
     >
       <h1
         class="font-display text-5xl sm:text-6xl lg:text-[4.5rem] leading-[1.05] text-[var(--fg)] tracking-wider"
@@ -341,12 +341,12 @@ function handleMuseumPreview() {
         </button>
       </div>
 
-      <!-- 移动端窄屏：主角浪面贴纸位流式置于模式胶囊下方，避免与按钮重叠 -->
-      <div class="mt-5 flex flex-col items-center md:hidden pointer-events-none">
+      <!-- 移动端/窄视口：主角浪面贴纸位流式置于模式胶囊下方，避免与按钮或底栏重叠 -->
+      <div class="mt-3 flex flex-col items-center md:hidden pointer-events-none">
         <div
           v-if="heroSprite"
           class="anim-gentle-bob shrink-0"
-          :style="getHeroSpriteStyle(0.56)"
+          :style="getHeroSpriteStyle(0.5)"
           role="img"
           :aria-label="heroSprite.name"
         />

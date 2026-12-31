@@ -24,7 +24,7 @@ defineProps<{
         v-for="item in items"
         :key="item.value"
         :value="item.value"
-        class="crayon-press flex-1 min-w-[96px] min-h-[44px] px-3 rounded-[12px] text-sm font-semibold border-2 border-transparent text-[var(--fg-muted)] cursor-pointer transition-colors data-[state=active]:bg-[var(--surface)] data-[state=active]:text-[var(--fg)] data-[state=active]:border-[var(--crayon-ink)] data-[state=active]:shadow-[0_2px_0_0_var(--crayon-shadow)] hover:text-[var(--fg)]"
+        class="flex-1 min-w-[96px] min-h-[44px] px-3 rounded-[12px] text-sm font-semibold border-2 border-transparent text-[var(--fg-muted)] cursor-pointer active:translate-y-[1px] data-[state=active]:bg-[var(--surface)] data-[state=active]:text-[var(--fg)] data-[state=active]:border-[var(--crayon-ink)] data-[state=active]:shadow-[0_2px_0_0_var(--crayon-shadow)] hover:text-[var(--fg)]"
       >
         {{ item.label }}
       </TabsTrigger>
