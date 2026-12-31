@@ -1,0 +1,33 @@
+# Local design & planning documents
+/doc/
+
+# Raw unoptimized official/easter-egg asset staging
+/raw-assets/
+
+# Dependencies
+node_modules/
+.venv/
+scripts/.venv/
+__pycache__/
+*.py[cod]
+
+# Build outputs
+dist/
+dist-ssr/
+coverage/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.*
+!.env.example
+*.local
+
+# Test & tooling artifacts
+playwright-report/
+test-results/
+.vite/
+
+# OS & editor files
+.DS_Store
+Thumbs.db

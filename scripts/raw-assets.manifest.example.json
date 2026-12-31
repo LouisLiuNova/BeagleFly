@@ -1,0 +1,68 @@
+{
+  "group": "official",
+  "description": "raw-assets/manifest.json 规范示例（供 M0-5 官方原图采集与 M3-1 全量补采/彩蛋归一化使用）",
+  "assets": [
+    {
+      "id": "duodong-swim",
+      "name": "比格多栋 · 狗刨游动",
+      "category": "character",
+      "sourcePath": "characters/duodong-swim.webp",
+      "mattingMode": "alpha_keep",
+      "tolerance": 26,
+      "roi": null,
+      "eraseRects": null,
+      "frameStep": 2,
+      "maxFrames": 12,
+      "maxFrameDim": 180,
+      "fps": "auto",
+      "outlinePx": 5,
+      "normalizeStyle": false,
+      "description": "表面巡航默认循环动作帧，保留深色蜡笔轮廓线；支持 frameStep/maxFrames 抽帧与 maxFrameDim 统一尺度。"
+    },
+    {
+      "id": "duodong-glide",
+      "name": "比格多栋 · 大耳滑翔",
+      "category": "character",
+      "sourcePath": "characters/duodong-glide.webp",
+      "mattingMode": "floodfill",
+      "tolerance": 22,
+      "roi": [20, 10, 492, 420],
+      "eraseRects": [[0, 0, 80, 40]],
+      "frameStep": 1,
+      "maxFrames": null,
+      "maxFrameDim": 180,
+      "fps": 1,
+      "outlinePx": 5,
+      "normalizeStyle": false,
+      "description": "白底局部裁剪与可选 eraseRects 去文字示例；复杂彩色壁纸可改为 rembg_anime（需安装 optional-dependencies [anime]）。"
+    },
+    {
+      "id": "item-bone-sample",
+      "name": "官方样板 · 肉骨头",
+      "category": "item",
+      "sourcePath": "items/bone.png",
+      "mattingMode": "alpha_keep",
+      "tolerance": 20,
+      "roi": null,
+      "maxFrameDim": 128,
+      "fps": 1,
+      "outlinePx": 4,
+      "normalizeStyle": false,
+      "description": "已带透明通道的官方贴纸物件，直接保留原 alpha 并生成双版本。"
+    },
+    {
+      "id": "egg-e18-meatball",
+      "name": "E18 彩蛋 · 手打牛肉丸蹦床",
+      "category": "easter_egg",
+      "sourcePath": "easter-eggs/e18-meatball.png",
+      "mattingMode": "floodfill",
+      "tolerance": 28,
+      "roi": null,
+      "maxFrameDim": 160,
+      "fps": 1,
+      "outlinePx": 5,
+      "normalizeStyle": true,
+      "description": "M3-1 彩蛋生图归一化示例：粉彩色板软量化 + 干刷毛边 + 双版本抠图。"
+    }
+  ]
+}

@@ -19,3 +19,26 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+## Official IP & Art Assets Disclaimer / 官方 IP 美术资产非商用分离条款
+
+1. **Source Code (MIT License)**:
+   All original source code in this repository — including the physics engine,
+   level generator, state management, Web Audio synthesizer, build pipeline
+   scripts, and PWA UI framework — is licensed under the MIT License above.
+
+2. **Third-Party IP & Official Art Assets (NOT Covered by MIT)**:
+   Character likenesses and official artwork derived from *LIPU FRIENDS*
+   (《暹罗厘普》，“四荤一素”家族：比格多栋、暹罗猫厘普、粉兔秀珍、胡萝卜张田中、
+   鹈鹕小河) remain the exclusive copyright and trademark property of their
+   original rights holders. **These assets are explicitly EXCLUDED from the
+   MIT License grant.**
+
+3. **Non-Commercial Fan Project Boundary**:
+   This repository is a non-commercial, open-source fan project created solely
+   for creative tribute and Web/PWA game engineering exchange. It contains no
+   in-app purchases, advertising, or monetization. Commercial use, resale, or
+   unauthorized redistribution of any IP-bearing art assets in this repository
+   is strictly prohibited.

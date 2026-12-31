@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "BeagleDisplay";
+  src: url("/fonts/beaglefly-display.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-display: "BeagleDisplay", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Noto Sans SC", system-ui, sans-serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #FAF6EE;
+  --surface: #FFFDF8;
+  --surface-muted: #F2ECE0;
+  --surface-elevated: #FFFFFF;
+  --surface-sheet: #FFFDF7;
+  --fg: #2B211A;
+  --fg-muted: #57483D;
+  --fg-subtle: #6B5B4E;
+  --border: #7B6655;
+  --border-subtle: #D8CCBA;
+  --crayon-ink: #362820;
+  --crayon-shadow: #362820;
+  --ring: #B0441B;
+  --primary: #B8481F;
+  --primary-hover: #9E3C18;
+  --primary-fg: #FFFFFF;
+  --secondary: #1E6B69;
+  --secondary-hover: #175654;
+  --secondary-fg: #FFFFFF;
+  --accent: #F0C65A;
+  --accent-fg: #2B211A;
+  --success: #1E6A45;
+  --success-fg: #FFFFFF;
+  --info: #1E5C8A;
+  --info-fg: #FFFFFF;
+  --warning: #8F5200;
+  --warning-fg: #FFFFFF;
+  --destructive: #A82727;
+  --destructive-fg: #FFFFFF;
+
+  /* 场景氛围层派生变量（低饱和手账海滩晴空与薄荷浅浪） */
+  --stage-sky-top: #EBF4F2;
+  --stage-sky-bottom: #FBF4E4;
+  --stage-wave-back: #CBE6DE;
+  --stage-wave-front: #9FD4C7;
+  --stage-desk: #EFE8D9;
+  --paper-grain-opacity: 0.045;
+
+  /* 运行时派生色 */
+  --primary-soft: color-mix(in oklab, var(--primary) 12%, var(--surface));
+  --secondary-soft: color-mix(in oklab, var(--secondary) 13%, var(--surface));
+  --accent-soft: color-mix(in oklab, var(--accent) 28%, var(--surface));
+  --destructive-soft: color-mix(in oklab, var(--destructive) 12%, var(--surface));
+  --surface-hover: color-mix(in oklab, var(--fg) 5%, var(--surface));
+  --overlay-scrim: color-mix(in oklab, #2B211A 44%, transparent);
+  --surface-glass: color-mix(in srgb, var(--surface-sheet) 90%, transparent);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #182032;
+  --surface: #202A40;
+  --surface-muted: #28344E;
+  --surface-elevated: #2E3B59;
+  --surface-sheet: #202A40;
+  --fg: #F3EFE6;
+  --fg-muted: #C8C2B8;
+  --fg-subtle: #AFA89D;
+  --border: #7B89A6;
+  --border-subtle: #3D4B69;
+  --crayon-ink: #E6DFD3;
+  --crayon-shadow: #0D121E;
+  --ring: #FFAC6B;
+  --primary: #F08A4B;
+  --primary-hover: #F6A068;
+  --primary-fg: #1A1410;
+  --secondary: #6ECAC2;
+  --secondary-hover: #88D8D1;
+  --secondary-fg: #112224;
+  --accent: #F5D47A;
+  --accent-fg: #241C0A;
+  --success: #6AD29B;
+  --success-fg: #0E261A;
+  --info: #7DC2F5;
+  --info-fg: #0E2133;
+  --warning: #F5BE62;
+  --warning-fg: #291B05;
+  --destructive: #FF8F8F;
+  --destructive-fg: #330D0D;
+
+  /* 场景氛围层派生变量（低眩光绘本星夜与深海微光） */
+  --stage-sky-top: #182032;
+  --stage-sky-bottom: #252E47;
+  --stage-wave-back: #223B4E;
+  --stage-wave-front: #1A525B;
+  --stage-desk: #131927;
+  --paper-grain-opacity: 0.055;
+
+  /* 运行时派生色 */
+  --primary-soft: color-mix(in oklab, var(--primary) 18%, var(--surface));
+  --secondary-soft: color-mix(in oklab, var(--secondary) 16%, var(--surface));
+  --accent-soft: color-mix(in oklab, var(--accent) 18%, var(--surface));
+  --destructive-soft: color-mix(in oklab, var(--destructive) 16%, var(--surface));
+  --surface-hover: color-mix(in oklab, var(--fg) 7%, var(--surface));
+  --overlay-scrim: color-mix(in oklab, #0B0F1A 66%, transparent);
+  --surface-glass: color-mix(in srgb, var(--surface-sheet) 92%, transparent);
+}
